@@ -1,13 +1,16 @@
+import { MotionProvider, useReducedMotionSetting } from "../components/motion";
+import { useEffect } from "react";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Platform, View } from "react-native";
 import { useFonts } from "expo-font";
 import { Provider, useStore } from "../hooks/store";
 import { Button, Notice, Screen } from "../components/ui";
 import { colors, type } from "../theme";
 function Navigation() {
   const s = useStore();
+  const reduceMotion = useReducedMotionSetting();
   if (!s.ready)
     return (
       <Screen>
@@ -26,6 +29,7 @@ function Navigation() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
+          animation: reduceMotion ? "none" : "slide_from_right",
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
           headerTitleStyle: type.header,
@@ -40,7 +44,7 @@ function Navigation() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen
             name="recommendation/form"
-            options={{ title: "Kondisi latihan" }}
+            options={{ title: "Rekomendasi workout" }}
           />
           <Stack.Screen
             name="recommendation/result"
@@ -72,10 +76,24 @@ function Navigation() {
           />
           <Stack.Screen name="gyms" options={{ title: "Direktori gym" }} />
           <Stack.Screen name="gym/[id]" options={{ title: "Detail gym" }} />
-          <Stack.Screen name="favorites" options={{ title: "Gerakan favorit" }} />
-          <Stack.Screen name="presets" options={{ title: "Preferensi tersimpan" }} />
-          <Stack.Screen name="weekly-goal" options={{ title: "Target mingguan" }} />
+          <Stack.Screen
+            name="favorites"
+            options={{ title: "Gerakan favorit" }}
+          />
+          <Stack.Screen
+            name="presets"
+            options={{ title: "Preferensi tersimpan" }}
+          />
+          <Stack.Screen
+            name="weekly-goal"
+            options={{ title: "Target mingguan" }}
+          />
           <Stack.Screen name="coach" options={{ title: "Coach latihan" }} />
+          <Stack.Screen name="history/index" options={{ title: "Riwayat" }} />
+          <Stack.Screen name="explore" options={{ title: "Jelajahi" }} />
+          <Stack.Screen name="weekly" options={{ title: "Rencana mingguan" }} />
+          <Stack.Screen name="create" options={{ title: "Buat workout" }} />
+          <Stack.Screen name="medical" options={{ title: "Bantuan medis" }} />
           <Stack.Screen name="wellness" options={{ title: "Kesehatan" }} />
           <Stack.Screen
             name="protein/index"
@@ -95,6 +113,16 @@ function Navigation() {
   );
 }
 export default function Layout() {
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    const icon =
+      document.querySelector<HTMLLinkElement>('link[rel~="icon"]') ??
+      document.createElement("link");
+    icon.rel = "icon";
+    icon.type = "image/png";
+    icon.href = "/favicon-teal-v2.png";
+    if (!icon.isConnected) document.head.appendChild(icon);
+  }, []);
   const [fontsLoaded, fontError] = useFonts({
     BarlowSemiCondensed_600SemiBold: require("@expo-google-fonts/barlow-semi-condensed/600SemiBold/BarlowSemiCondensed_600SemiBold.ttf"),
     BarlowSemiCondensed_700Bold: require("@expo-google-fonts/barlow-semi-condensed/700Bold/BarlowSemiCondensed_700Bold.ttf"),
@@ -104,22 +132,24 @@ export default function Layout() {
   });
   return (
     <SafeAreaProvider>
-      <Provider>
-        {fontsLoaded || fontError ? (
-          <Navigation />
-        ) : (
-          <View
-            style={{
-              flex: 1,
-              alignItems: "center",
-              justifyContent: "center",
-              backgroundColor: colors.background,
-            }}
-          >
-            <ActivityIndicator color={colors.primary} />
-          </View>
-        )}
-      </Provider>
+      <MotionProvider>
+        <Provider>
+          {fontsLoaded || fontError ? (
+            <Navigation />
+          ) : (
+            <View
+              style={{
+                flex: 1,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: colors.background,
+              }}
+            >
+              <ActivityIndicator color={colors.primary} />
+            </View>
+          )}
+        </Provider>
+      </MotionProvider>
     </SafeAreaProvider>
   );
 }

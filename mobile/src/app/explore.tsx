@@ -1,9 +1,9 @@
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { router } from "expo-router";
 import { Pressable, View } from "react-native";
-import { Notice, Screen, Txt, styles } from "../../components/ui";
-import { useStore } from "../../hooks/store";
-import { colors } from "../../theme";
+import { Notice, Screen, Txt, styles } from "../components/ui";
+import { useStore } from "../hooks/store";
+import { colors } from "../theme";
 
 function LinkRow({ icon, title, detail, onPress }: { icon: keyof typeof MaterialCommunityIcons.glyphMap; title: string; detail: string; onPress: () => void }) {
   return (

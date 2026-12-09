@@ -12,14 +12,22 @@ import {
   Txt,
   styles,
 } from "../components/ui";
-import { ExerciseInfo, ExercisePhoto, FavoriteToggle } from "../components/exercise";
+import {
+  ExerciseInfo,
+  ExercisePhoto,
+  FavoriteToggle,
+} from "../components/exercise";
 import { Exercise, itemFor, labels } from "../domain/workout";
 import { useStore } from "../hooks/store";
-import { describeApiError, getExerciseAlternatives } from "../services/ambatumove";
+import {
+  describeApiError,
+  getExerciseAlternatives,
+} from "../services/ambatumove";
 import { colors, space } from "../theme";
 export default function Catalog() {
   const s = useStore(),
     { swap } = useLocalSearchParams<{ swap?: string }>(),
+    [filtersOpen, setFiltersOpen] = useState(false),
     [query, setQuery] = useState(""),
     [muscle, setMuscle] = useState("full"),
     [equipment, setEquipment] = useState("all"),
@@ -36,19 +44,34 @@ export default function Catalog() {
   useEffect(() => {
     let alive = true;
     if (index === null || !currentExercise || !constraints) return;
-    void Promise.resolve().then(() => {
-      if (!alive) return undefined;
-      setAlternativesLoading(true);
-      setAlternativesError("");
-      return getExerciseAlternatives(currentExercise, constraints);
-    })
-      .then((ids) => { if (alive && ids) setAlternativeIds(ids); })
-      .catch((error) => { if (alive) { setAlternativeIds([]); setAlternativesError(describeApiError(error)); } })
-      .finally(() => { if (alive) setAlternativesLoading(false); });
-    return () => { alive = false; };
+    void Promise.resolve()
+      .then(() => {
+        if (!alive) return undefined;
+        setAlternativesLoading(true);
+        setAlternativesError("");
+        return getExerciseAlternatives(currentExercise, constraints);
+      })
+      .then((ids) => {
+        if (alive && ids) setAlternativeIds(ids);
+      })
+      .catch((error) => {
+        if (alive) {
+          setAlternativeIds([]);
+          setAlternativesError(describeApiError(error));
+        }
+      })
+      .finally(() => {
+        if (alive) setAlternativesLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
   }, [currentExercise, index, constraints]);
   const candidates = useMemo(
-    () => index !== null ? catalog.filter((exercise) => alternativeIds.includes(exercise.id)) : catalog,
+    () =>
+      index !== null
+        ? catalog.filter((exercise) => alternativeIds.includes(exercise.id))
+        : catalog,
     [index, catalog, alternativeIds],
   );
   const results = candidates.filter(
@@ -66,7 +89,9 @@ export default function Catalog() {
     const p = s.plan;
     if (!p) return;
     const item = itemFor(e, p.constraints);
-    const localItems = p.items.map(({ backendItemId: _backendItemId, ...old }) => old);
+    const localItems = p.items.map(
+      ({ backendItemId: _backendItemId, ...old }) => old,
+    );
     if (index !== null) {
       const updated = {
         ...p,
@@ -109,10 +134,17 @@ export default function Catalog() {
       >
         <Txt variant="title">Ganti gerakan</Txt>
         <Notice
-          message={`Pilih pengganti dengan fokus ${labels[current.exercise.muscle].toLowerCase()} yang sama dan sesuai kondisi latihan.`}
+          message={`Pilih pengganti dengan fokus ${(labels[current.exercise.muscle] ?? current.exercise.muscle).toLowerCase()} yang sama dan sesuai kondisi latihan.`}
         />
-        {alternativesLoading && <Notice message="Mencari alternatif dari AmbatuMove…" />}
-        {!!alternativesError && <Notice error message={`Alternatif belum tersedia. ${alternativesError}`} />}
+        {alternativesLoading && (
+          <Notice message="Mencari alternatif dari AmbatuMove…" />
+        )}
+        {!!alternativesError && (
+          <Notice
+            error
+            message={`Alternatif belum tersedia. ${alternativesError}`}
+          />
+        )}
         <View style={styles.planCard}>
           <Txt variant="small" color={colors.primary}>
             Gerakan saat ini
@@ -128,6 +160,22 @@ export default function Catalog() {
           </View>
         </View>
         <Txt variant="label">Pilih gerakan alternatif</Txt>
+        <Chips
+          values={[
+            "all",
+            ...new Set(
+              candidates.flatMap((item) =>
+                item.equipment.length ? item.equipment : ["none"],
+              ),
+            ),
+          ]}
+          names={{ ...labels, all: "Semua alat", none: "Tanpa alat" }}
+          selected={equipment}
+          onSelect={(id) => {
+            setEquipment(id);
+            setSelectedId("");
+          }}
+        />
         {results.map((exercise) => {
           const active = selectedId === exercise.id;
           return (
@@ -162,7 +210,9 @@ export default function Catalog() {
             </Pressable>
           );
         })}
-        {!alternativesLoading && !alternativesError && !results.length && <Notice message="AmbatuMove tidak menemukan alternatif yang sesuai untuk kondisi ini." />}
+        {!alternativesLoading && !alternativesError && !results.length && (
+          <Notice message="AmbatuMove tidak menemukan alternatif yang sesuai untuk kondisi ini." />
+        )}
       </Screen>
     );
   }
@@ -170,9 +220,12 @@ export default function Catalog() {
     <FlatList
       style={styles.fill}
       contentContainerStyle={{
-        padding: space.xl,
+        width: "100%",
+        alignSelf: "center",
+        maxWidth: 540,
+        padding: 20,
         paddingBottom: insets.bottom + space.xl,
-        gap: space.xl,
+        gap: 12,
       }}
       keyboardShouldPersistTaps="handled"
       data={results}
@@ -189,7 +242,9 @@ export default function Catalog() {
           </Txt>
           {s.catalogLoading && <Notice message="Memuat katalog resmi…" />}
           {!!s.catalogError && <Notice error message={s.catalogError} />}
-          {!!s.catalogError && catalog.length > 0 && <Notice message="Data tersimpan dari sinkronisasi terakhir yang berhasil; daftar ini mungkin belum terbaru." />}
+          {!!s.catalogError && catalog.length > 0 && (
+            <Notice message="Data tersimpan dari sinkronisasi terakhir yang berhasil; daftar ini mungkin belum terbaru." />
+          )}
           {!!s.catalogError && !s.catalogLoading && (
             <Button
               secondary
@@ -202,7 +257,18 @@ export default function Catalog() {
             value={query}
             onChangeText={setQuery}
           />
-          {index === null && (
+          <Button
+            secondary
+            title={
+              filtersOpen
+                ? "Tutup filter"
+                : muscle !== "full" || equipment !== "all"
+                  ? "Ubah filter aktif"
+                  : "Filter otot dan alat"
+            }
+            onPress={() => setFiltersOpen(!filtersOpen)}
+          />
+          {index === null && filtersOpen && (
             <>
               <Chips
                 values={[
@@ -239,24 +305,40 @@ export default function Catalog() {
           s.plan?.items.some((p) => p.exercise.id === item.id);
         return (
           <View style={styles.card}>
-            <FavoriteToggle exercise={item} />
-            <ExercisePhoto exercise={item} />
-            <ExerciseInfo exercise={item} />
-            <Button
-              secondary
-              title="Lihat panduan"
-              onPress={() =>
-                router.push({
-                  pathname: "/exercise/[id]",
-                  params: { id: item.id },
-                })
-              }
-            />
-            <Button
-              title={added ? "Sudah ditambahkan" : "Tambahkan gerakan"}
-              disabled={added || !s.plan}
-              onPress={() => choose(item)}
-            />
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 10 }}
+            >
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={"Lihat panduan " + item.name}
+                onPress={() =>
+                  router.push({
+                    pathname: "/exercise/[id]",
+                    params: { id: item.id },
+                  })
+                }
+                style={{
+                  flex: 1,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 12,
+                  minHeight: 68,
+                }}
+              >
+                <ExercisePhoto exercise={item} compact />
+                <View style={{ flex: 1 }}>
+                  <ExerciseInfo exercise={item} />
+                </View>
+              </Pressable>
+              <FavoriteToggle exercise={item} />
+            </View>
+            {s.plan && (
+              <Button
+                title={added ? "Sudah ditambahkan" : "Tambahkan gerakan"}
+                disabled={added || !s.plan}
+                onPress={() => choose(item)}
+              />
+            )}
           </View>
         );
       }}

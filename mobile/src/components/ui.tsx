@@ -1,9 +1,9 @@
+import { MotionPress, Fill, Reveal } from "./motion";
 import React, { PropsWithChildren, useState } from "react";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   Text,
   TextInput,
@@ -33,7 +33,12 @@ export function Screen({
   standalone = false,
   scrollViewRef,
   onContentSizeChange,
-}: PropsWithChildren<{ footer?: React.ReactNode; standalone?: boolean; scrollViewRef?: React.Ref<React.ComponentRef<typeof ScrollView>>; onContentSizeChange?: (width: number, height: number) => void }>) {
+}: PropsWithChildren<{
+  footer?: React.ReactNode;
+  standalone?: boolean;
+  scrollViewRef?: React.Ref<React.ComponentRef<typeof ScrollView>>;
+  onContentSizeChange?: (width: number, height: number) => void;
+}>) {
   const insets = useSafeAreaInsets();
   return (
     <KeyboardAvoidingView
@@ -58,7 +63,10 @@ export function Screen({
       {footer ? (
         <View
           style={{
-            paddingHorizontal: space.xl,
+            width: "100%",
+            maxWidth: 540,
+            alignSelf: "center",
+            paddingHorizontal: 20,
             paddingTop: space.md,
             paddingBottom: Math.max(insets.bottom, space.md),
             backgroundColor: colors.background,
@@ -88,7 +96,7 @@ export function Button({
   testID?: string;
 }) {
   return (
-    <Pressable
+    <MotionPress
       testID={testID}
       accessibilityRole="button"
       accessibilityState={{ disabled: disabled || busy, busy }}
@@ -119,7 +127,7 @@ export function Button({
           {title}
         </Txt>
       )}
-    </Pressable>
+    </MotionPress>
   );
 }
 export function Input({ label, ...props }: TextInputProps & { label: string }) {
@@ -160,8 +168,10 @@ export function Chips<T extends string>({
           ? selected.includes(v)
           : selected === v;
         return (
-          <Pressable
+          <MotionPress
             key={v}
+            containerStyle={{ borderRadius: radius.md }}
+            tint={active ? colors.primarySoft : colors.surface}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
             onPress={() => onSelect(v)}
@@ -169,7 +179,7 @@ export function Chips<T extends string>({
               styles.chip,
               {
                 borderColor: active ? colors.primary : colors.outline,
-                backgroundColor: active ? colors.accent : colors.surface,
+                backgroundColor: "transparent",
                 opacity: pressed ? 0.7 : 1,
               },
             ]}
@@ -178,10 +188,69 @@ export function Chips<T extends string>({
               {active ? "✓ " : ""}
               {names?.[v] ?? v}
             </Txt>
-          </Pressable>
+          </MotionPress>
         );
       })}
     </View>
+  );
+}
+export function OptionRow({
+  label,
+  description,
+  selected,
+  onPress,
+}: {
+  label: string;
+  description: string;
+  selected: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <MotionPress
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
+      onPress={onPress}
+      style={{
+        minHeight: 72,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 12,
+        padding: 14,
+        borderRadius: 12,
+        borderWidth: 1,
+        backgroundColor: selected ? colors.primarySoft : colors.surface,
+        borderColor: selected ? colors.primary : colors.border,
+      }}
+    >
+      <View style={{ flex: 1, gap: 2 }}>
+        <Txt variant="label">{label}</Txt>
+        <Txt variant="small" color={colors.muted}>
+          {description}
+        </Txt>
+      </View>
+      <View
+        style={{
+          width: 20,
+          height: 20,
+          borderRadius: 10,
+          borderWidth: 1.5,
+          borderColor: selected ? colors.primary : colors.outline,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {selected && (
+          <View
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: 5,
+              backgroundColor: colors.primary,
+            }}
+          />
+        )}
+      </View>
+    </MotionPress>
   );
 }
 export function Notice({
@@ -192,9 +261,11 @@ export function Notice({
   error?: boolean;
 }) {
   return (
-    <View accessibilityLiveRegion="polite" style={styles.notice}>
-      <Txt color={error ? colors.error : colors.muted}>{message}</Txt>
-    </View>
+    <Reveal>
+      <View accessibilityLiveRegion="polite" style={styles.notice}>
+        <Txt color={error ? colors.error : colors.muted}>{message}</Txt>
+      </View>
+    </Reveal>
   );
 }
 export function ScreenHeader({
@@ -248,15 +319,14 @@ export function Progress({ value, label }: { value: number; label: string }) {
       <Txt variant="small">{label}</Txt>
       <View
         accessibilityRole="progressbar"
-        accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}
+        accessibilityValue={{
+          min: 0,
+          max: 100,
+          now: Math.round(Math.max(0, Math.min(1, value)) * 100),
+        }}
         style={styles.track}
       >
-        <View
-          style={[
-            styles.bar,
-            { width: `${Math.min(100, Math.max(0, value * 100))}%` },
-          ]}
-        />
+        <Fill value={value} color={colors.primary} />
       </View>
     </View>
   );
@@ -264,10 +334,11 @@ export function Progress({ value, label }: { value: number; label: string }) {
 export const styles = StyleSheet.create({
   fill: { flex: 1, backgroundColor: colors.background },
   screen: {
-    padding: space.xl,
-    gap: space.xl,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    gap: 16,
     width: "100%",
-    maxWidth: 720,
+    maxWidth: 540,
     alignSelf: "center",
   },
   group: { gap: space.sm },
@@ -429,7 +500,7 @@ export const styles = StyleSheet.create({
     height: 8,
     borderRadius: radius.round,
     overflow: "hidden",
-    backgroundColor: "#7088DE",
+    backgroundColor: colors.primary,
   },
   activeProgress: {
     height: 8,
@@ -496,7 +567,7 @@ export const styles = StyleSheet.create({
   },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: space.sm },
   button: {
-    minHeight: 50,
+    minHeight: 52,
     padding: space.md,
     borderRadius: radius.lg,
     borderWidth: 1,

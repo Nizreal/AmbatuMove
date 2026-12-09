@@ -4,22 +4,22 @@
     "slug": "ambatumove",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/brand.png",
+    "icon": "./assets/brand-v2.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/brand.png",
-        "backgroundColor": "#2947B6"
+        "foregroundImage": "./assets/brand-v2.png",
+        "backgroundColor": "#F5F7F3"
       },
       "predictiveBackGestureEnabled": false,
       "package": "app.ambatumove.mobile",
       "softwareKeyboardLayoutMode": "resize"
     },
     "web": {
-      "favicon": "./assets/brand.png"
+      "favicon": "./public/favicon-teal-v2.png"
     },
     "plugins": [
       "expo-router",
@@ -34,12 +34,14 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F5F8FF",
-          "image": "./assets/brand.png",
+          "backgroundColor": "#F5F7F3",
+          "image": "./assets/brand-v2.png",
           "imageWidth": 160
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "./scripts/with-ambatufit.cjs",
+      "expo-status-bar"
     ],
     "scheme": "ambatumove"
   }

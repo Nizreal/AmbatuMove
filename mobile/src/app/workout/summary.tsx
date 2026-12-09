@@ -34,6 +34,7 @@ export default function Summary() {
       <SessionSummary session={session} />
       {!!error && <Notice error message={error} />}
       <Notice
+        key={saved ? "saved" : "draft"}
         message={
           saved
             ? "Hasil workout tersimpan di akun AmbatuMove."
@@ -50,7 +51,7 @@ export default function Summary() {
         <>
           <Button
             title="Lihat riwayat"
-            onPress={() => router.replace("/(tabs)/history")}
+            onPress={() => router.replace("/history")}
           />
           <Button
             secondary

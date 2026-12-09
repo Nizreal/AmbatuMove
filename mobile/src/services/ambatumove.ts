@@ -612,7 +612,7 @@ function workoutRequest(
         ? "gym_inventory"
         : "explicit",
     ...(c.environment === "gym" && c.gymId ? { gym_id: c.gymId } : {}),
-    ...(c.focus !== "full" ? { focus_muscles: focusToGroups(c.focus) } : {}),
+    ...(c.goal !== "cardio" && c.focus !== "full" ? { focus_muscles: focusToGroups(c.focus) } : {}),
     intensity: c.intensity,
     save: options.save,
     ...(options.seed === undefined ? {} : { seed: options.seed }),
@@ -620,6 +620,8 @@ function workoutRequest(
 }
 
 function focusToGroups(focus: string): string[] {
+  if (focus === "push") return ["chest","shoulders","triceps"];
+  if (focus === "pull") return ["back","biceps"];
   if (focus === "upper")
     return ["chest", "back", "shoulders", "biceps", "triceps"];
   if (focus === "lower")
@@ -661,6 +663,9 @@ export async function generateWorkout(
     throw error;
   }
   const raw = requireData(result, url);
+  return mapGeneratedPlan(raw, catalog, constraints, url);
+}
+export async function mapGeneratedPlan(raw: Record<string, any>, catalog: Exercise[], constraints: Constraints, url: string): Promise<Plan> {
   if (!raw || !Array.isArray(raw.sections))
     throw new ApiError("invalid-response", "Format workout tidak valid.", url);
   const indexed = new Map(catalog.map((exercise) => [exercise.id, exercise]));
@@ -893,4 +898,22 @@ export async function chatWithCoach(
   if (!data.answer || !["general", "caution", "urgent"].includes(data.safety_classification))
     throw new ApiError("invalid-response", "Format jawaban coach tidak valid.", `${AMBATUMOVE_API}${path}`);
   return data;
+}
+
+export type WeeklyDay = {date:string; day:string; kind:string; focus:string; session:Record<string, any> | null};
+export type WeeklyProgram = {id:string|null; schedule:WeeklyDay[]; generation?:{seed?:number}; saved:boolean};
+export async function generateWeek(c: Constraints, days: string[], token: string, save: boolean, seed?:number): Promise<WeeklyProgram> {
+  const single = workoutRequest(c,{save});
+  const date = new Date();
+  const start = [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
+  const path="/programs/generate";
+  const envelope=await request<Envelope<WeeklyProgram>>(path,{method:"POST",body:JSON.stringify({
+    goal:single.goal,workout_type:single.workout_type,experience_level:c.experience,weeks:1,days_per_week:days.length,
+    start_date:start,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",available_days:days,
+    session_duration_minutes:c.durationMinutes,environment:c.environment,space:c.space,available_equipment:c.equipment,
+    gym_id:single.gym_id,save,seed
+  })},AMBATUMOVE_API,token);
+  const program=requireData(envelope,AMBATUMOVE_API+path);
+  if(!Array.isArray(program.schedule))throw new ApiError("invalid-response","Format jadwal tidak sesuai.");
+  return program;
 }

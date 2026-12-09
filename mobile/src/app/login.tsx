@@ -9,6 +9,7 @@ export default function Login() {
   const s = useStore();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -19,6 +20,8 @@ export default function Login() {
       return setError("Masukkan alamat email yang valid.");
     if (password.length < 12)
       return setError("Kata sandi harus terdiri dari minimal 12 karakter.");
+    if (createAccount && confirmation !== password)
+      return setError("Konfirmasi kata sandi belum cocok.");
     setBusy(true);
     try {
       await s.login(email, password, createAccount);
@@ -30,29 +33,40 @@ export default function Login() {
   }
   return (
     <Screen standalone>
-      <View style={styles.loginBrand}>
-        <Image
-          source={require("../../assets/figma/brand-mark.png")}
-          resizeMode="contain"
-          style={{ width: 56, height: 48 }}
-          accessibilityLabel="AmbatuMove"
-        />
-        <Txt variant="heading" color={colors.primary}>
-          AmbatuMove
-        </Txt>
-      </View>
+      {!createAccount && (
+        <View
+          style={{
+            gap: 12,
+            alignItems: "flex-start",
+            marginTop: 84,
+          }}
+        >
+          <Image
+            source={require("../../assets/figma/login-mark-v2.png")}
+            resizeMode="contain"
+            style={{ width: 76, height: 65 }}
+            accessibilityLabel="AmbatuMove"
+          />
+          <Txt variant="heading" color={colors.primary}>
+            AMBATUMOVE
+          </Txt>
+        </View>
+      )}
       <View style={{ gap: space.sm }}>
-        <Txt variant="title" color={createAccount ? colors.primary : colors.text}>
-          {createAccount ? "Buat akun AmbatuMove" : "Selamat datang"}
+        <Txt variant="display">
+          {createAccount
+            ? "Mulai perjalananmu"
+            : "Selamat datang di AmbatuMove"}
         </Txt>
         <Txt color={colors.muted}>
-          Rencanakan latihan, jalani setiap gerakan, dan pantau progres Anda.
+          Latihan yang menyesuaikan waktu, alat, dan tujuanmu.
         </Txt>
       </View>
-      <View style={styles.group}>
+      <View style={[styles.group, { marginTop: createAccount ? 8 : 48 }]}>
         <Input
           label="Email"
           testID="email"
+          placeholder="nama@email.com"
           value={email}
           onChangeText={setEmail}
           autoCapitalize="none"
@@ -64,6 +78,7 @@ export default function Login() {
           <Input
             label="Kata sandi"
             testID="password"
+            placeholder="Masukkan kata sandi"
             value={password}
             onChangeText={setPassword}
             secureTextEntry={!show}
@@ -87,6 +102,17 @@ export default function Login() {
             </Txt>
           </Pressable>
         </View>
+        {createAccount && (
+          <Input
+            label="Konfirmasi kata sandi"
+            secureTextEntry={!show}
+            value={confirmation}
+            onChangeText={setConfirmation}
+            autoComplete="new-password"
+            returnKeyType="done"
+            onSubmitEditing={() => void submit()}
+          />
+        )}
       </View>
       {!!error && <Notice error message={error} />}
       <Button
@@ -98,13 +124,20 @@ export default function Login() {
       <Pressable
         accessibilityRole="button"
         onPress={() => {
+          setConfirmation("");
           setCreateAccount((value) => !value);
           setError("");
         }}
-        style={{ minHeight: 48, alignItems: "center", justifyContent: "center" }}
+        style={{
+          minHeight: 48,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
       >
         <Txt variant="label" color={colors.primary}>
-          {createAccount ? "Sudah punya akun? Masuk" : "Belum punya akun? Buat akun"}
+          {createAccount
+            ? "Sudah punya akun? Masuk"
+            : "Belum punya akun? Buat akun"}
         </Txt>
       </Pressable>
     </Screen>

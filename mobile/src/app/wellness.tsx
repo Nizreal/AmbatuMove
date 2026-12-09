@@ -55,14 +55,11 @@ export default function Wellness() {
         <WellnessAction
           icon="medical-bag"
           title="Bantuan profesional"
-          detail="Ketersediaan integrasi direktori · AmbatuFit"
+          detail="Dokter dan jadwal konsultasi · AmbatuFit"
           onPress={() => router.push("/professionals")}
         />
       </View>
-      <Txt variant="small" color={colors.muted}>
-        Catatan protein tersimpan di perangkat. Direktori AmbatuFit belum dapat
-        diakses; profil atau jadwal tidak akan ditampilkan dari data contoh.
-      </Txt>
+
     </Screen>
   );
 }
