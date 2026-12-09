@@ -431,7 +431,14 @@ func normalizeAndValidateUpsert(req *UpsertRequest) error {
 		return fmt.Errorf("%w: invalid environment", ErrInvalid)
 	}
 	if req.Space == "" {
-		req.Space = "medium"
+		switch req.Environment {
+		case "gym":
+			req.Space = "large"
+		case "outdoor":
+			req.Space = "unrestricted"
+		default:
+			req.Space = "medium"
+		}
 	}
 	if req.Space != "small" && req.Space != "medium" && req.Space != "large" && req.Space != "unrestricted" {
 		return fmt.Errorf("%w: invalid space", ErrInvalid)

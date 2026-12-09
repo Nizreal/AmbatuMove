@@ -7,5 +7,6 @@ routes = [
 ]
 
 [vars]
+AMBATUMOVE_BASE_URL = "https://nizdri.stei.fun/api/v1"
 AMBATUFIT_BASE_URL = "https://ambatufit.stei.fun/api/v1"
 AMBATUNOURISH_BASE_URL = "https://stb.stei.fun/api/v1"

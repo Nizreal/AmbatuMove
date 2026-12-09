@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/ambatumove/core/internal/catalog"
@@ -551,5 +552,125 @@ func TestGenerateAdaptsToGoalIntensityDurationAndAssumedGym(t *testing.T) {
 		if wID == mID && mID == cID {
 			t.Fatalf("cardio repeated identical exercise %s across all 3 sections", wID)
 		}
+	}
+}
+
+func TestPlannerExerciseScienceOrderingWarmupAndCardioCoherence(t *testing.T) {
+	service := newPlanner(t)
+	ctx := context.Background()
+	seed := int64(42)
+
+	// 1. 45-min gym strength session: no act_* placeholders, compounds ordered before isolations/core.
+	gymSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "strength", WorkoutType: "strength", DurationMinutes: 45,
+		ExperienceLevel: "intermediate", Environment: "gym", Space: "large",
+		EquipmentSource: "assumed_common_gym", Seed: &seed,
+	})
+	if err != nil {
+		t.Fatalf("gym Generate failed: %v", err)
+	}
+	catAll, _ := service.catalog.AllExercises(ctx)
+	byID := map[string]catalog.ExerciseSummary{}
+	for _, ex := range catAll {
+		byID[ex.ID] = ex
+	}
+	lastTier := 0
+	for _, sec := range gymSess.Sections {
+		if sec.Type != "main" {
+			continue
+		}
+		for _, it := range sec.Items {
+			if strings.HasPrefix(it.ExerciseID, "act_") {
+				t.Fatalf("unexpected generic placeholder %s in gym strength main section", it.ExerciseID)
+			}
+			tier := exerciseTier(byID[it.ExerciseID].MovementPattern)
+			if tier < lastTier {
+				t.Fatalf("exercises out of NSCA compound->isolation order: %s (tier %d) after tier %d", it.ExerciseID, tier, lastTier)
+			}
+			lastTier = tier
+		}
+	}
+
+	// 2. FocusMuscles on chest still gets mobility warmup/cooldown (not bench press warmup).
+	chestSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "hypertrophy", WorkoutType: "strength", DurationMinutes: 30,
+		ExperienceLevel: "intermediate", Environment: "gym", Space: "medium",
+		FocusMuscles: []string{"chest"}, EquipmentSource: "assumed_common_gym", Seed: &seed,
+	})
+	if err != nil || len(chestSess.Sections) != 3 {
+		t.Fatalf("chest Generate failed: err=%v sections=%d", err, len(chestSess.Sections))
+	}
+	warmEx := byID[chestSess.Sections[0].Items[0].ExerciseID]
+	coolEx := byID[chestSess.Sections[2].Items[0].ExerciseID]
+	if warmEx.Category != "mobility" || coolEx.Category != "mobility" {
+		t.Fatalf("expected mobility warmup/cooldown for chest session, got %s and %s", warmEx.ID, coolEx.ID)
+	}
+
+	// 3. Outdoor cardio with bicycle available never mixes cycling and running.
+	bikeSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "endurance", WorkoutType: "cardio", DurationMinutes: 30,
+		ExperienceLevel: "beginner", Environment: "outdoor", Space: "unrestricted",
+		AvailableEquipment: []string{"bicycle"}, Seed: &seed,
+	})
+	if err != nil {
+		t.Fatalf("outdoor cardio Generate failed: %v", err)
+	}
+	hasCycle, hasRun := false, false
+	for _, sec := range bikeSess.Sections {
+		for _, it := range sec.Items {
+			if it.ExerciseID == "act_cycle_outdoor" {
+				hasCycle = true
+			}
+			if it.ExerciseID == "act_run_outdoor" {
+				hasRun = true
+			}
+		}
+	}
+	if hasCycle && hasRun {
+		t.Fatalf("outdoor cardio mixed cycling and running in one session: %+v", bikeSess.Sections)
+	}
+
+	// 4. 45-min mixed workout includes multiple strength exercises plus cardio.
+	mixedSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "general_fitness", WorkoutType: "mixed", DurationMinutes: 45,
+		ExperienceLevel: "intermediate", Environment: "gym", Space: "large",
+		EquipmentSource: "assumed_common_gym", Seed: &seed,
+	})
+	if err != nil {
+		t.Fatalf("mixed Generate failed: %v", err)
+	}
+	mainItems := mixedSess.Sections[1].Items
+	if len(mainItems) < 3 {
+		t.Fatalf("expected >=3 main items in 45m mixed session (strengths + cardio), got %d", len(mainItems))
+	}
+
+	// 5. Space is inferred from environment when omitted, and cardio intensity ranks activities sensibly.
+	gymNoSpace, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "strength", WorkoutType: "strength", DurationMinutes: 20,
+		ExperienceLevel: "beginner", Environment: "gym", EquipmentSource: "assumed_common_gym", Seed: &seed,
+	})
+	if err != nil || gymNoSpace.Constraints.Space != "large" {
+		t.Fatalf("expected gym default space=large, got %q err=%v", gymNoSpace.Constraints.Space, err)
+	}
+	outLow, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "endurance", WorkoutType: "cardio", DurationMinutes: 20,
+		ExperienceLevel: "intermediate", Environment: "outdoor", Intensity: "low", Seed: &seed,
+	})
+	if err != nil || outLow.Constraints.Space != "unrestricted" || outLow.Sections[0].Items[0].ExerciseID != "act_walk_outdoor" {
+		t.Fatalf("expected outdoor low cardio=act_walk_outdoor & space=unrestricted, got %+v err=%v", outLow, err)
+	}
+	outVig, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "endurance", WorkoutType: "cardio", DurationMinutes: 20,
+		ExperienceLevel: "intermediate", Environment: "outdoor", Intensity: "vigorous", Seed: &seed,
+	})
+	if err != nil || outVig.Sections[1].Items[0].ExerciseID != "act_run_outdoor" {
+		t.Fatalf("expected outdoor vigorous main=act_run_outdoor, got %+v err=%v", outVig.Sections, err)
+	}
+
+	// 6. Exercise quality heuristic ranks multi-muscle S-tier staples ahead of narrow isolations.
+	bench := catalog.ExerciseSummary{ID: "ex_barbell_bench_press", PrimaryMuscles: []string{"chest"}, RequiredEquipment: []string{"barbell", "flat_bench"}}
+	wrist := catalog.ExerciseSummary{ID: "ex_wrist_roller_forearm_curl", PrimaryMuscles: []string{"forearms"}, RequiredEquipment: []string{"dumbbell"}}
+	if exerciseQualityScore(bench, true) <= exerciseQualityScore(wrist, true) {
+		t.Fatalf("expected bench (%d) > wrist curl (%d)", exerciseQualityScore(bench, true), exerciseQualityScore(wrist, true))
 	}
 }

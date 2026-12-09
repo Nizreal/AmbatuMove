@@ -8,6 +8,7 @@ import (
 	"fmt"
 	mathrand "math/rand"
 	"sort"
+	"strings"
 
 	"github.com/ambatumove/core/internal/catalog"
 	"github.com/ambatumove/core/internal/gyms"
@@ -50,6 +51,9 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 		return Session{}, nil, err
 	}
 	request.Goal = NormalizeGoal(request.Goal)
+	if request.Space == "" {
+		request.Space = defaultSpaceForEnvironment(request.Environment)
+	}
 	if err := validateRequest(request); err != nil {
 		return Session{}, nil, err
 	}
@@ -117,7 +121,7 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 	}
 	blocked := makeSet(request.ExcludedExerciseIDs)
 	preferred := makeSet(request.PreferredActivityIDs)
-	filter := func(category string) []catalog.ExerciseSummary {
+	filter := func(category string, applyFocus bool) []catalog.ExerciseSummary {
 		items := make([]catalog.ExerciseSummary, 0)
 		for _, exercise := range all {
 			if ctx.Err() != nil {
@@ -126,7 +130,7 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 			if exercise.Category != category || blocked[exercise.ID] || !levelAllowed(exercise.Difficulty, request.ExperienceLevel) || !spaceAllowed(exercise.MinimumSpace, request.Space) || !environmentAllowed(exercise.Environments, request.Environment) || !equipmentAllowed(exercise.RequiredEquipment, available) {
 				continue
 			}
-			if len(request.FocusMuscles) > 0 && category != "cardio" && !hasAny(exercise.PrimaryMuscles, request.FocusMuscles) {
+			if applyFocus && len(request.FocusMuscles) > 0 && category != "cardio" && !hasAny(exercise.PrimaryMuscles, request.FocusMuscles) {
 				continue
 			}
 			if category == "cardio" && len(preferred) > 0 && !preferred[exercise.ID] {
@@ -136,7 +140,10 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 		}
 		return items
 	}
-	strength, mobility, cardio := filter("strength"), filter("mobility"), filter("cardio")
+	strength := preferConcreteExercises(filter("strength", true))
+	mobility := preferConcreteExercises(filter("mobility", true))
+	mobilityAll := preferConcreteExercises(filter("mobility", false))
+	cardio := filter("cardio", false)
 	if err := ctx.Err(); err != nil {
 		return Session{}, nil, err
 	}
@@ -174,7 +181,7 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 	if err := ctx.Err(); err != nil {
 		return Session{}, nil, err
 	}
-	return assemble(request, seed, candidates, strength, cardio, mobility, warnings, equipmentAssumed), nil, nil
+	return assemble(request, seed, chooser, candidates, strength, cardio, mobility, mobilityAll, warnings, equipmentAssumed), nil, nil
 }
 
 func validateRequest(request GenerateRequest) error {
@@ -186,7 +193,7 @@ func validateRequest(request GenerateRequest) error {
 		return ErrInvalidRequest
 	}
 	if request.Space == "" {
-		request.Space = "medium"
+		request.Space = defaultSpaceForEnvironment(request.Environment)
 	}
 	if !oneOf(request.Space, "small", "medium", "large", "unrestricted") {
 		return ErrInvalidRequest
@@ -200,11 +207,11 @@ func validateRequest(request GenerateRequest) error {
 	return nil
 }
 
-func assemble(request GenerateRequest, seed int64, candidates, strength, cardio, mobility []catalog.ExerciseSummary, warnings []string, equipmentAssumed bool) Session {
+func assemble(request GenerateRequest, seed int64, chooser *mathrand.Rand, candidates, strength, cardio, mobility, mobilityAll []catalog.ExerciseSummary, warnings []string, equipmentAssumed bool) Session {
 	duration := request.DurationMinutes * 60
 	space := request.Space
 	if space == "" {
-		space = "medium"
+		space = defaultSpaceForEnvironment(request.Environment)
 	}
 	intensity := request.Intensity
 	if intensity == "" {
@@ -230,40 +237,25 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 			warm, cool = duration/5, duration/5
 		}
 	}
+	preferEquipment := request.Environment == "gym" || hasNonBodyweight(request.AvailableEquipment)
 	if request.WorkoutType == "cardio" {
-		if len(mobility) > 0 && warm > 0 && cool > 0 {
-			addTimed("warmup", mobility[0].ID, "low", warm)
-			main := duration - warm - cool
-			if duration >= 1800 && len(candidates) > 1 && len(request.PreferredActivityIDs) == 0 {
-				first := main / 2
-				addTimed("main", candidates[0].ID, intensity, first)
-				addTimed("main", candidates[1].ID, intensity, main-first)
-			} else {
-				addTimed("main", candidates[0].ID, intensity, main)
-			}
-			coolID := mobility[0].ID
-			if len(mobility) > 1 {
-				coolID = mobility[1].ID
-			}
+		primary := selectCardioActivity(candidates, request.Environment, intensity, chooser)
+		if len(mobilityAll) > 0 && warm > 0 && cool > 0 {
+			warmID, coolID := selectWarmupCooldown(mobilityAll, candidates, request.FocusMuscles, "cardio", chooser)
+			addTimed("warmup", warmID, "low", warm)
+			addTimed("main", primary.ID, intensity, duration-warm-cool)
 			addTimed("cooldown", coolID, "low", cool)
-		} else if len(candidates) > 1 && len(request.PreferredActivityIDs) == 0 && warm > 0 && cool > 0 {
-			addTimed("warmup", candidates[0].ID, "low", warm)
-			addTimed("main", candidates[1].ID, intensity, duration-warm-cool)
-			addTimed("cooldown", candidates[0].ID, "low", cool)
+		} else if len(request.PreferredActivityIDs) == 0 && warm > 0 && cool > 0 && primary.ID == "act_run_outdoor" && hasExerciseID(candidates, "act_walk_outdoor") {
+			addTimed("warmup", "act_walk_outdoor", "low", warm)
+			addTimed("main", "act_run_outdoor", intensity, duration-warm-cool)
+			addTimed("cooldown", "act_walk_outdoor", "low", cool)
 		} else {
-			addTimed("main", candidates[0].ID, intensity, duration)
+			addTimed("main", primary.ID, intensity, duration)
 		}
 	} else {
-		warmList := mobility
-		if len(warmList) == 0 {
-			warmList = candidates
-		}
-		coolList := mobility
-		if len(coolList) == 0 {
-			coolList = candidates
-		}
+		warmID, coolID := selectWarmupCooldown(mobilityAll, candidates, request.FocusMuscles, request.WorkoutType, chooser)
 		if warm > 0 {
-			addTimed("warmup", warmList[0].ID, "low", warm)
+			addTimed("warmup", warmID, "low", warm)
 		}
 		mainDuration := duration - warm - cool
 		if request.WorkoutType == "mobility" {
@@ -274,16 +266,16 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 				addTimed("main", list[i].ID, "moderate", seconds)
 			}
 		} else if request.WorkoutType == "mixed" {
-			// Reserve meaningful time for one strength movement and one requested cardio mode.
-			strengthBudget := mainDuration / 2
-			if strengthBudget < 1 {
-				strengthBudget = 1
+			// Reserve ~55% of main time for balanced compound strength work and ~45% for cardio.
+			strengthBudget := max(1, (mainDuration*55)/100)
+			sets, reps, rest := prescriptionTargets(request.ExperienceLevel, request.Goal, intensity)
+			perItem := sets*reps*3 + (sets-1)*rest + 15
+			targetCount := min(4, max(1, strengthBudget/max(1, perItem)))
+			selected := selectStrengthExercises(strength, min(len(strength), targetCount), preferEquipment, chooser)
+			for _, ex := range selected {
+				addStrengthItem(&sections, &order, ex, request.ExperienceLevel, request.Goal, intensity, strengthBudget/len(selected))
 			}
-			addStrengthItem(&sections, &order, strength[0], request.ExperienceLevel, request.Goal, intensity, strengthBudget)
-			cardioBudget := mainDuration - strengthBudget
-			if cardioBudget < 1 {
-				cardioBudget = 1
-			}
+			cardioBudget := max(1, mainDuration-strengthBudget)
 			addTimed("main", cardio[0].ID, intensity, cardioBudget)
 		} else {
 			pool := choosePool(strength, candidates)
@@ -291,15 +283,12 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 			perItem := sets*reps*3 + (sets-1)*rest + 15
 			targetCount := min(8, max(1, mainDuration/max(1, perItem)))
 			count := min(len(pool), targetCount)
-			for i := 0; i < count; i++ {
-				addStrengthItem(&sections, &order, pool[i], request.ExperienceLevel, request.Goal, intensity, mainDuration/count)
+			selected := selectStrengthExercises(pool, count, preferEquipment, chooser)
+			for _, ex := range selected {
+				addStrengthItem(&sections, &order, ex, request.ExperienceLevel, request.Goal, intensity, mainDuration/len(selected))
 			}
 		}
 		if cool > 0 {
-			coolID := coolList[0].ID
-			if len(coolList) > 1 && coolID == warmList[0].ID {
-				coolID = coolList[1].ID
-			}
 			addTimed("cooldown", coolID, "low", cool)
 		}
 	}
@@ -902,3 +891,234 @@ func min(a, b int) int {
 }
 
 var _ = fmt.Sprintf
+
+func preferConcreteExercises(items []catalog.ExerciseSummary) []catalog.ExerciseSummary {
+	concrete := make([]catalog.ExerciseSummary, 0, len(items))
+	for _, item := range items {
+		if !strings.HasPrefix(item.ID, "act_") {
+			concrete = append(concrete, item)
+		}
+	}
+	if len(concrete) > 0 {
+		return concrete
+	}
+	return items
+}
+
+func exerciseTier(pattern string) int {
+	switch pattern {
+	case "squat", "hip_hinge", "horizontal_push", "horizontal_pull", "vertical_push", "vertical_pull":
+		return 1
+	case "lunge", "single_leg", "loaded_carry", "power", "isometric_squat":
+		return 2
+	default:
+		return 3
+	}
+}
+
+func usesNonBodyweight(ex catalog.ExerciseSummary) bool {
+	for _, eq := range ex.RequiredEquipment {
+		if eq != "bodyweight" {
+			return true
+		}
+	}
+	return false
+}
+
+func hasNonBodyweight(equipment []string) bool {
+	for _, eq := range equipment {
+		if eq != "bodyweight" {
+			return true
+		}
+	}
+	return false
+}
+
+func hasExerciseID(items []catalog.ExerciseSummary, id string) bool {
+	for _, item := range items {
+		if item.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+var stapleExerciseBonus = map[string]bool{
+	"ex_barbell_back_squat": true, "ex_barbell_bench_press": true, "ex_barbell_deadlift": true,
+	"ex_barbell_row": true, "ex_rdl": true, "ex_barbell_overhead_press": true,
+	"ex_barbell_hip_thrust": true, "ex_incline_barbell_bench_press": true, "ex_close_grip_bench_press": true,
+	"ex_dumbbell_bench_press": true, "ex_incline_dumbbell_press": true, "ex_dumbbell_row": true,
+	"ex_dumbbell_shoulder_press": true, "ex_arnold_press": true, "ex_bulgarian_split_squat": true,
+	"ex_goblet_squat": true, "ex_dumbbell_rdl": true, "ex_pull_up": true, "ex_chin_up": true,
+	"ex_chest_dip": true, "ex_lat_pulldown": true, "ex_cable_row": true, "ex_face_pull": true,
+	"ex_cable_overhead_triceps_extension": true, "ex_hammer_curl": true, "ex_incline_dumbbell_curl": true,
+	"ex_push_up": true, "ex_bodyweight_squat": true, "ex_plank": true, "ex_hanging_leg_raise": true,
+}
+
+func exerciseQualityScore(ex catalog.ExerciseSummary, preferEquipment bool) int {
+	score := len(ex.PrimaryMuscles)
+	if stapleExerciseBonus[ex.ID] {
+		score += 2
+	}
+	if preferEquipment && usesNonBodyweight(ex) {
+		score += 2
+	}
+	return score
+}
+
+func selectStrengthExercises(pool []catalog.ExerciseSummary, count int, preferEquipment bool, chooser *mathrand.Rand) []catalog.ExerciseSummary {
+	if len(pool) == 0 || count <= 0 {
+		return nil
+	}
+	if count >= len(pool) {
+		count = len(pool)
+	}
+	type scoredEx struct {
+		ex    catalog.ExerciseSummary
+		score int
+	}
+	ranked := make([]scoredEx, len(pool))
+	for i, ex := range pool {
+		jitter := 0
+		if chooser != nil {
+			jitter = chooser.Intn(3)
+		}
+		ranked[i] = scoredEx{ex: ex, score: exerciseQualityScore(ex, preferEquipment) + jitter}
+	}
+	if chooser != nil {
+		chooser.Shuffle(len(ranked), func(i, j int) { ranked[i], ranked[j] = ranked[j], ranked[i] })
+	}
+	sort.SliceStable(ranked, func(i, j int) bool {
+		ti, tj := exerciseTier(ranked[i].ex.MovementPattern), exerciseTier(ranked[j].ex.MovementPattern)
+		if ti != tj {
+			return ti < tj
+		}
+		return ranked[i].score > ranked[j].score
+	})
+
+	selected := make([]catalog.ExerciseSummary, 0, count)
+	usedIdx := make([]bool, len(ranked))
+	seenPattern := make(map[string]bool)
+	for i, entry := range ranked {
+		if len(selected) == count {
+			break
+		}
+		if !seenPattern[entry.ex.MovementPattern] {
+			seenPattern[entry.ex.MovementPattern] = true
+			selected = append(selected, entry.ex)
+			usedIdx[i] = true
+		}
+	}
+	for i, entry := range ranked {
+		if len(selected) == count {
+			break
+		}
+		if !usedIdx[i] {
+			selected = append(selected, entry.ex)
+			usedIdx[i] = true
+		}
+	}
+	sort.SliceStable(selected, func(i, j int) bool {
+		return exerciseTier(selected[i].MovementPattern) < exerciseTier(selected[j].MovementPattern)
+	})
+	return selected
+}
+
+func selectWarmupCooldown(mobilityPool, fallback []catalog.ExerciseSummary, focusMuscles []string, workoutType string, chooser *mathrand.Rand) (string, string) {
+	pool := mobilityPool
+	if len(pool) == 0 {
+		pool = fallback
+	}
+	if len(pool) == 0 {
+		return "", ""
+	}
+	upperFocus := hasAny(focusMuscles, []string{"chest", "back", "shoulders", "biceps", "triceps", "forearms"})
+	lowerFocus := workoutType == "cardio" || hasAny(focusMuscles, []string{"quadriceps", "hamstrings", "glutes", "calves"})
+
+	score := func(ex catalog.ExerciseSummary) int {
+		s := 0
+		if upperFocus {
+			switch ex.ID {
+			case "ex_shoulder_circles", "ex_thoracic_rotation", "ex_cat_cow":
+				s += 3
+			}
+		}
+		if lowerFocus {
+			switch ex.ID {
+			case "ex_ankle_rock", "ex_hip_flexor_mobility", "ex_hamstring_mobility":
+				s += 3
+			}
+		}
+		if !upperFocus && !lowerFocus {
+			switch ex.ID {
+			case "ex_cat_cow", "ex_thoracic_rotation", "ex_hip_flexor_mobility", "ex_shoulder_circles":
+				s += 2
+			}
+		}
+		return s
+	}
+
+	ranked := append([]catalog.ExerciseSummary(nil), pool...)
+	if chooser != nil {
+		chooser.Shuffle(len(ranked), func(i, j int) { ranked[i], ranked[j] = ranked[j], ranked[i] })
+	}
+	sort.SliceStable(ranked, func(i, j int) bool {
+		return score(ranked[i]) > score(ranked[j])
+	})
+	warmID := ranked[0].ID
+	coolID := warmID
+	if len(ranked) > 1 {
+		coolID = ranked[1].ID
+	}
+	return warmID, coolID
+}
+
+func defaultSpaceForEnvironment(env string) string {
+	switch env {
+	case "gym":
+		return "large"
+	case "outdoor":
+		return "unrestricted"
+	default:
+		return "medium"
+	}
+}
+
+func selectCardioActivity(candidates []catalog.ExerciseSummary, environment, intensity string, chooser *mathrand.Rand) catalog.ExerciseSummary {
+	if len(candidates) == 1 {
+		return candidates[0]
+	}
+	score := func(ex catalog.ExerciseSummary) int {
+		s := 0
+		if environment == "gym" && ex.ID != "act_marching_in_place" && ex.ID != "ex_outdoor_park_circuit" {
+			s += 2
+		}
+		switch intensity {
+		case "low":
+			if ex.MovementPattern == "walking" || ex.ID == "act_marching_in_place" {
+				s += 4
+			} else if ex.MovementPattern == "cycling" {
+				s += 2
+			}
+		case "vigorous":
+			if ex.MovementPattern == "running" || ex.ID == "ex_rowing_machine_interval" {
+				s += 4
+			} else if ex.MovementPattern == "cycling" {
+				s += 3
+			}
+		default:
+			if ex.MovementPattern == "cycling" || ex.MovementPattern == "walking" || ex.ID == "ex_rowing_machine_interval" {
+				s += 2
+			}
+		}
+		return s
+	}
+	ranked := append([]catalog.ExerciseSummary(nil), candidates...)
+	if chooser != nil {
+		chooser.Shuffle(len(ranked), func(i, j int) { ranked[i], ranked[j] = ranked[j], ranked[i] })
+	}
+	sort.SliceStable(ranked, func(i, j int) bool {
+		return score(ranked[i]) > score(ranked[j])
+	})
+	return ranked[0]
+}

@@ -18,20 +18,19 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Structured bodyweight circuit or session building whole-body muscular endurance and movement control.",
+    "description": "Rangkaian latihan berat badan terstruktur untuk membangun kekuatan dan daya tahan otot seluruh tubuh tanpa alat.",
     "secondary_muscles": [
       "core",
       "glutes",
       "quadriceps"
     ],
     "instructions": [
-      "Warm up joints and major muscle groups for 3 to 5 minutes.",
-      "Move through controlled bodyweight exercises with steady breathing and rest as needed.",
-      "Stop a set early if form breaks down or sharp discomfort occurs."
+      "Pilih 4 hingga 6 gerakan berat badan dasar seperti squat, push-up, lunge, dan plank.",
+      "Lakukan setiap gerakan selama 30–45 detik dengan kontrol penuh, lalu istirahat 15–30 detik.",
+      "Jaga pernapasan tetap stabil dan perhatikan postur tulang belakang di setiap repetisi."
     ],
     "cautions": [
-      "Progress volume or pace gradually if new to regular training.",
-      "Use low-impact variations if knees or joints feel sensitive."
+      "Kurangi tempo atau beralih ke variasi yang lebih ringan jika teknik mulai menurun karena kelelahan."
     ],
     "active": true
   },
@@ -52,20 +51,19 @@
       "outdoor"
     ],
     "minimum_space": "unrestricted",
-    "description": "Outdoor aerobic ride over flat or undulating routes to build cardiovascular stamina and lower-body endurance.",
+    "description": "Bersepeda aerobik di luar ruangan pada rute datar atau berbukit untuk melatih kebugaran jantung dan daya tahan kaki.",
     "secondary_muscles": [
       "calves",
       "glutes",
       "hamstrings"
     ],
     "instructions": [
-      "Check brakes, tire pressure, and chain before riding.",
-      "Adjust saddle height for a slight knee bend at the bottom of the pedal stroke.",
-      "Maintain a steady cadence and signal turns clearly in traffic."
+      "Sesuaikan tinggi sadel sehingga lutut sedikit menekuk saat pedal berada di posisi paling bawah.",
+      "Gunakan helm dan perlengkapan keselamatan, lalu mulai dengan kayuhan ringan selama 5 menit sebagai pemanasan.",
+      "Pertahankan irama kayuhan yang stabil dan aman sesuai kondisi lalu lintas."
     ],
     "cautions": [
-      "Wear a properly fitted helmet and visible clothing, especially on busy or hilly roads.",
-      "Watch for wet pavement, gravel, and potholes in Bandung traffic and climbs."
+      "Waspadai kondisi jalan, persimpangan, dan lalu lintas; bawa air minum agar tidak dehidrasi."
     ],
     "active": true
   },
@@ -87,19 +85,19 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Low-impact indoor cycling session supporting aerobic conditioning and leg endurance at controlled resistance.",
+    "description": "Latihan sepeda statis di dalam ruangan yang ramah sendi untuk meningkatkan kapasitas aerobik dan kekuatan otot kaki.",
     "secondary_muscles": [
       "calves",
       "glutes",
       "hamstrings"
     ],
     "instructions": [
-      "Set seat height so your knee stays slightly bent at the lowest pedal point.",
-      "Keep your torso relaxed, core lightly braced, and knees tracking forward.",
-      "Increase resistance gradually and cool down for several minutes at low resistance."
+      "Atur ketinggian sadel sejajar dengan pinggul saat berdiri di samping sepeda.",
+      "Mulai dengan resistansi rendah selama beberapa menit, lalu tingkatkan ke level yang menantang namun tetap terkendali.",
+      "Jaga bahu tetap rileks dan hindari membungkuk berlebihan di atas setang."
     ],
     "cautions": [
-      "Avoid locking knees at full extension or rounding the lower back over the handlebars."
+      "Turunkan resistansi atau hentikan kayuhan jika terasa nyeri tajam pada lutut atau pusing."
     ],
     "active": true
   },
@@ -120,19 +118,19 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Accessible low-impact cardio movement to raise heart rate and warm up hips, legs, and arms in tight spaces.",
+    "description": "Gerakan kardio ringan di tempat yang mudah diakses untuk menaikkan detak jantung dan memanaskan otot.",
     "secondary_muscles": [
       "core",
       "glutes",
       "quadriceps"
     ],
     "instructions": [
-      "Stand tall with feet hip-width apart and swing arms naturally.",
-      "Lift one knee at a time to a comfortable height and alternate smoothly.",
-      "Breathe rhythmically and adjust tempo to stay within a conversational effort."
+      "Berdiri tegak dengan otot inti aktif dan tatapan ke depan.",
+      "Angkat lutut secara bergantian setinggi pinggul sambil mengayunkan lengan secara alami.",
+      "Atur tempo sesuai target intensitas dan mendaratlah dengan lembut di telapak kaki."
     ],
     "cautions": [
-      "Keep a wall or sturdy chair nearby if balance feels unsteady."
+      "Jaga permukaan lantai tidak licin dan kurangi tinggi angkatan lutut bila lutut terasa tidak nyaman."
     ],
     "active": true
   },
@@ -153,7 +151,7 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Continuous low-intensity movement sequence improving joint range of motion, posture, and warm-up readiness.",
+    "description": "Rangkaian gerakan intensitas rendah yang mengalir untuk meningkatkan rentang gerak sendi dan kelenturan tubuh.",
     "secondary_muscles": [
       "back",
       "core",
@@ -161,12 +159,12 @@
       "shoulders"
     ],
     "instructions": [
-      "Transition smoothly between stretches and controlled joint rotations.",
-      "Coordinate slow nasal or steady breathing with each phase of movement.",
-      "Stay within a pain-free range of motion."
+      "Lakukan setiap transisi gerakan secara perlahan sambil mengikuti irama napas dalam.",
+      "Gerakkan sendi hanya sampai batas nyaman tanpa memaksakan rentang gerak.",
+      "Fokus pada area bahu, tulang belakang, pinggul, dan pergelangan kaki."
     ],
     "cautions": [
-      "Do not force end-range positions or bounce into stretches."
+      "Hindari gerakan memantul secara tiba-tiba atau meregangkan sendi hingga muncul nyeri tajam."
     ],
     "active": true
   },
@@ -185,7 +183,7 @@
       "outdoor"
     ],
     "minimum_space": "unrestricted",
-    "description": "Outdoor endurance run building aerobic capacity, bone load tolerance, and running rhythm.",
+    "description": "Lari daya tahan di luar ruangan untuk meningkatkan kapasitas kardiovaskular dan kebugaran tubuh bagian bawah.",
     "secondary_muscles": [
       "calves",
       "glutes",
@@ -193,13 +191,12 @@
       "quadriceps"
     ],
     "instructions": [
-      "Warm up with brisk walking and dynamic leg swings before picking up pace.",
-      "Land lightly under your center of mass with a relaxed upper body and arm swing.",
-      "Finish with an easy walk to bring heart rate down gradually."
+      "Mulai dengan jalan cepat atau joging ringan selama 5 menit sebelum masuk ke kecepatan utama.",
+      "Pertahankan postur tegak sedikit condong ke depan dengan langkah kaki ringan di bawah pusat tubuh.",
+      "Akhiri dengan jalan santai selama beberapa menit untuk pendinginan."
     ],
     "cautions": [
-      "Increase weekly mileage gradually to reduce shin, knee, or Achilles overload.",
-      "Choose well-lit, even surfaces and stay hydrated."
+      "Pilih rute yang aman dengan permukaan rata; hentikan lari jika terjadi nyeri dada, pusing, atau nyeri sendi tajam."
     ],
     "active": true
   },
@@ -221,7 +218,7 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Controlled indoor running session on a motorized belt for steady-state aerobic or interval work.",
+    "description": "Latihan lari di atas treadmill dengan kecepatan dan tanjakan terkontrol untuk latihan kardio yang konsisten.",
     "secondary_muscles": [
       "calves",
       "glutes",
@@ -229,12 +226,12 @@
       "quadriceps"
     ],
     "instructions": [
-      "Attach the safety clip to your clothing and step onto the side rails first.",
-      "Start the belt at a walk, build to your target running speed, and stay centered on the belt.",
-      "Slow the belt down before stepping off."
+      "Pasang klip pengaman ke pakaian sebelum menyalakan mesin treadmill.",
+      "Mulai berjalan perlahan lalu naikkan kecepatan secara bertahap hingga kecepatan lari yang nyaman.",
+      "Pertahankan pandangan ke depan dan hindari berpegangan terus-menerus pada pegangan samping saat berlari."
     ],
     "cautions": [
-      "Avoid looking down sharply at the console or leaning heavily on the handrails while running."
+      "Jangan melompat turun saat sabuk masih bergerak; turunkan kecepatan bertahap sebelum berhenti."
     ],
     "active": true
   },
@@ -255,7 +252,7 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "General resistance-based workout session focused on progressive muscular strength and movement control.",
+    "description": "Sesi latihan beban umum yang berfokus pada penguatan otot progresif dan stabilitas sendi.",
     "secondary_muscles": [
       "back",
       "chest",
@@ -263,12 +260,12 @@
       "glutes"
     ],
     "instructions": [
-      "Select a load that allows clean technique for all planned repetitions.",
-      "Control both the lowering and lifting phases without momentum.",
-      "Rest adequately between sets to maintain quality."
+      "Lakukan pemanasan dinamis singkat sebelum mengangkat beban utama.",
+      "Pilih beban yang masih memungkinkan teknik gerakan tetap rapi di seluruh repetisi.",
+      "Berikan jeda istirahat antar set agar kualitas gerakan tetap terjaga."
     ],
     "cautions": [
-      "Avoid holding your breath continuously during heavy effort; exhale on exertion."
+      "Hentikan set bila teknik rusak atau muncul nyeri sendi yang tidak biasa."
     ],
     "active": true
   },
@@ -287,19 +284,19 @@
       "outdoor"
     ],
     "minimum_space": "unrestricted",
-    "description": "Low-impact outdoor walk supporting cardiovascular health, active recovery, and daily movement.",
+    "description": "Jalan kaki di luar ruangan yang ramah sendi untuk menjaga kesehatan jantung, pemulihan aktif, dan kebugaran harian.",
     "secondary_muscles": [
       "calves",
       "glutes",
       "quadriceps"
     ],
     "instructions": [
-      "Walk tall with eyes forward, shoulders relaxed, and natural arm swing.",
-      "Roll smoothly from heel to toe at a comfortable, brisk pace.",
-      "Adjust route slope and distance to match fitness and recovery needs."
+      "Pilih rute yang aman, terang, dan nyaman dengan alas kaki yang mendukung.",
+      "Berjalanlah dengan postur tegak, bahu rileks, dan ayunan lengan alami.",
+      "Atur kecepatan jalan agar napas tetap teratur."
     ],
     "cautions": [
-      "Wear supportive footwear and watch for uneven sidewalks or crossings."
+      "Perhatikan kondisi jalan serta cuaca dan jaga hidrasi selama berjalan."
     ],
     "active": true
   },
@@ -321,19 +318,19 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Controlled indoor walk with adjustable speed and incline for low-impact cardio or warm-up.",
+    "description": "Jalan kaki terkontrol di atas treadmill dengan kecepatan dan kemiringan yang dapat disesuaikan.",
     "secondary_muscles": [
       "calves",
       "glutes",
       "quadriceps"
     ],
     "instructions": [
-      "Attach the safety clip and start at a slow pace before increasing speed or incline.",
-      "Maintain an upright posture and take natural strides near the middle of the belt.",
-      "Lower incline and speed before stopping."
+      "Nyalakan treadmill pada kecepatan rendah terlebih dahulu sebelum melangkah ke tengah sabuk.",
+      "Atur kecepatan dan tanjakan secara bertahap sesuai target intensitas latihan.",
+      "Jaga langkah tetap alami dan tegak tanpa membungkuk ke depan."
     ],
     "cautions": [
-      "High incline with fast speed can strain calves or lower back if posture leans excessively forward."
+      "Gunakan klip pengaman dan pegang pegangan saat menaikkan atau menurunkan kecepatan."
     ],
     "active": true
   },
@@ -356,15 +353,15 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Targeted ankle dorsiflexion drill to improve calf flexibility and squat/lunge mechanics.",
+    "description": "Latihan mobilitas pergelangan kaki untuk meningkatkan kelenturan betis dan kedalaman posisi squat.",
     "secondary_muscles": [],
     "instructions": [
-      "Face a wall in a split stance with the front foot a few inches back and hands on the wall.",
-      "Keep the front heel planted and drive the front knee forward toward the wall.",
-      "Return to start and repeat for set reps before switching sides."
+      "Berdiri menghadap dinding dengan satu kaki di depan dan jari kaki berjarak beberapa sentimeter dari dinding.",
+      "Dorong lutut depan perlahan ke arah dinding sambil memastikan tumit tetap menempel di lantai.",
+      "Kembali ke posisi awal secara terkontrol dan ulangi pada kedua sisi."
     ],
     "cautions": [
-      "Do not let the front heel lift off the floor or the knee collapse inward."
+      "Jangan biarkan tumit terangkat dari lantai atau lutut masuk ke arah dalam."
     ],
     "active": true
   },
@@ -387,17 +384,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Upper-back and rear-shoulder exercise that promotes scapular control and posture.",
+    "description": "Latihan punggung atas dan bahu belakang menggunakan resistance band untuk memperbaiki kontrol tulang belikat dan postur.",
     "secondary_muscles": [
       "shoulders"
     ],
     "instructions": [
-      "Hold the resistance band with both hands at shoulder height and arms nearly straight.",
-      "Pull the band apart by squeezing the shoulder blades together until hands reach roughly torso width.",
-      "Return slowly to the start without shrugging your shoulders."
+      "Pegang resistance band dengan kedua tangan lurus di depan dada setinggi bahu.",
+      "Tarik kedua ujung band ke samping sambil merapatkan tulang belikat hingga band menyentuh dada.",
+      "Tahan sejenak lalu kembali perlahan ke posisi awal tanpa mengendurkan kontrol."
     ],
     "cautions": [
-      "Avoid arching the lower back or flaring the ribs as you pull the band apart."
+      "Jaga bahu tetap turun menjauh dari telinga dan hindari melengkungkan punggung bawah."
     ],
     "active": true
   },
@@ -420,19 +417,19 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Compound lower-body barbell lift developing quadriceps, glutes, and trunk stability.",
+    "description": "Gerakan angkat beban gabungan untuk tubuh bagian bawah yang melatih paha depan, gluteus, dan stabilitas otot inti.",
     "secondary_muscles": [
       "core",
       "glutes",
       "hamstrings"
     ],
     "instructions": [
-      "Set safety pins in the rack and position the bar across the upper traps or rear delts.",
-      "Unrack, step back cleanly, brace your core, and sit hips down and back while keeping knees tracking over toes.",
-      "Drive through the mid-foot to stand tall and re-rack carefully."
+      "Letakkan barbel dengan aman di otot punggung atas, bukan langsung di tulang leher.",
+      "Buka kaki selebar bahu, tarik napas dalam untuk mengencangkan perut, lalu turunkan pinggul ke belakang dan bawah.",
+      "Dorong lantai melalui seluruh telapak kaki untuk kembali berdiri tegak."
     ],
     "cautions": [
-      "Use safety arms/spotter bars and prioritize depth with a neutral spine over heavy weight."
+      "Gunakan pengaman rak (safety pins) yang sesuai; jaga lutut sejajar arah jari kaki dan punggung tetap netral."
     ],
     "active": true
   },
@@ -455,18 +452,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Classic upper-body pressing exercise targeting the chest, anterior deltoids, and triceps.",
+    "description": "Latihan dorong klasik untuk tubuh bagian atas yang menargetkan dada, bahu depan, dan triseps.",
     "secondary_muscles": [
       "shoulders",
       "triceps"
     ],
     "instructions": [
-      "Lie on the flat bench with eyes under the bar, feet planted, and shoulder blades retracted.",
-      "Unrack with straight arms, lower the bar under control toward the lower chest, and keep elbows tucked at a moderate angle.",
-      "Press evenly back to lockout without bouncing off the chest."
+      "Berbaring di bangku datar dengan kaki menapak kuat di lantai dan tulang belikat sedikit dirapatkan.",
+      "Genggam barbel sedikit lebih lebar dari bahu, turunkan barbel dengan kontrol ke garis dada tengah.",
+      "Dorong barbel kembali ke atas hingga lengan lurus tanpa menghentakkan pinggul dari bangku."
     ],
     "cautions": [
-      "Consider a spotter or safety catches when lifting near maximal effort."
+      "Gunakan spotter atau penyangga pengaman saat memakai beban menantang."
     ],
     "active": true
   },
@@ -488,19 +485,19 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Full-body hip-hinge lift building posterior-chain strength across the hamstrings, glutes, back, and grip.",
+    "description": "Latihan engsel pinggul (hip hinge) dengan barbel untuk membangun kekuatan rantai posterior mulai dari hamstring, gluteus, hingga punggung.",
     "secondary_muscles": [
       "back",
       "forearms",
       "glutes"
     ],
     "instructions": [
-      "Stand with mid-foot under the bar, hinge down, grip just outside the knees, and flatten the back.",
-      "Brace your core, take slack out of the bar, and push the floor away until standing tall.",
-      "Hinge hips back first and lower the bar smoothly close to your legs."
+      "Berdiri dengan bagian tengah telapak kaki berada tepat di bawah barbel, lalu tekuk pinggul untuk menggenggam bar.",
+      "Kencangkan otot inti dan luruskan punggung sebelum menarik beban dari lantai.",
+      "Dorong lantai dengan kaki dan dorong pinggul ke depan hingga berdiri tegak, lalu turunkan barbel mendekati kaki."
     ],
     "cautions": [
-      "Stop the set if the lower back rounds or grip fails."
+      "Jangan membulatkan punggung bawah saat mengangkat; hentikan jika punggung bawah terasa nyeri tajam."
     ],
     "active": true
   },
@@ -522,18 +519,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Bent-over barbell pull strengthening the lats, mid-back, rear shoulders, biceps, and forearms.",
+    "description": "Latihan tarik membungkuk dengan barbel untuk memperkuat punggung tengah, latissimus dorsi, bahu belakang, dan genggaman.",
     "secondary_muscles": [
       "biceps",
       "forearms"
     ],
     "instructions": [
-      "Hold the barbell with a shoulder-width grip, hinge forward at the hips with a braced core, and keep a slight knee bend.",
-      "Pull the bar toward the lower ribs/upper abdomen while leading with the elbows.",
-      "Lower under control without jerking the torso."
+      "Berdiri dengan kaki selebar bahu, tekuk pinggul hingga tubuh condong sekitar 45 derajat dengan punggung netral.",
+      "Tarik barbel ke arah perut bawah atau rusuk bawah sambil mengarahkan siku ke belakang.",
+      "Turunkan barbel perlahan hingga lengan kembali lurus dengan bahu tetap terkendali."
     ],
     "cautions": [
-      "Keep the neck neutral and avoid rounding or hyperextending the lower back."
+      "Hindari mengayunkan pinggang atau membulatkan punggung bawah untuk mengangkat beban berlebih."
     ],
     "active": true
   },
@@ -556,17 +553,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Isolation movement for the biceps that also challenges forearm grip and shoulder stability.",
+    "description": "Latihan isolasi otot biseps menggunakan dumbbell yang juga melatih kekuatan genggaman lengan bawah.",
     "secondary_muscles": [
       "forearms"
     ],
     "instructions": [
-      "Stand tall holding a dumbbell in each hand with arms extended and elbows pinned near your sides.",
-      "Curl the weights upward by flexing the elbows while keeping upper arms stationary.",
-      "Lower slowly to full comfortable extension."
+      "Berdiri tegak memegang sepasang dumbbell di samping tubuh dengan telapak tangan menghadap ke depan.",
+      "Tekuk siku secara terkontrol untuk mengangkat dumbbell ke arah bahu tanpa menggerakkan siku maju.",
+      "Turunkan beban perlahan hingga lengan hampir lurus penuh."
     ],
     "cautions": [
-      "Avoid swinging your torso or rocking hips to lift heavier weights."
+      "Hindari mengayunkan punggung atau bahu untuk membantu mengangkat beban."
     ],
     "active": true
   },
@@ -589,18 +586,18 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Quadruped stability exercise building deep core, glute, and lower-back control without spinal twist.",
+    "description": "Latihan stabilitas posisi merangkak untuk melatih otot inti dalam, gluteus, dan ketahanan punggung bawah.",
     "secondary_muscles": [
       "back",
       "glutes"
     ],
     "instructions": [
-      "Start on hands and knees with wrists under shoulders and knees under hips.",
-      "Brace your core and slowly extend one arm forward and the opposite leg back.",
-      "Return smoothly to the start and alternate sides."
+      "Mulai dalam posisi merangkak dengan tangan tepat di bawah bahu dan lutut di bawah pinggul.",
+      "Kencangkan perut, lalu rentangkan lengan kanan ke depan dan kaki kiri ke belakang secara bersamaan.",
+      "Tahan 1–2 detik tanpa memutar pinggul, lalu kembali dan ganti sisi."
     ],
     "cautions": [
-      "Keep hips level and avoid arching the lower back as the leg extends."
+      "Jaga punggung bawah tetap netral dan hindari mendongak terlalu tinggi atau membiarkan pinggul miring."
     ],
     "active": true
   },
@@ -623,17 +620,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Foundational lower-body strength and mobility exercise targeting quads and glutes.",
+    "description": "Gerakan dasar kekuatan tubuh bagian bawah tanpa alat untuk melatih paha depan, gluteus, dan mobilitas pinggul.",
     "secondary_muscles": [
       "glutes"
     ],
     "instructions": [
-      "Stand with feet roughly shoulder-width apart and toes slightly turned out.",
-      "Push hips back and bend knees to lower until thighs reach at least parallel or a comfortable depth.",
-      "Press through the whole foot to stand back up."
+      "Berdiri dengan kaki selebar bahu dan jari kaki sedikit mengarah keluar.",
+      "Dorong pinggul ke belakang dan tekuk lutut hingga paha sejajar lantai atau sedalam posisi yang nyaman.",
+      "Dorong melalui tumit dan telapak kaki untuk kembali berdiri tegak."
     ],
     "cautions": [
-      "Keep knees tracking in line with your toes rather than caving inward."
+      "Pastikan tumit tetap menapak dan lutut tidak roboh ke arah dalam."
     ],
     "active": true
   },
@@ -655,17 +652,17 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Constant-tension chest movement using cables to emphasize pectoral stretch and contraction.",
+    "description": "Latihan isolasi dada menggunakan mesin kabel untuk menjaga ketegangan otot dada secara konstan.",
     "secondary_muscles": [
       "shoulders"
     ],
     "instructions": [
-      "Set both pulleys near chest height, grab the handles, and step forward into a staggered stance.",
-      "With a slight, fixed bend in the elbows, sweep hands forward and together in an arc.",
-      "Open slowly back to a comfortable stretch without overextending the shoulder joint."
+      "Atur kedua katrol setinggi dada dan langkahkan satu kaki ke depan untuk keseimbangan.",
+      "Dengan siku sedikit ditekuk, bawa kedua pegangan ke depan hingga bertemu di depan dada.",
+      "Buka kembali lengan secara perlahan hingga terasa regangan ringan di dada."
     ],
     "cautions": [
-      "Use moderate weight and avoid deep, jerky stretching if anterior shoulder discomfort occurs."
+      "Jangan menekuk siku terlalu dalam menjadi gerakan dorong dan hindari menarik bahu ke depan."
     ],
     "active": true
   },
@@ -687,17 +684,17 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Controlled horizontal pulling exercise for the mid-back, lats, and biceps.",
+    "description": "Latihan tarik horizontal duduk menggunakan mesin kabel untuk memperkuat punggung tengah, lat, dan biseps.",
     "secondary_muscles": [
       "biceps"
     ],
     "instructions": [
-      "Sit with feet braced on the platform, knees softly bent, and torso tall.",
-      "Pull the handle toward your lower ribs while drawing shoulder blades back.",
-      "Extend arms smoothly under control without rounding forward heavily."
+      "Duduk tegak dengan kaki bertumpu mantap dan pegang gagang kabel dengan lengan lurus.",
+      "Tarik gagang ke arah perut sambil merapatkan tulang belikat dan menjaga dada tetap terbuka.",
+      "Kembalikan gagang perlahan ke depan tanpa membulatkan punggung."
     ],
     "cautions": [
-      "Avoid leaning far back and yanking the handle with momentum."
+      "Hindari membungkuk atau mengayunkan badan terlalu jauh ke belakang saat menarik beban."
     ],
     "active": true
   },
@@ -719,15 +716,15 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Focused cable exercise isolating the triceps through elbow extension.",
+    "description": "Latihan kabel terfokus untuk mengisolasi otot triseps melalui gerakan meluruskan siku.",
     "secondary_muscles": [],
     "instructions": [
-      "Stand facing the high pulley, brace your core, and pin elbows close to your sides.",
-      "Press the attachment downward until elbows are straight without shrugging shoulders.",
-      "Return slowly until forearms reach roughly parallel to the floor or slightly higher."
+      "Berdiri di depan mesin kabel atas dengan pegangan lurus atau tali dan siku menempel di samping rusuk.",
+      "Dorong pegangan ke bawah hingga siku lurus penuh sambil mengencangkan otot triseps.",
+      "Kembalikan pegangan secara perlahan ke posisi awal tanpa mengangkat siku ke atas."
     ],
     "cautions": [
-      "Keep wrists straight and do not let elbows drift far forward or flare wide."
+      "Jaga posisi siku tetap diam di sisi tubuh agar beban tetap terfokus pada triseps."
     ],
     "active": true
   },
@@ -750,15 +747,15 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Simple lower-leg movement strengthening the gastrocnemius and soleus muscles.",
+    "description": "Gerakan sederhana untuk memperkuat otot betis dan meningkatkan stabilitas pergelangan kaki.",
     "secondary_muscles": [],
     "instructions": [
-      "Stand tall with feet hip-width apart and light fingertip support on a wall if needed.",
-      "Push through the balls of your feet to rise onto your toes and pause briefly at the top.",
-      "Lower heels slowly back to the floor."
+      "Berdiri tegak dengan kaki selebar pinggul di lantai datar atau tepi pijakan rendah.",
+      "Angkat tumit setinggi mungkin dengan bertumpu pada bola telapak kaki dan tahan 1 detik di atas.",
+      "Turunkan tumit kembali dengan perlahan dan terkendali."
     ],
     "cautions": [
-      "Avoid bouncing rapidly at the bottom; keep movement smooth and controlled."
+      "Pegang dinding atau penyangga bila keseimbangan belum stabil."
     ],
     "active": true
   },
@@ -781,17 +778,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Gentle spinal flexion and extension flow on a mat to ease stiffness and warm up the back.",
+    "description": "Gerakan peregangan tulang belakang yang lembut di atas matras untuk mengurangi kekakuan punggung.",
     "secondary_muscles": [
       "core"
     ],
     "instructions": [
-      "Start on hands and knees with shoulders over wrists and hips over knees.",
-      "Inhale as you gently drop the belly and lift chest and tailbone slightly (Cow).",
-      "Exhale as you round the spine upward and tuck chin gently (Cat)."
+      "Mulai dalam posisi merangkak di atas matras dengan tulang belakang netral.",
+      "Tarik napas sambil menurunkan perut perlahan dan mengangkat dada (posisi cow).",
+      "Buang napas sambil membulatkan punggung ke atas dan menundukkan dagu (posisi cat)."
     ],
     "cautions": [
-      "Move smoothly within a comfortable range; avoid pinching in the neck or lower back."
+      "Bergeraklah perlahan mengikuti napas; hentikan bila muncul nyeri tajam di leher atau pinggang."
     ],
     "active": true
   },
@@ -814,15 +811,15 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Floor-based anti-extension core exercise training deep abdominal control and limb coordination.",
+    "description": "Latihan inti di lantai yang melatih kontrol otot perut dalam dan kestabilan punggung bawah.",
     "secondary_muscles": [],
     "instructions": [
-      "Lie on your back with arms reaching up and knees bent above hips.",
-      "Press your lower back gently into the floor and slowly lower opposite arm and leg.",
-      "Return to start and alternate sides while keeping ribs down."
+      "Berbaring telentang dengan lengan lurus ke atas dan lutut ditekuk membentuk sudut 90 derajat.",
+      "Tekan punggung bawah menempel ringan ke matras, lalu turunkan lengan kanan dan kaki kiri secara bersamaan.",
+      "Kembali ke posisi tengah dan ulangi pada sisi berlawanan."
     ],
     "cautions": [
-      "Only lower the leg and arm as far as you can keep your lower back from arching off the floor."
+      "Pastikan punggung bawah tidak melengkung terangkat dari lantai; kurangi jarak turun kaki jika punggung terangkat."
     ],
     "active": true
   },
@@ -845,18 +842,18 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Narrow-hand push-up variation placing greater demand on the triceps alongside chest and core.",
+    "description": "Variasi push-up dengan posisi tangan lebih rapat untuk memberikan penekanan lebih besar pada otot triseps dan dada bagian dalam.",
     "secondary_muscles": [
       "chest",
       "shoulders"
     ],
     "instructions": [
-      "Start in a high plank with hands closer together beneath the chest.",
-      "Brace your core and lower your chest under control while keeping elbows tracking back.",
-      "Press through the palms back to the starting plank."
+      "Ambil posisi plank tinggi dengan kedua tangan ditempatkan rapat di bawah dada.",
+      "Turunkan dada secara terkontrol dengan menjaga siku tetap dekat ke sisi tubuh.",
+      "Dorong lantai hingga lengan kembali lurus dengan pinggul tetap sejajar."
     ],
     "cautions": [
-      "Drop to knees or elevate hands on a bench if wrists or lower back experience strain."
+      "Beralih ke variasi lutut menempel di lantai jika pergelangan tangan atau punggung bawah terasa terbebani."
     ],
     "active": true
   },
@@ -879,18 +876,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Beginner-friendly chest press allowing independent arm paths and a natural range of motion.",
+    "description": "Latihan dorong dada dengan dumbbell yang memungkinkan gerak alami masing-masing lengan secara independen.",
     "secondary_muscles": [
       "shoulders",
       "triceps"
     ],
     "instructions": [
-      "Lie back on the flat bench holding a dumbbell in each hand above the chest with feet planted.",
-      "Lower dumbbells slowly until elbows reach roughly bench level or a comfortable stretch.",
-      "Press smoothly upward without clanking weights together at the top."
+      "Berbaring di bangku datar dengan sepasang dumbbell di atas dada dan telapak tangan menghadap ke depan.",
+      "Turunkan kedua dumbbell perlahan ke samping dada dengan sudut siku sekitar 45 derajat dari tubuh.",
+      "Dorong kedua dumbbell kembali ke atas secara seimbang."
     ],
     "cautions": [
-      "Keep wrists stacked over elbows and avoid flaring elbows out to 90 degrees."
+      "Jaga pergelangan tangan tetap lurus di atas siku dan jangan menjatuhkan dumbbell ke samping terlalu cepat."
     ],
     "active": true
   },
@@ -913,18 +910,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Accessible hip-hinge movement building hamstring, glute, and back strength with dumbbells.",
+    "description": "Gerakan engsel pinggul menggunakan dumbbell untuk membangun kekuatan hamstring, gluteus, dan punggung bawah.",
     "secondary_muscles": [
       "back",
       "glutes"
     ],
     "instructions": [
-      "Stand hip-width apart with dumbbells held at your sides or front of thighs.",
-      "Push hips back with a soft knee bend and neutral spine until you feel hamstring tension.",
-      "Drive hips forward to stand tall."
+      "Berdiri dengan kaki selebar pinggul sambil memegang sepasang dumbbell di depan paha.",
+      "Dorong pinggul ke belakang dengan lutut sedikit ditekuk sambil menjaga punggung lurus.",
+      "Turunkan dumbbell hingga pertengahan tulang kering lalu dorong pinggul ke depan untuk kembali berdiri."
     ],
     "cautions": [
-      "Keep weights close to your legs and avoid rounding the upper or lower back."
+      "Pertahankan punggung tetap netral dan dekatkan dumbbell ke kaki sepanjang gerakan."
     ],
     "active": true
   },
@@ -947,17 +944,17 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Chest-focused opening movement on a flat bench using lighter dumbbells for controlled stretch.",
+    "description": "Latihan pembukaan dada di bangku datar menggunakan dumbbell ringan untuk melatih otot pektoralis.",
     "secondary_muscles": [
       "shoulders"
     ],
     "instructions": [
-      "Lie on a flat bench holding dumbbells above your chest with a soft, fixed bend in the elbows.",
-      "Lower arms wide in a controlled arc until you feel a comfortable stretch across the chest.",
-      "Bring dumbbells back up along the same arc using chest contraction."
+      "Berbaring di bangku datar sambil menahan sepasang dumbbell di atas dada dengan telapak tangan saling berhadapan.",
+      "Dengan siku sedikit ditekuk tetap terkunci, buka kedua lengan ke samping hingga sejajar dada.",
+      "Rapikan kembali lengan ke atas seolah memeluk pohon besar."
     ],
     "cautions": [
-      "Use lighter loads than pressing weights and stop before any shoulder joint pinch."
+      "Gunakan beban ringan-sedang dan hindari menurunkan siku terlalu dalam melebihi garis bahu."
     ],
     "active": true
   },
@@ -979,17 +976,17 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Unilateral lower-body exercise building single-leg strength, balance, and quad/glute endurance.",
+    "description": "Latihan tubuh bagian bawah satu sisi (unilateral) untuk membangun kekuatan kaki, keseimbangan, dan stabilitas pinggul.",
     "secondary_muscles": [
       "glutes"
     ],
     "instructions": [
-      "Stand tall holding dumbbells comfortably at your sides with core braced.",
-      "Step forward or backward into a lunge so both knees bend toward roughly 90 degrees.",
-      "Push through the front foot to return to standing and switch legs."
+      "Berdiri tegak sambil memegang sepasang dumbbell di samping tubuh.",
+      "Langkahkan satu kaki ke depan dan turunkan pinggul hingga kedua lutut membentuk sudut sekitar 90 derajat.",
+      "Dorong melalui telapak kaki depan untuk kembali berdiri tegak dan ganti sisi."
     ],
     "cautions": [
-      "Take a long enough step so the front knee does not travel excessively past the toes or cave inward."
+      "Jaga badan tetap tegak dan pastikan lutut depan sejajar dengan arah jari kaki."
     ],
     "active": true
   },
@@ -1012,17 +1009,17 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Unilateral rowing exercise strengthening the lat, mid-back, and biceps one side at a time.",
+    "description": "Latihan tarik satu tangan menggunakan dumbbell untuk melatih otot lat, punggung tengah, dan biseps.",
     "secondary_muscles": [
       "biceps"
     ],
     "instructions": [
-      "Support one hand and knee on a bench (or brace one hand on a sturdy surface) with a flat back.",
-      "Row the dumbbell toward your hip while keeping your shoulder relaxed away from your ear.",
-      "Lower slowly to full stretch without twisting the torso."
+      "Tumpukan satu tangan dan lutut di bangku atau condongkan badan dengan stabil pada satu penyangga.",
+      "Tarik dumbbell dengan tangan lainnya ke arah pinggul sambil menarik siku ke belakang.",
+      "Turunkan dumbbell perlahan hingga bahu memanjang penuh tanpa memutar badan."
     ],
     "cautions": [
-      "Avoid rotating the spine excessively or jerking the weight at the bottom."
+      "Jaga punggung tetap datar dan hindari memutar torso secara berlebihan saat menarik beban."
     ],
     "active": true
   },
@@ -1045,18 +1042,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Overhead pressing exercise targeting the deltoids and triceps while challenging trunk stability.",
+    "description": "Latihan dorong ke atas menggunakan dumbbell untuk melatih otot bahu (deltoid) dan triseps.",
     "secondary_muscles": [
       "triceps",
       "core"
     ],
     "instructions": [
-      "Stand or sit tall holding dumbbells near shoulder height with core braced.",
-      "Press dumbbells overhead until arms extend without shrugging or arching the lower back.",
-      "Lower slowly back to shoulder height."
+      "Berdiri atau duduk tegak sambil memegang sepasang dumbbell setinggi bahu.",
+      "Kencangkan otot perut, lalu dorong kedua dumbbell lurus ke atas kepala hingga hampir bertemu.",
+      "Turunkan kembali secara perlahan ke posisi bahu."
     ],
     "cautions": [
-      "Keep ribs tucked down rather than leaning back to press heavy dumbbells."
+      "Hindari melengkungkan punggung bawah ke belakang saat mendorong beban ke atas."
     ],
     "active": true
   },
@@ -1079,18 +1076,18 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Floor hip-extension movement strengthening the glutes and hamstrings with minimal lower-back load.",
+    "description": "Gerakan pengangkatan pinggul di lantai untuk menguatkan otot gluteus dan hamstring tanpa membebani punggung.",
     "secondary_muscles": [
       "hamstrings",
       "core"
     ],
     "instructions": [
-      "Lie on your back with knees bent, feet flat hip-width apart, and arms relaxed by your sides.",
-      "Brace your core and drive through your heels to lift hips until shoulders, hips, and knees align.",
-      "Pause briefly and lower hips back down under control."
+      "Berbaring telentang dengan lutut ditekuk dan telapak kaki menapak rata selebar pinggul.",
+      "Dorong melalui tumit untuk mengangkat pinggul hingga bahu, pinggul, dan lutut membentuk garis lurus.",
+      "Kencangkan gluteus di puncak gerakan selama 1 detik, lalu turunkan perlahan."
     ],
     "cautions": [
-      "Avoid over-arching the lower back at the top of the bridge."
+      "Jangan mendorong pinggul terlalu tinggi hingga punggung bawah melengkung berlebihan."
     ],
     "active": true
   },
@@ -1113,18 +1110,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Front-loaded kettlebell squat encouraging an upright torso, depth control, and quad/glute strength.",
+    "description": "Squat dengan beban kettlebell di depan dada yang membantu menjaga postur tegak dan kontrol kedalaman.",
     "secondary_muscles": [
       "core",
       "glutes"
     ],
     "instructions": [
-      "Hold a kettlebell close to your chest with elbows tucked down.",
-      "Sit your hips down between your knees while keeping chest tall and heels grounded.",
-      "Drive smoothly through the feet to stand."
+      "Pegang kettlebell rapat di depan dada dengan kedua tangan dan siku mengarah ke bawah.",
+      "Buka kaki sedikit lebih lebar dari bahu, lalu turunkan pinggul di antara kedua kaki.",
+      "Dorong lantai untuk kembali berdiri tegak dengan dada tetap terbuka."
     ],
     "cautions": [
-      "Keep the weight close to your body so it does not pull your chest forward."
+      "Jaga tumit tetap menapak lantai dan punggung tetap lurus sepanjang gerakan."
     ],
     "active": true
   },
@@ -1147,17 +1144,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Gentle lying hamstring stretch on a mat to reduce posterior thigh tightness.",
+    "description": "Peregangan hamstring sambil berbaring di atas matras untuk mengurangi ketegangan paha belakang.",
     "secondary_muscles": [
       "calves"
     ],
     "instructions": [
-      "Lie on your back on a mat with one knee bent and the other leg raised toward the ceiling.",
-      "Support behind the thigh or calf (or loop a strap/towel) and gently straighten to a mild stretch.",
-      "Breathe steadily for the set duration, then switch sides."
+      "Berbaring telentang dengan satu kaki lurus atau sedikit ditekuk di lantai.",
+      "Angkat kaki lainnya ke atas sambil menopang bagian belakang paha, lalu luruskan lutut perlahan hingga terasa tarikan lembut.",
+      "Tahan posisi dengan napas rileks lalu ganti sisi."
     ],
     "cautions": [
-      "Keep the back of the neck and shoulders relaxed and avoid pulling aggressively behind the knee."
+      "Jangan menarik sendi lutut secara langsung dan hindari peregangan hingga terasa nyeri tajam."
     ],
     "active": true
   },
@@ -1180,18 +1177,18 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Half-kneeling stretch targeting tight front hips from prolonged sitting.",
+    "description": "Peregangan berlutut satu kaki untuk merilekskan otot pinggul depan yang kaku akibat duduk terlalu lama.",
     "secondary_muscles": [
       "quadriceps",
       "core"
     ],
     "instructions": [
-      "Kneel on a mat with one knee down and the opposite foot forward at roughly a 90-degree angle.",
-      "Gently tuck your pelvis under and brace your abs before shifting hips slightly forward.",
-      "Hold with steady breathing, then switch sides."
+      "Ambil posisi berlutut satu kaki di atas matras dengan lutut depan membentuk sudut 90 derajat.",
+      "Kencangkan otot gluteus sisi belakang, lalu geser pinggul perlahan ke depan sambil menjaga tubuh tegak.",
+      "Tahan peregangan ringan di depan pinggul lalu ganti sisi."
     ],
     "cautions": [
-      "Pad under the kneeling knee and avoid arching the lower back instead of stretching the hip front."
+      "Gunakan alas lembut di bawah lutut dan hindari melengkungkan punggung bawah."
     ],
     "active": true
   },
@@ -1214,18 +1211,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Incline pressing exercise emphasizing the upper chest and front shoulders.",
+    "description": "Latihan dorong di bangku miring untuk menekankan kekuatan dada bagian atas dan bahu depan.",
     "secondary_muscles": [
       "shoulders",
       "triceps"
     ],
     "instructions": [
-      "Set an adjustable bench to a moderate incline (typically 15 to 30 degrees) and plant feet firmly.",
-      "Press dumbbells up from shoulder/upper-chest level and lower under control.",
-      "Keep shoulder blades back against the pad throughout the set."
+      "Atur sandaran bangku pada kemiringan sekitar 30–45 derajat dan berbaring sambil memegang dumbbell.",
+      "Turunkan dumbbell ke samping dada bagian atas dengan siku sedikit mengarah ke dalam.",
+      "Dorong beban kembali ke atas secara terkendali."
     ],
     "cautions": [
-      "Set incline angle comfortably to avoid excessive front-shoulder strain."
+      "Pastikan bahu tetap menempel di sandaran bangku sepanjang gerakan."
     ],
     "active": true
   },
@@ -1247,18 +1244,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Bodyweight horizontal pull under a bar strengthening the mid-back, lats, and biceps.",
+    "description": "Latihan tarik berat badan di bawah palang rendah untuk memperkuat punggung tengah, lat, dan biseps.",
     "secondary_muscles": [
       "biceps",
       "core"
     ],
     "instructions": [
-      "Set a sturdy bar at waist-to-hip height, grip slightly wider than shoulder width, and walk feet forward.",
-      "Keep body in a straight line from heels/knees to shoulders and pull chest toward the bar.",
-      "Lower arms fully under control and repeat."
+      "Berbaring di bawah palang yang kokoh dan genggam palang sedikit lebih lebar dari bahu.",
+      "Kencangkan tubuh membentuk garis lurus dari kepala hingga tumit.",
+      "Tarik dada menuju palang sambil merapatkan tulang belikat, lalu turunkan perlahan."
     ],
     "cautions": [
-      "Bend knees to make the movement easier and keep hips from sagging."
+      "Pastikan palang terkunci aman; tekuk lutut dengan kaki menapak jika ingin mengurangi beban."
     ],
     "active": true
   },
@@ -1280,19 +1277,19 @@
       "outdoor"
     ],
     "minimum_space": "medium",
-    "description": "Ballistic hip-hinge movement developing explosive glute and hamstring power plus conditioning.",
+    "description": "Gerakan ayunan pinggul dinamis menggunakan kettlebell untuk melatih daya ledak gluteus, hamstring, dan kebugaran.",
     "secondary_muscles": [
       "core",
       "hamstrings",
       "shoulders"
     ],
     "instructions": [
-      "Stand with feet slightly wider than shoulder width and kettlebell a foot in front on the floor.",
-      "Hinge back with a flat spine to grip the handle, hike it slightly back, and snap hips forward to stand tall.",
-      "Let the bell float to chest height with relaxed arms, then hinge back as it descends."
+      "Berdiri dengan kaki sedikit lebih lebar dari bahu dan pegang kettlebell dengan kedua tangan.",
+      "Tekuk pinggul ke belakang untuk mengayunkan kettlebell di antara kedua paha.",
+      "Dorong pinggul ke depan dengan kuat hingga berdiri tegak agar kettlebell mengayun setinggi dada."
     ],
     "cautions": [
-      "Power the swing with a crisp hip snap—not a squat or shoulder lift—and keep lower back braced."
+      "Gerakan berasal dari dorongan pinggul, bukan tarikan lengan atau kelengkungan punggung bawah."
     ],
     "active": true
   },
@@ -1315,18 +1312,18 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Scalable push-up variation building chest, shoulder, and triceps pushing strength.",
+    "description": "Variasi push-up bertumpu pada lutut yang lebih ringan untuk membangun kekuatan dasar dada, bahu, dan triseps.",
     "secondary_muscles": [
       "triceps",
       "shoulders"
     ],
     "instructions": [
-      "Start on hands and knees with hands slightly wider than shoulders and core braced.",
-      "Maintain a straight line from knees to head and lower chest smoothly toward the floor.",
-      "Press back to straight arms without letting hips sag or pike."
+      "Ambil posisi push-up dengan lutut menempel di atas matras dan tubuh lurus dari lutut hingga kepala.",
+      "Tekuk siku untuk menurunkan dada mendekati lantai secara terkontrol.",
+      "Dorong kembali ke posisi awal sambil menjaga perut tetap kencang."
     ],
     "cautions": [
-      "Place a mat or folded towel under the knees for comfort on hard floors."
+      "Hindari membiarkan pinggul turun mendahului dada atau menyentuh lantai."
     ],
     "active": true
   },
@@ -1348,17 +1345,17 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Cable vertical pulling exercise targeting the latissimus dorsi, upper back, and biceps.",
+    "description": "Latihan tarik vertikal menggunakan mesin kabel untuk membentuk dan memperkuat otot latissimus dorsi dan punggung atas.",
     "secondary_muscles": [
       "biceps"
     ],
     "instructions": [
-      "Adjust thigh pad snugly, grasp the bar slightly wider than shoulder width, and sit tall.",
-      "Pull the bar down toward the upper chest while driving elbows down and back.",
-      "Control the bar back up until arms extend without shrugging out of control."
+      "Duduk di bangku mesin dan kunci paha di bawah bantalan penahan.",
+      "Genggam palang lebih lebar dari bahu, lalu tarik palang ke arah dada bagian atas sambil menarik siku ke bawah.",
+      "Kembalikan palang ke atas secara perlahan hingga lengan kembali lurus."
     ],
     "cautions": [
-      "Avoid pulling behind the neck or leaning excessively backward."
+      "Jangan menarik palang ke belakang leher dan hindari mengayunkan badan terlalu jauh ke belakang."
     ],
     "active": true
   },
@@ -1381,15 +1378,15 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Lateral deltoid isolation exercise helping broaden shoulder width and stability.",
+    "description": "Latihan isolasi bahu samping (lateral deltoid) menggunakan dumbbell untuk meningkatkan stabilitas dan proporsi bahu.",
     "secondary_muscles": [],
     "instructions": [
-      "Stand tall holding light dumbbells at your sides with a slight bend in the elbows.",
-      "Raise arms out to the sides up to roughly shoulder height while keeping shoulders down.",
-      "Lower slowly back to the start."
+      "Berdiri tegak sambil memegang dumbbell ringan di samping paha dengan siku sedikit ditekuk.",
+      "Angkat kedua lengan ke samping hingga sejajar bahu dengan telapak tangan menghadap ke bawah.",
+      "Turunkan dumbbell perlahan tanpa menjatuhkannya."
     ],
     "cautions": [
-      "Choose light weights so you do not shrug traps or swing your torso."
+      "Gunakan beban yang terkendali tanpa mengayunkan badan atau mengangkat bahu ke telinga."
     ],
     "active": true
   },
@@ -1412,18 +1409,18 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Dynamic plank-based exercise challenging core stability, shoulder endurance, and heart rate.",
+    "description": "Latihan dinamis berbasis posisi plank untuk melatih stabilitas otot inti, ketahanan bahu, dan detak jantung.",
     "secondary_muscles": [
       "shoulders",
       "quadriceps"
     ],
     "instructions": [
-      "Start in a strong high plank with hands under shoulders and core braced.",
-      "Drive one knee smoothly toward the chest, return it, and alternate with the other leg.",
-      "Keep hips steady and neck neutral throughout the interval."
+      "Mulai dalam posisi plank tinggi dengan telapak tangan tepat di bawah bahu.",
+      "Kencangkan perut dan tarik satu lutut ke arah dada, lalu tukar posisi kaki secara bergantian.",
+      "Jaga pinggul tetap sejajar dan tidak naik turun berlebihan."
     ],
     "cautions": [
-      "Slow down the pace if hips bounce high or lower back begins to sag."
+      "Turunkan tempo gerakan jika pergelangan tangan terasa lelah atau punggung bawah mulai turun."
     ],
     "active": true
   },
@@ -1446,17 +1443,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Isometric core exercise building abdominal, oblique, and shoulder endurance.",
+    "description": "Latihan isometrik otot inti untuk membangun ketahanan perut, punggung bawah, dan stabilitas bahu.",
     "secondary_muscles": [
       "shoulders"
     ],
     "instructions": [
-      "Place forearms or hands on the floor with elbows under shoulders and legs extended back.",
-      "Brace your abs and glutes to hold a straight line from head to heels.",
-      "Breathe steadily without holding your breath."
+      "Bertumpu pada lengan bawah dan jari kaki dengan siku tepat di bawah bahu.",
+      "Kencangkan otot perut dan gluteus sehingga tubuh membentuk garis lurus dari kepala hingga tumit.",
+      "Tahan posisi sambil terus bernapas dengan teratur."
     ],
     "cautions": [
-      "End the set when lower back sags or discomfort develops."
+      "Hentikan bila punggung bawah mulai melengkung ke bawah atau terasa nyeri pinggang."
     ],
     "active": true
   },
@@ -1479,18 +1476,18 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Challenging vertical bodyweight pull developing the lats, upper back, biceps, and grip.",
+    "description": "Latihan tarik berat badan vertikal di palang gantung untuk melatih otot lat, punggung atas, dan lengan.",
     "secondary_muscles": [
       "biceps",
       "forearms"
     ],
     "instructions": [
-      "Grip a secure pull-up bar slightly wider than shoulder width with palms facing away.",
-      "Engage lats and pull yourself upward until your chin clears the bar without excessive kipping.",
-      "Lower under control until arms are straight."
+      "Gantung tubuh dari palang yang kokoh dengan genggaman sedikit lebih lebar dari bahu.",
+      "Tarik tubuh ke atas dengan mengarahkan siku ke bawah hingga dagu melewati palang.",
+      "Turunkan tubuh secara perlahan hingga lengan hampir lurus kembali."
     ],
     "cautions": [
-      "Ensure the bar and doorway/rack are firmly rated for bodyweight."
+      "Hindari mengayunkan kaki (kipping) secara berlebihan dan berhenti jika bahu terasa terjepit."
     ],
     "active": true
   },
@@ -1513,19 +1510,19 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Core upper-body pressing exercise for the chest, anterior deltoids, triceps, and trunk.",
+    "description": "Latihan dorong berat badan utama untuk melatih dada, bahu depan, triseps, dan kestabilan inti.",
     "secondary_muscles": [
       "shoulders",
       "triceps",
       "core"
     ],
     "instructions": [
-      "Start in a high plank with hands slightly wider than shoulders and body in a straight line.",
-      "Lower your chest under control while keeping elbows angled roughly 30 to 45 degrees from your torso.",
-      "Press smoothly back to full arm extension."
+      "Ambil posisi plank tinggi dengan tangan sedikit lebih lebar dari bahu dan tubuh lurus.",
+      "Turunkan dada mendekati lantai dengan kontrol serta sudut siku sekitar 45 derajat.",
+      "Dorong lantai dengan kuat hingga kembali ke posisi awal."
     ],
     "cautions": [
-      "Keep core braced so hips do not sag toward the floor."
+      "Jaga pinggul tetap sejajar dan beralih ke variasi lutut jika form mulai menurun."
     ],
     "active": true
   },
@@ -1547,18 +1544,18 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Hip-hinge barbell lift targeting the hamstrings and glutes through a controlled stretch.",
+    "description": "Latihan engsel pinggul dengan barbel yang berfokus pada regangan dan penguatan otot hamstring serta gluteus.",
     "secondary_muscles": [
       "back",
       "glutes"
     ],
     "instructions": [
-      "Hold a barbell at hip level with feet hip-width apart and a soft bend in the knees.",
-      "Push hips straight back with a flat spine, sliding the bar close to thighs/shins until hamstrings stretch.",
-      "Drive hips forward to stand tall without leaning backward."
+      "Berdiri tegak memegang barbel di depan paha dengan lutut sedikit ditekuk dan tetap terkunci.",
+      "Dorong pinggul ke belakang sambil menurunkan barbel menyusuri depan paha dan tulang kering.",
+      "Setelah terasa tarikan kuat di hamstring, dorong pinggul ke depan untuk kembali berdiri."
     ],
     "cautions": [
-      "Stop lowering as soon as your lower back begins to round rather than pushing for extra range."
+      "Jangan menurunkan barbel lebih rendah jika punggung bawah mulai membulat."
     ],
     "active": true
   },
@@ -1581,17 +1578,17 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Joint-friendly stepping lunge training single-leg stability, quadriceps, and glutes.",
+    "description": "Variasi lunge melangkah ke belakang yang lebih ramah bagi lutut untuk melatih paha depan, gluteus, dan keseimbangan.",
     "secondary_muscles": [
       "glutes"
     ],
     "instructions": [
-      "Stand tall with feet hip-width apart and hands at chest or hips.",
-      "Step one foot back and lower until both knees bend comfortably toward 90 degrees.",
-      "Push through the front heel to return to standing and alternate sides."
+      "Berdiri tegak dengan kaki selebar pinggul dan tangan di pinggang atau depan dada.",
+      "Langkahkan satu kaki ke belakang dan turunkan lutut belakang mendekati lantai secara terkontrol.",
+      "Dorong melalui kaki depan untuk kembali ke posisi berdiri awal, lalu ganti sisi."
     ],
     "cautions": [
-      "Keep front shin mostly upright and torso tall without lunging onto a slippery surface."
+      "Pastikan lutut depan tetap stabil sejajar jari kaki dan tidak bergeser ke dalam."
     ],
     "active": true
   },
@@ -1614,15 +1611,15 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Simple shoulder mobility drill to warm up the glenohumeral joint and upper shoulder girdle.",
+    "description": "Latihan mobilitas bahu sederhana untuk memanaskan sendi bahu dan melancarkan gerak punggung atas.",
     "secondary_muscles": [],
     "instructions": [
-      "Stand or sit tall with arms relaxed at your sides or extended slightly out.",
-      "Make slow, smooth circular motions forward, then reverse direction.",
-      "Keep breathing relaxed and avoid sharp pinching."
+      "Berdiri atau duduk tegak dengan kedua lengan rileks di samping tubuh atau terentang ringan.",
+      "Putar bahu atau lengan membentuk lingkaran kecil perlahan ke depan, lalu ganti arah ke belakang.",
+      "Pertahankan leher tetap rileks sepanjang gerakan."
     ],
     "cautions": [
-      "Shrink the circle size if you feel catching or discomfort in the shoulder."
+      "Hindari memutar terlalu cepat atau melebihi rentang gerak yang nyaman."
     ],
     "active": true
   },
@@ -1645,18 +1642,18 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Lateral core stability exercise strengthening obliques, quadratus lumborum, and shoulder support.",
+    "description": "Latihan stabilitas sisi tubuh (oblique) dan pinggul untuk memperkuat penyangga tulang belakang.",
     "secondary_muscles": [
       "shoulders",
       "glutes"
     ],
     "instructions": [
-      "Lie on one side with elbow directly under shoulder and feet stacked (or staggered).",
-      "Lift hips off the floor so head, torso, hips, and feet form a straight line.",
-      "Hold steadily, then switch sides."
+      "Berbaring menyamping dengan lengan bawah menopang tubuh tepat di bawah bahu.",
+      "Angkat pinggul dari matras hingga tubuh membentuk garis lurus dari kepala hingga kaki.",
+      "Tahan posisi dengan napas stabil, lalu ulangi di sisi lainnya."
     ],
     "cautions": [
-      "Drop the bottom knee to the floor for a modified side plank if full hip lift is too taxing."
+      "Tekuk lutut bawah menempel di lantai bila posisi penuh terlalu berat bagi bahu atau pinggul."
     ],
     "active": true
   },
@@ -1679,17 +1676,17 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Practical single-leg step exercise building quad and glute strength for stairs and hills.",
+    "description": "Latihan naik turun pijakan satu kaki yang praktis untuk membangun kekuatan paha depan, gluteus, dan keseimbangan.",
     "secondary_muscles": [
       "glutes"
     ],
     "instructions": [
-      "Face a sturdy step or low platform and place one whole foot firmly on top.",
-      "Press through the elevated foot to stand tall, then step down under control.",
-      "Complete set reps or alternate legs cleanly."
+      "Berdiri di depan bangku atau kotak pijakan yang kokoh dan stabil.",
+      "Letakkan seluruh telapak satu kaki di atas pijakan, lalu dorong tubuh naik hingga berdiri tegak.",
+      "Turunkan kaki dengan kontrol penuh dan ganti kaki secara bergantian."
     ],
     "cautions": [
-      "Use a stable, non-slip step and avoid pushing off aggressively with the back foot."
+      "Pastikan pijakan tidak bergeser dan hindari mendorong tubuh dengan kaki yang di bawah."
     ],
     "active": true
   },
@@ -1712,17 +1709,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Side-lying rotation drill improving mid-back mobility and shoulder opening.",
+    "description": "Latihan rotasi punggung tengah sambil berbaring menyamping untuk meningkatkan kelenturan dada dan tulang belakang.",
     "secondary_muscles": [
       "shoulders"
     ],
     "instructions": [
-      "Lie on your side on a mat with knees bent to roughly 90 degrees and arms extended forward together.",
-      "Rotate your top arm and chest slowly across and open toward the opposite side while keeping knees together.",
-      "Return smoothly to start and repeat before switching sides."
+      "Berbaring menyamping dengan kedua lutut ditekuk di depan pinggul dan kedua lengan lurus ke depan.",
+      "Putar lengan atas membuka ke sisi berlawanan mengikuti pandangan mata sambil menjaga lutut tetap menempel.",
+      "Tahan sejenak, kembali perlahan ke posisi awal, lalu ganti sisi."
     ],
     "cautions": [
-      "Let the rotation come from the mid-back rather than forcing the shoulder to the floor."
+      "Jangan memaksa bahu menyentuh lantai bila terasa tarikan berlebihan di punggung atau bahu."
     ],
     "active": true
   },
@@ -1745,17 +1742,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Isometric lower-body hold building quadriceps and glute muscular endurance.",
+    "description": "Latihan tahan statis (isometrik) di dinding untuk membangun daya tahan otot paha depan dan gluteus.",
     "secondary_muscles": [
       "glutes"
     ],
     "instructions": [
-      "Stand with back against a wall and walk feet out to shoulder width.",
-      "Slide down until thighs are parallel to the floor or at a comfortable angle with shins vertical.",
-      "Keep back flat against the wall and breathe steadily."
+      "Sandarkan punggung rata ke dinding dan langkahkan kaki ke depan selebar pinggul.",
+      "Turunkan tubuh menyusuri dinding hingga lutut membentuk sudut sekitar 90 derajat.",
+      "Tahan posisi sambil menjaga napas tetap stabil dan tumit menapak rata."
     ],
     "cautions": [
-      "Start with a higher hip angle and shorter holds if knees feel pressured."
+      "Pastikan lutut tidak melewati ujung jari kaki secara berlebihan dan kurangi kedalaman duduk bila lutut terasa nyeri."
     ],
     "active": true
   },
@@ -1777,7 +1774,7 @@
       "indoor"
     ],
     "minimum_space": "medium",
-    "description": "Low-impact full-body cardio movement combining leg drive, core brace, and upper-back pull on a rower.",
+    "description": "Latihan kardio seluruh tubuh berimpak rendah di mesin dayung yang menggabungkan dorongan kaki, kekuatan inti, dan tarikan punggung.",
     "secondary_muscles": [
       "back",
       "biceps",
@@ -1787,12 +1784,12 @@
       "quadriceps"
     ],
     "instructions": [
-      "Strap feet comfortably over the widest part of the foot and sit with a tall, braced spine.",
-      "Drive legs first, swing torso slightly back, and pull the handle toward lower ribs.",
-      "Extend arms, hinge torso forward, and slide knees up smoothly on the recovery."
+      "Duduk di mesin dayung, ikat tali kaki dengan pas, dan genggam pegangan dengan lengan lurus.",
+      "Dorong kuat menggunakan kaki terlebih dahulu, baru tarik gagang ke arah dada bawah.",
+      "Kembalikan lengan lurus ke depan sebelum menekuk lutut untuk kembali ke posisi awal."
     ],
     "cautions": [
-      "Avoid rounding the lower back at the catch or yanking the handle before legs extend."
+      "Jaga punggung tetap lurus dan hindari menarik gagang dengan membungkukkan punggung bawah."
     ],
     "active": true
   },
@@ -1814,19 +1811,19 @@
       "outdoor"
     ],
     "minimum_space": "medium",
-    "description": "Dynamic full-body power and core conditioning exercise using a non-bouncing medicine ball.",
+    "description": "Latihan daya ledak seluruh tubuh dan pengkondisian inti menggunakan medicine ball non-pantul.",
     "secondary_muscles": [
       "back",
       "shoulders",
       "quadriceps"
     ],
     "instructions": [
-      "Stand with feet shoulder-width apart and hold the medicine ball at chest/hip height.",
-      "Reach tall overhead without over-arching, then hinge at hips and slam the ball firmly down in front of you.",
-      "Bend knees to pick up the ball with a braced core and reset."
+      "Berdiri dengan kaki selebar bahu sambil memegang medicine ball di depan tubuh.",
+      "Angkat bola tinggi di atas kepala hingga badan memanjang penuh.",
+      "Banting bola dengan kuat ke lantai di depan kaki sambil menekuk pinggul dan lutut, lalu tangkap kembali."
     ],
     "cautions": [
-      "Use a slam-rated medicine ball rather than a high-bounce ball that can rebound toward your face."
+      "Gunakan medicine ball yang tidak memantul keras ke wajah dan jaga punggung tetap netral saat membungkuk."
     ],
     "active": true
   },
@@ -1849,19 +1846,19 @@
       "outdoor"
     ],
     "minimum_space": "large",
-    "description": "Loaded walk building forearm grip strength, shoulder/trap stability, and core posture.",
+    "description": "Latihan berjalan membawa beban untuk memperkuat genggaman, bahu, trapesius, dan stabilitas inti.",
     "secondary_muscles": [
       "core",
       "shoulders",
       "glutes"
     ],
     "instructions": [
-      "Pick up a dumbbell in each hand with a firm grip, shoulders back, and core braced.",
-      "Walk smoothly in a straight line with steady, controlled steps.",
-      "Set dumbbells down carefully using a hip hinge at the end of the set."
+      "Angkat sepasang dumbbell dari lantai dengan teknik punggung netral seperti deadlift.",
+      "Berjalanlah lurus ke depan dengan bahu ditarik ringan ke belakang, dada terbuka, dan perut kencang.",
+      "Letakkan beban kembali dengan kontrol di akhir jarak."
     ],
     "cautions": [
-      "Keep space clear of obstacles and avoid leaning sideways toward one weight."
+      "Jaga langkah tetap terkontrol dan hindari membiarkan beban berayun membentur paha."
     ],
     "active": true
   },
@@ -1882,7 +1879,7 @@
       "outdoor"
     ],
     "minimum_space": "large",
-    "description": "Open-air conditioning circuit pairing light jogging or brisk movement with bodyweight strength intervals.",
+    "description": "Sirkuit kebugaran ruang terbuka yang memadukan joging ringan dengan gerakan kalistenik dasar di taman.",
     "secondary_muscles": [
       "chest",
       "core",
@@ -1890,12 +1887,12 @@
       "quadriceps"
     ],
     "instructions": [
-      "Warm up with easy walking and mobility drills in an open outdoor space.",
-      "Alternate short blocks of brisk movement with bodyweight squats, push-ups, or lunges.",
-      "Cool down with slow walking and gentle stretching."
+      "Lakukan joging ringan selama 2–3 menit sebagai pemanasan di lintasan taman.",
+      "Lanjutkan dengan kombinasi gerakan seperti squat, step-up bangku taman, atau incline push-up secara bergiliran.",
+      "Atur tempo agar detak jantung tetap berada pada zona latihan yang nyaman."
     ],
     "cautions": [
-      "Check ground traction—especially after rain in Bandung—and pace effort during warm midday sun."
+      "Periksa kekokohan bangku atau palang taman sebelum digunakan dan waspadai permukaan licin."
     ],
     "active": true
   },
@@ -1918,17 +1915,17 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Overhead extension emphasizing the long head of the triceps with a single dumbbell.",
+    "description": "Latihan isolasi triseps di atas kepala menggunakan satu dumbbell untuk melatih seluruh bagian otot lengan belakang.",
     "secondary_muscles": [
       "core"
     ],
     "instructions": [
-      "Sit or stand tall with core braced and hold one dumbbell with both hands overhead.",
-      "Lower the weight behind your head by bending elbows while keeping upper arms close to your head.",
-      "Extend elbows smoothly back to the top without flaring ribs."
+      "Berdiri atau duduk tegak sambil memegang satu dumbbell dengan kedua tangan di belakang kepala.",
+      "Jaga posisi siku mengarah ke atas dan dekat dengan kepala, lalu luruskan siku ke atas.",
+      "Turunkan dumbbell perlahan ke belakang kepala hingga terasa regangan di triseps."
     ],
     "cautions": [
-      "Use a weight you can control smoothly behind the head without neck strain."
+      "Kencangkan otot perut agar punggung bawah tidak melengkung berlebihan ke belakang."
     ],
     "active": true
   },
@@ -1951,15 +1948,812 @@
       "indoor"
     ],
     "minimum_space": "small",
-    "description": "Targeted forearm wrist flexors and extensors exercise supporting grip durability and elbow health.",
+    "description": "Latihan khusus otot fleksor dan ekstensor pergelangan tangan untuk mendukung kekuatan genggaman lengan bawah.",
     "secondary_muscles": [],
     "instructions": [
-      "Sit with one forearm resting along a bench or thigh and wrist just past the edge holding a light dumbbell.",
-      "Curl the weight upward through the wrist joint slowly, then lower back down.",
-      "Repeat for set reps and switch arms."
+      "Duduk dengan lengan bawah bertumpu di atas paha dan pergelangan tangan menggantung di tepi lutut.",
+      "Tekuk pergelangan tangan ke atas secara perlahan menggunakan dumbbell ringan, lalu turunkan penuh.",
+      "Lakukan dengan telapak tangan menghadap ke atas maupun ke bawah untuk keseimbangan otot."
     ],
     "cautions": [
-      "Keep loads light and movements slow to avoid irritating forearm tendons."
+      "Gunakan beban ringan dan gerakan lambat agar tendon pergelangan tangan tidak teriritasi."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_barbell_overhead_press",
+    "name": "Barbell Overhead Press",
+    "category": "strength",
+    "movement_pattern": "vertical_push",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "core"
+    ],
+    "required_equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Latihan dorong vertikal berdiri dengan barbel untuk membangun kekuatan bahu depan, triseps, dan stabilitas otot inti.",
+    "instructions": [
+      "Berdiri tegak dengan kaki selebar bahu dan pegang barbel di depan dada atas dengan siku sedikit ke depan.",
+      "Kencangkan otot perut dan gluteus, lalu dorong barbel lurus ke atas kepala sambil sedikit menarik dagu ke belakang.",
+      "Kunci lengan di atas kepala secara terkontrol, lalu turunkan kembali ke posisi awal."
+    ],
+    "cautions": [
+      "Hindari melengkungkan punggung bawah ke belakang; kurangi beban jika bahu terasa terjepit."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_bulgarian_split_squat",
+    "name": "Bulgarian Split Squat",
+    "category": "strength",
+    "movement_pattern": "lunge",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "core"
+    ],
+    "required_equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Latihan kaki satu sisi dengan kaki belakang bertumpu di bangku untuk memaksimalkan kekuatan paha depan dan gluteus.",
+    "instructions": [
+      "Berdiri membelakangi bangku datar dan letakkan punggung kaki belakang di atas bangku.",
+      "Condongkan badan sedikit ke depan, lalu turunkan pinggul hingga paha depan sejajar lantai.",
+      "Dorong melalui seluruh telapak kaki depan untuk kembali berdiri tegak dan selesaikan kedua sisi."
+    ],
+    "cautions": [
+      "Pastikan lutut depan tetap sejajar jari kaki dan gunakan bangku yang stabil."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_barbell_hip_thrust",
+    "name": "Barbell Hip Thrust",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "barbell",
+      "flat_bench"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Gerakan dorong pinggul dengan barbel dan sandaran bangku untuk mengisolasi serta memperkuat otot gluteus secara optimal.",
+    "instructions": [
+      "Sandarkan punggung atas di tepi bangku datar dengan barbel (beri bantalan jika perlu) di atas lipatan pinggul.",
+      "Tekuk lutut dengan kaki menapak kuat, lalu dorong pinggul ke atas hingga tubuh sejajar lantai.",
+      "Tahan puncak kontraksi gluteus selama 1 detik, lalu turunkan pinggul dengan kontrol."
+    ],
+    "cautions": [
+      "Jaga dagu sedikit menunduk dan hindari melengkungkan punggung bawah di puncak gerakan."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_face_pull",
+    "name": "Cable Face Pull",
+    "category": "strength",
+    "movement_pattern": "horizontal_pull",
+    "primary_muscles": [
+      "shoulders",
+      "back"
+    ],
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "required_equipment": [
+      "cable_machine"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan tarik kabel ke arah wajah untuk memperkuat bahu belakang, rotator cuff, dan menjaga kesehatan postur bahu.",
+    "instructions": [
+      "Pasang tali pada katrol setinggi wajah atau dada atas dan mundur selangkah untuk ketegangan awal.",
+      "Tarik tali ke arah dahi atau telinga sambil membuka siku ke samping dan memutar lengan ke luar.",
+      "Tahan sejenak saat tulang belikat rapat, lalu kembalikan perlahan."
+    ],
+    "cautions": [
+      "Gunakan beban ringan-sedang agar tidak menarik beban menggunakan pinggang."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_hammer_curl",
+    "name": "Dumbbell Hammer Curl",
+    "category": "strength",
+    "movement_pattern": "elbow_flexion",
+    "primary_muscles": [
+      "biceps",
+      "forearms"
+    ],
+    "secondary_muscles": [],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Variasi curl dengan genggaman netral untuk melatih ketebalan biseps, brachialis, dan otot lengan bawah.",
+    "instructions": [
+      "Berdiri tegak memegang sepasang dumbbell di samping paha dengan telapak tangan saling berhadapan.",
+      "Tekuk siku untuk mengangkat dumbbell ke arah bahu sambil menjaga genggaman tetap netral.",
+      "Turunkan dumbbell secara perlahan hingga lengan kembali lurus."
+    ],
+    "cautions": [
+      "Jaga siku tetap di sisi tubuh dan hindari mengayunkan badan."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_skullcrusher",
+    "name": "Barbell Skullcrusher",
+    "category": "strength",
+    "movement_pattern": "elbow_extension",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [],
+    "required_equipment": [
+      "barbell",
+      "flat_bench"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Latihan ekstensi triseps berbaring di bangku datar untuk melatih seluruh bagian otot triseps dengan beban progresif.",
+    "instructions": [
+      "Berbaring di bangku datar sambil menahan barbel lurus di atas dada dengan genggaman selebar bahu.",
+      "Tekuk siku secara terkontrol untuk menurunkan barbel ke arah dahi atau sedikit di belakang kepala.",
+      "Luruskan kembali siku ke posisi awal tanpa melebarkan siku keluar."
+    ],
+    "cautions": [
+      "Gunakan beban terkendali dan turunkan perlahan agar siku dan dahi tetap aman."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_cable_overhead_triceps_extension",
+    "name": "Cable Overhead Triceps Extension",
+    "category": "strength",
+    "movement_pattern": "elbow_extension",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [],
+    "required_equipment": [
+      "cable_machine"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan kabel di atas kepala yang memberikan regangan maksimal pada bagian panjang (long head) otot triseps.",
+    "instructions": [
+      "Berdiri membelakangi mesin kabel dengan tali dipegang di belakang kepala dan langkahkan satu kaki ke depan.",
+      "Kencangkan otot perut, lalu luruskan siku ke depan-atas hingga lengan hampir lurus penuh.",
+      "Tekuk siku kembali dengan kontrol untuk merasakan regangan di triseps."
+    ],
+    "cautions": [
+      "Jaga siku tetap mengarah ke depan dan jangan melengkungkan punggung bawah."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_chest_dip",
+    "name": "Bodyweight Dip",
+    "category": "strength",
+    "movement_pattern": "vertical_push",
+    "primary_muscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor",
+      "outdoor"
+    ],
+    "minimum_space": "small",
+    "description": "Gerakan dorong berat badan pada palang sejajar yang sangat efektif untuk dada bawah, triseps, dan bahu depan.",
+    "instructions": [
+      "Tumpu berat badan dengan kedua tangan lurus di atas palang sejajar dan condongkan dada sedikit ke depan.",
+      "Tekuk siku secara terkontrol hingga lengan atas sejajar lantai atau sedalam bahu terasa nyaman.",
+      "Dorong kembali ke atas hingga lengan lurus tanpa mengunci sendi secara keras."
+    ],
+    "cautions": [
+      "Jangan turun terlalu dalam jika bahu depan terasa tidak nyaman; gunakan bantuan jika perlu."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_chin_up",
+    "name": "Chin-Up",
+    "category": "strength",
+    "movement_pattern": "vertical_pull",
+    "primary_muscles": [
+      "back",
+      "biceps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "required_equipment": [
+      "pull_up_bar"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Variasi tarik palang dengan telapak tangan menghadap ke tubuh untuk melatih punggung dan biseps secara bersamaan.",
+    "instructions": [
+      "Genggam palang selebar bahu dengan telapak tangan menghadap ke arah Anda.",
+      "Tarik tubuh ke atas sambil mengarahkan dada ke palang hingga dagu melewati palang.",
+      "Turunkan tubuh secara perlahan dengan kontrol penuh."
+    ],
+    "cautions": [
+      "Hindari mengayunkan kaki dan hentikan jika siku atau bahu terasa nyeri."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_hanging_leg_raise",
+    "name": "Hanging Leg Raise",
+    "category": "strength",
+    "movement_pattern": "core_stability",
+    "primary_muscles": [
+      "core"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "required_equipment": [
+      "pull_up_bar"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan gantung untuk melatih otot perut bagian bawah dan kontrol fleksi panggul.",
+    "instructions": [
+      "Bergantung tenang di palang dengan bahu aktif dan tubuh tidak berayun.",
+      "Angkat kedua kaki (atau tekuk lutut untuk variasi lebih ringan) hingga setinggi pinggul atau dada.",
+      "Turunkan kaki secara perlahan tanpa membiarkan badan mengayun."
+    ],
+    "cautions": [
+      "Tekuk lutut terlebih dahulu jika punggung bawah mulai terasa tegang atau badan berayun."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_incline_barbell_bench_press",
+    "name": "Incline Barbell Bench Press",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "required_equipment": [
+      "barbell",
+      "adjustable_bench"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Latihan dorong barbel di bangku miring untuk membangun ketebalan dada bagian atas dan kekuatan bahu depan.",
+    "instructions": [
+      "Atur bangku pada sudut 30–45 derajat dan berbaring dengan kaki menapak kuat.",
+      "Turunkan barbel dengan kontrol ke area dada bagian atas.",
+      "Dorong barbel lurus ke atas hingga lengan kembali lurus."
+    ],
+    "cautions": [
+      "Gunakan pengaman rak atau spotter saat berlatih dengan beban menantang."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_cable_lateral_raise",
+    "name": "Cable Lateral Raise",
+    "category": "strength",
+    "movement_pattern": "shoulder_abduction",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "secondary_muscles": [],
+    "required_equipment": [
+      "cable_machine"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan bahu samping menggunakan kabel bawah yang menjaga ketegangan otot tetap konsisten di sepanjang rentang gerak.",
+    "instructions": [
+      "Berdiri menyamping di dekat katrol bawah dan pegang gagang dengan tangan yang jauh dari mesin.",
+      "Angkat lengan ke samping hingga sejajar bahu dengan siku sedikit menekuk.",
+      "Turunkan gagang perlahan kembali ke depan pinggul dan ulangi di sisi lain."
+    ],
+    "cautions": [
+      "Gunakan beban ringan dan hindari mengangkat bahu ke arah telinga."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_russian_twist",
+    "name": "Russian Twist",
+    "category": "strength",
+    "movement_pattern": "anti_rotation",
+    "primary_muscles": [
+      "core"
+    ],
+    "secondary_muscles": [],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan rotasi tubuh duduk untuk menguatkan otot perut samping (oblique) dan kestabilan torso.",
+    "instructions": [
+      "Duduk di lantai dengan lutut ditekuk, tumit menapak ringan, dan punggung condong sedikit ke belakang dengan dada terbuka.",
+      "Putar bahu dan torso secara terkontrol dari sisi ke sisi sambil menjaga perut tetap kencang.",
+      "Bernapaslah teratur di setiap putaran tanpa membulatkan punggung bawah."
+    ],
+    "cautions": [
+      "Jaga punggung tetap panjang dan berhenti jika punggung bawah terasa tidak nyaman."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_rdl",
+    "name": "Dumbbell Romanian Deadlift",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "back",
+      "forearms"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan engsel pinggul dengan dumbbell untuk melatih kekuatan serta kelenturan otot hamstring dan gluteus.",
+    "instructions": [
+      "Berdiri tegak memegang sepasang dumbbell di depan paha dengan lutut sedikit ditekuk.",
+      "Dorong pinggul lurus ke belakang sambil menurunkan dumbbell menyusuri depan kaki hingga terasa tarikan di hamstring.",
+      "Dorong pinggul ke depan untuk kembali berdiri tegak dengan punggung tetap netral."
+    ],
+    "cautions": [
+      "Jangan membulatkan punggung bawah; hentikan penurunan saat kelenturan hamstring mencapai batas nyaman."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_arnold_press",
+    "name": "Arnold Dumbbell Press",
+    "category": "strength",
+    "movement_pattern": "vertical_push",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Variasi dorong bahu dengan rotasi pergelangan tangan untuk melatih ketiga bagian otot deltoid secara menyeluruh.",
+    "instructions": [
+      "Duduk atau berdiri tegak sambil memegang dumbbell di depan bahu dengan telapak tangan menghadap tubuh.",
+      "Dorong dumbbell ke atas sambil memutar telapak tangan secara halus hingga menghadap ke depan di puncak gerakan.",
+      "Turunkan kembali dengan membalikkan rotasi secara terkontrol."
+    ],
+    "cautions": [
+      "Gunakan beban sedang agar rotasi bahu tetap halus tanpa hentakan."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_rear_delt_fly",
+    "name": "Dumbbell Rear Delt Fly",
+    "category": "strength",
+    "movement_pattern": "horizontal_pull",
+    "primary_muscles": [
+      "shoulders",
+      "back"
+    ],
+    "secondary_muscles": [],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan bahu belakang dan punggung atas untuk menyeimbangkan otot bahu serta memperbaiki postur.",
+    "instructions": [
+      "Condongkan torso ke depan dengan punggung lurus sambil memegang dumbbell ringan di bawah dada.",
+      "Buka kedua lengan ke samping dengan siku sedikit menekuk hingga sejajar bahu.",
+      "Turunkan dumbbell perlahan ke posisi awal tanpa mengayunkan punggung."
+    ],
+    "cautions": [
+      "Pilih beban ringan agar bahu atas dan punggung bawah tidak mengambil alih gerakan."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_shrug",
+    "name": "Dumbbell Shrug",
+    "category": "strength",
+    "movement_pattern": "vertical_pull",
+    "primary_muscles": [
+      "back",
+      "forearms"
+    ],
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan penguatan trapesius atas dan genggaman untuk stabilitas bahu serta leher.",
+    "instructions": [
+      "Berdiri tegak memegang sepasang dumbbell di samping paha dengan lengan lurus.",
+      "Angkat bahu lurus ke atas menuju telinga sambil menahan 1 detik di puncak gerakan.",
+      "Turunkan bahu perlahan hingga meregang penuh."
+    ],
+    "cautions": [
+      "Jangan memutar bahu saat mengangkat beban; bergeraklah lurus naik dan turun."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_incline_dumbbell_curl",
+    "name": "Incline Dumbbell Curl",
+    "category": "strength",
+    "movement_pattern": "elbow_flexion",
+    "primary_muscles": [
+      "biceps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "required_equipment": [
+      "dumbbell",
+      "adjustable_bench"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Latihan biseps di bangku miring yang meregangkan bagian panjang (long head) otot biseps secara maksimal.",
+    "instructions": [
+      "Atur bangku pada sudut sekitar 45 derajat dan berbaring sambil membiarkan lengan menggantung lurus ke bawah.",
+      "Tekuk siku untuk mengangkat dumbbell tanpa menggeser lengan atas ke depan.",
+      "Turunkan dumbbell secara perlahan hingga lengan kembali lurus."
+    ],
+    "cautions": [
+      "Gunakan beban terkendali agar bahu depan tidak tertarik ke depan."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_close_grip_bench_press",
+    "name": "Close-Grip Barbell Bench Press",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "triceps",
+      "chest"
+    ],
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "required_equipment": [
+      "barbell",
+      "flat_bench"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Variasi bench press dengan genggaman selebar bahu untuk membangun kekuatan dan massa otot triseps serta dada.",
+    "instructions": [
+      "Berbaring di bangku datar dan genggam barbel selebar bahu (tidak terlalu rapat agar pergelangan tetap nyaman).",
+      "Turunkan barbel ke area dada bawah dengan siku tetap dekat ke sisi tubuh.",
+      "Dorong barbel kembali ke atas hingga lengan lurus penuh."
+    ],
+    "cautions": [
+      "Hindari menggenggam terlalu sempit jika pergelangan tangan terasa tertekan; gunakan spotter saat beban berat."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_single_leg_glute_bridge",
+    "name": "Single-Leg Glute Bridge",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "core"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Variasi glute bridge satu kaki tanpa alat untuk melatih kekuatan gluteus, hamstring, dan kestabilan pinggul.",
+    "instructions": [
+      "Berbaring telentang dengan satu kaki menapak di lantai dan kaki lainnya terangkat lurus ke depan.",
+      "Dorong melalui tumit kaki tumpuan untuk mengangkat pinggul hingga paha sejajar tubuh.",
+      "Turunkan pinggul perlahan dan ulangi pada sisi lainnya."
+    ],
+    "cautions": [
+      "Jaga pinggul tetap rata agar tidak miring ke satu sisi."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_squat",
+    "name": "Dumbbell Squat",
+    "category": "strength",
+    "movement_pattern": "squat",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "core"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Squat dengan sepasang dumbbell di samping tubuh yang ramah ruang untuk melatih paha depan dan gluteus.",
+    "instructions": [
+      "Berdiri dengan kaki selebar bahu sambil memegang dumbbell di samping paha.",
+      "Dorong pinggul ke belakang dan tekuk lutut hingga paha sejajar lantai dengan dada tetap terbuka.",
+      "Dorong melalui seluruh telapak kaki untuk kembali berdiri tegak."
+    ],
+    "cautions": [
+      "Pastikan tumit tetap menapak dan lutut sejajar arah jari kaki."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_superman",
+    "name": "Superman",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "back",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "shoulders"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan lantai tanpa alat untuk menguatkan otot punggung bawah, punggung atas, dan gluteus.",
+    "instructions": [
+      "Berbaring telungkup di atas matras dengan lengan lurus ke depan dan kaki lurus ke belakang.",
+      "Angkat dada, lengan, dan kaki beberapa sentimeter dari lantai secara bersamaan sambil mengencangkan gluteus.",
+      "Tahan 1 detik di puncak lalu turunkan perlahan."
+    ],
+    "cautions": [
+      "Hindari mendongak terlalu tinggi atau memaksa punggung bawah melengkung berlebihan."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_pike_push_up",
+    "name": "Pike Push-Up",
+    "category": "strength",
+    "movement_pattern": "vertical_push",
+    "primary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "chest",
+      "core"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan dorong bahu berat badan tanpa alat dengan posisi pinggul terangkat membentuk huruf V terbalik.",
+    "instructions": [
+      "Ambil posisi push-up lalu angkat pinggul tinggi hingga tubuh membentuk huruf V terbalik.",
+      "Tekuk siku untuk menurunkan bagian atas kepala perlahan menuju lantai di depan garis tangan.",
+      "Dorong lantai kembali ke posisi awal sambil menjaga pinggul tetap tinggi."
+    ],
+    "cautions": [
+      "Tekuk lutut sedikit jika hamstring terasa kaku dan hentikan bila bahu terasa tidak nyaman."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_calf_raise",
+    "name": "Dumbbell Standing Calf Raise",
+    "category": "strength",
+    "movement_pattern": "plantar_flexion",
+    "primary_muscles": [
+      "calves"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "home",
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Latihan penguatan otot betis dengan beban dumbbell untuk meningkatkan kekuatan dan stabilitas pergelangan kaki.",
+    "instructions": [
+      "Berdiri tegak memegang dumbbell di satu atau kedua tangan dengan kaki selebar pinggul.",
+      "Angkat tumit setinggi mungkin dengan bertumpu pada bola telapak kaki dan tahan 1 detik.",
+      "Turunkan tumit perlahan hingga menyentuh lantai kembali."
+    ],
+    "cautions": [
+      "Gunakan satu tangan berpegangan pada dinding jika membutuhkan keseimbangan tambahan."
     ],
     "active": true
   }

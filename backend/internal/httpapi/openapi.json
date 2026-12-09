@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AmbatuMove Core API",
-    "version": "1.0.0",
-    "description": "Workout planning, activity tracking, catalog, gym directory, and calorie estimates. All payloads are synthetic examples; calorie values are estimates. Planner generation and adaptation apply PLANNER_MAX_GENERATION_MS and return HTTP 504 with PLANNER_TIMEOUT on deadline. Forwarded client identity is honored only from TRUSTED_PROXY_CIDRS."
+    "version": "1.1.0",
+    "description": "Core REST API for AmbatuMove: workout planning and adaptation, weekly plans, exercise catalog, Bandung gym directory, activity tracking, MET calorie estimation, and AI exercise coach. User endpoints require a Bearer JWT; partner endpoints accept an X-API-Key header."
   },
   "servers": [
     {
@@ -615,6 +615,7 @@
           },
           "space": {
             "type": "string",
+            "description": "Optional. Inferred automatically from environment when omitted (gym -> large, outdoor -> unrestricted, otherwise medium).",
             "enum": [
               "small",
               "medium",
@@ -728,6 +729,7 @@
           },
           "space": {
             "type": "string",
+            "description": "Optional. Inferred automatically from environment when omitted (gym -> large, outdoor -> unrestricted, otherwise medium).",
             "enum": [
               "small",
               "medium",
@@ -798,6 +800,7 @@
           },
           "space": {
             "type": "string",
+            "description": "Optional. Inferred automatically from environment when omitted (gym -> large, outdoor -> unrestricted, otherwise medium).",
             "enum": [
               "small",
               "medium",
@@ -2588,6 +2591,7 @@
           },
           "space": {
             "type": "string",
+            "description": "Optional. Inferred automatically from environment when omitted (gym -> large, outdoor -> unrestricted, otherwise medium).",
             "enum": [
               "small",
               "medium",
@@ -2683,6 +2687,7 @@
           },
           "space": {
             "type": "string",
+            "description": "Optional. Inferred automatically from environment when omitted (gym -> large, outdoor -> unrestricted, otherwise medium).",
             "enum": [
               "small",
               "medium",
@@ -5449,7 +5454,7 @@
       "get": {
         "operationId": "getActivityTrends",
         "summary": "Get activity trends",
-        "description": "JWT private history, bounded weekly totals grouped in IANA timezone; days 7\u2013365 (default 90).",
+        "description": "Weekly activity totals and workout streak stats (current_streak_days, longest_streak_days) grouped in the requested IANA timezone; days 7-365 (default 90).",
         "tags": [
           "P2"
         ],
@@ -5626,7 +5631,7 @@
       "post": {
         "operationId": "chatWithExerciseCoach",
         "summary": "Chat with exercise coach",
-        "description": "JWT only; partner API keys are not allowed. Set consent_external_processing=true before any request can reach Gemini. Current discomfort (caution) uses Gemini only with consent and always includes deterministic safety advice; without consent or provider availability it uses a local safety response. Current red-flag symptoms (urgent) are answered locally and never sent to Gemini, regardless of consent. General questions without consent return 422. Transcripts are not persisted. Gemini is disabled by default. General information, not medical advice.",
+        "description": "JWT only (partner API keys not accepted). Set consent_external_processing=true to allow Gemini responses; urgent red-flag symptoms (EN/ID) are always handled locally without calling Gemini. Transcripts are not stored. General fitness information, not medical advice.",
         "tags": [
           "P2"
         ],
@@ -6955,7 +6960,8 @@
     },
     "/workouts/generate": {
       "post": {
-        "summary": "Generate a deterministic workout",
+        "summary": "Generate a workout session",
+        "description": "Generates a structured workout tailored to goal, experience, equipment (or gym inventory / assumed common gym), and duration. Optionally replaces an existing saved workout in place via replace_workout_id.",
         "security": [
           {},
           {
@@ -9379,7 +9385,7 @@
     },
     "/auth/register": {
       "post": {
-        "summary": "Register a demo user",
+        "summary": "Register a new user",
         "responses": {
           "201": {
             "description": "Account and token pair",
@@ -9906,7 +9912,7 @@
             "bearerAuth": []
           }
         ],
-        "summary": "Get own account projection",
+        "summary": "Get current user profile",
         "responses": {
           "200": {
             "description": "Safe user projection",
@@ -12277,7 +12283,7 @@
     "/calories/recommendations": {
       "get": {
         "summary": "Recommend activities for a calorie target",
-        "description": "Stateless gross MET estimate. Required duration is rounded up to a whole minute; each returned estimate is recalculated at its recommended (possibly capped) duration. Results are deterministically ordered, and partial alternatives are returned when the target cannot be met within the maximum duration.",
+        "description": "Estimates activities and durations needed to reach a target calorie burn using gross MET formulas. Returns partial options if the target cannot be met within the duration cap.",
         "parameters": [
           {
             "name": "target_kcal",
