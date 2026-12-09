@@ -349,3 +349,55 @@ type roundTripperFunc func(*http.Request) (*http.Response, error)
 func (f roundTripperFunc) RoundTrip(request *http.Request) (*http.Response, error) {
 	return f(request)
 }
+
+func TestIndonesianSafetyScreeningAndClassification(t *testing.T) {
+	provider := &fakeProvider{result: ProviderResult{Text: "Teknik push-up melibatkan posisi pergelangan tangan dan distribusi beban.", Model: "gemini-test"}}
+	s, _ := newCoachFixture(t, provider, ServiceConfig{Enabled: true, RateLimitRPM: 20, MaxConcurrent: 1})
+
+	// 1. Indonesian urgent cases short-circuit locally without calling provider.
+	for _, msg := range []string{
+		"Saya merasa nyeri dada dan sesak napas saat lari",
+		"Tiba-tiba hampir pingsan saat squat",
+		"Saya tidak bisa menggerakkan bahu kiri saya",
+	} {
+		provider.calls = 0
+		res, err := s.Chat(context.Background(), "u1", "req-id-urgent", ChatRequest{Message: msg, Consent: true})
+		if err != nil || res.SafetyClassification != SafetyUrgent || provider.calls != 0 {
+			t.Fatalf("message=%q got classification=%s calls=%d err=%v", msg, res.SafetyClassification, provider.calls, err)
+		}
+	}
+
+	// 2. Indonesian caution cases classify as caution and append safety advisory.
+	for _, msg := range []string{
+		"Kenapa pergelangan tangan saya sakit saat push-up?",
+		"Lutut pegal setelah lari",
+	} {
+		provider.calls = 0
+		res, err := s.Chat(context.Background(), "u1", "req-id-caution", ChatRequest{Message: msg, Consent: true})
+		if err != nil || res.SafetyClassification != SafetyCaution || provider.calls != 1 {
+			t.Fatalf("message=%q got classification=%s calls=%d err=%v", msg, res.SafetyClassification, provider.calls, err)
+		}
+		if !strings.Contains(strings.ToLower(res.Answer), "do not train through pain") {
+			t.Fatalf("expected safety advisory appended, got %q", res.Answer)
+		}
+	}
+
+	// 3. Indonesian negated symptom classifies as general.
+	negated, err := s.Chat(context.Background(), "u1", "req-id-gen", ChatRequest{
+		Message: "Saya tidak sakit saat push-up, cuma ingin memperbaiki teknik",
+		Consent: true,
+	})
+	if err != nil || negated.SafetyClassification != SafetyGeneral {
+		t.Fatalf("negated Indonesian prompt got classification=%s err=%v", negated.SafetyClassification, err)
+	}
+
+	// 4. Indonesian historical and hypothetical cases do not trigger urgent.
+	hist := classifySafety("Kemarin bahu saya nyeri tapi sekarang sudah hilang")
+	if hist.Classification != SafetyCaution || !hist.Historical {
+		t.Fatalf("historical Indonesian assessment=%+v", hist)
+	}
+	hyp := classifySafety("Bagaimana jika seseorang merasa sesak napas saat olahraga?")
+	if hyp.Classification == SafetyUrgent || !hyp.Hypothetical {
+		t.Fatalf("hypothetical Indonesian assessment=%+v", hyp)
+	}
+}

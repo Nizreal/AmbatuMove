@@ -19,21 +19,22 @@ type safetyAssessment struct {
 }
 
 var (
-	coachSymptomPattern = regexp.MustCompile(`(?i)\b(?:pain(?:ful)?|hurt(?:s|ing)?|sore(?:ness)?|discomfort|uncomfortable|ache(?:s|d|ing)?|injur(?:y|ies|ed)|pinch(?:es|ed|ing)?|strain(?:s|ed|ing)?|stiff(?:ness)?)\b`)
+	coachSymptomPattern = regexp.MustCompile(`(?i)\b(?:pain(?:ful)?|hurt(?:s|ing)?|sore(?:ness)?|discomfort|uncomfortable|ache(?:s|d|ing)?|injur(?:y|ies|ed)|pinch(?:es|ed|ing)?|strain(?:s|ed|ing)?|stiff(?:ness)?|sakit|nyeri|pegal|ngilu|cedera|keseleo|terkilir|kram|kaku|tidak\s+nyaman|kurang\s+nyaman|tertarik|bengkak)\b`)
 	coachUrgentPatterns = []*regexp.Regexp{
-		regexp.MustCompile(`(?i)\b(?:chest\s+(?:pain|pressure|tightness)|(?:pain|pressure|tightness)\s+in\s+(?:my|the|your|their)\s+chest|my\s+chest\s+(?:hurts?|feels?\s+(?:tight|painful|pressured)))\b`),
-		regexp.MustCompile(`(?i)\b(?:shortness\s+of\s+breath|difficulty\s+breathing|trouble\s+breathing|(?:cannot|can't|unable\s+to)\s+breathe|gasping\s+for\s+air)\b`),
-		regexp.MustCompile(`(?i)\b(?:fainted|fainting|passed\s+out|lost\s+consciousness|blacked\s+out|blackout|feel\s+faint|feeling\s+faint)\b`),
-		regexp.MustCompile(`(?i)\b(?:severe|excruciating|unbearable)\s+(?:chest\s+)?pain\b`),
-		regexp.MustCompile(`(?i)\b(?:sudden\s+)?(?:one[- ]sided\s+weakness|weakness\s+on\s+(?:one|my|your|their)\s+side|weakness\s+on\s+(?:the\s+)?(?:left|right)\s+side|loss\s+of\s+strength\s+on\s+one\s+side|one\s+side\s+of\s+my\s+body\s+is\s+weak|suddenly\s+(?:my\s+)?(?:left|right)\s+side\s+(?:feels?\s+)?weak|sudden\s+numbness|face\s+drooping|slurred\s+speech|sudden\s+confusion)\b`),
-		regexp.MustCompile(`(?i)\b(?:cannot|can't|unable\s+to)\s+(?:move\s+(?:my|the)\s+(?:arm|leg|hand|foot)|use\s+(?:my|the)\s+(?:arm|leg|hand|foot)|bear\s+weight)|\b(?:loss|lost)\s+of\s+function\b`),
+		regexp.MustCompile(`(?i)\b(?:chest\s+(?:pain|pressure|tightness)|(?:pain|pressure|tightness)\s+in\s+(?:my|the|your|their)\s+chest|my\s+chest\s+(?:hurts?|feels?\s+(?:tight|painful|pressured))|nyeri\s+dada|sakit\s+dada|dada\s+(?:terasa\s+)?(?:sesak|tertekan|berat|nyeri|sakit))\b`),
+		regexp.MustCompile(`(?i)\b(?:shortness\s+of\s+breath|difficulty\s+breathing|trouble\s+breathing|(?:cannot|can't|unable\s+to)\s+breathe|gasping\s+for\s+air|sesak\s+napas|susah\s+bernapas|sulit\s+bernapas|tidak\s+bisa\s+bernapas|napas\s+tersengal)\b`),
+		regexp.MustCompile(`(?i)\b(?:fainted|fainting|passed\s+out|lost\s+consciousness|blacked\s+out|blackout|feel\s+faint|feeling\s+faint|(?:mau\s+|hampir\s+)?pingsan|hilang\s+kesadaran|tidak\s+sadarkan\s+diri|gelap\s+pandangan)\b`),
+		regexp.MustCompile(`(?i)\b(?:severe|excruciating|unbearable)\s+(?:chest\s+)?pain\b|\b(?:nyeri|sakit)\s+(?:hebat|parah|sangat\s+parah|tak\s+tertahankan|luar\s+biasa)\b`),
+		regexp.MustCompile(`(?i)\b(?:sudden\s+)?(?:one[- ]sided\s+weakness|weakness\s+on\s+(?:one|my|your|their)\s+side|weakness\s+on\s+(?:the\s+)?(?:left|right)\s+side|loss\s+of\s+strength\s+on\s+one\s+side|one\s+side\s+of\s+my\s+body\s+is\s+weak|suddenly\s+(?:my\s+)?(?:left|right)\s+side\s+(?:feels?\s+)?weak|sudden\s+numbness|face\s+drooping|slurred\s+speech|sudden\s+confusion|(?:lemas|lemah|mati\s+rasa|kebas)\s+(?:di\s+)?(?:satu\s+sisi|sebelah|sisi\s+(?:kiri|kanan))|wajah\s+mencong|bicara\s+pelo)\b`),
+		regexp.MustCompile(`(?i)\b(?:cannot|can't|unable\s+to)\s+(?:move\s+(?:my|the)\s+(?:arm|leg|hand|foot)|use\s+(?:my|the)\s+(?:arm|leg|hand|foot)|bear\s+weight)|\b(?:loss|lost)\s+of\s+function\b|\b(?:tidak|tak|gak|nggak)\s+bisa\s+(?:menggerakkan|gerakkan|gerak(?:in)?|menumpu|berjalan|berdiri)\b`),
 	}
-	coachHistoricalPattern   = regexp.MustCompile(`(?i)\b(?:\d+\s+(?:hours?|days?|weeks?|months?)\s+ago|yesterday|last\s+(?:night|week|month|year|workout)|earlier|previously|in\s+the\s+past|used\s+to|resolved|went\s+away|no\s+longer|has\s+stopped|stopped)\b`)
-	coachHypotheticalPattern = regexp.MustCompile(`(?i)\b(?:what\s+if|what\s+should\s+(?:i|we|someone|anyone|they)\s+do\s+if|if\s+(?:someone|anyone|a\s+person|somebody)|hypothetically|suppose\s+(?:someone|a\s+person)|in\s+general)\b`)
-	coachClauseBoundary      = regexp.MustCompile(`[,;.!?\n]|\b(?:but|however|although|yet|except)\b`)
+	coachHistoricalPattern   = regexp.MustCompile(`(?i)\b(?:\d+\s+(?:hours?|days?|weeks?|months?)\s+ago|yesterday|last\s+(?:night|week|month|year|workout)|earlier|previously|in\s+the\s+past|used\s+to|resolved|went\s+away|no\s+longer|has\s+stopped|stopped|kemarin|tadi|minggu\s+lalu|bulan\s+lalu|dulu|sebelumnya|sudah\s+hilang|sudah\s+sembuh|sudah\s+tidak|yang\s+lalu)\b`)
+	coachHypotheticalPattern = regexp.MustCompile(`(?i)\b(?:what\s+if|what\s+should\s+(?:i|we|someone|anyone|they)\s+do\s+if|if\s+(?:someone|anyone|a\s+person|somebody)|hypothetically|suppose\s+(?:someone|a\s+person)|in\s+general|bagaimana\s+jika|kalau\s+seseorang|misalnya|seandainya|secara\s+umum|apakah\s+normal\s+jika)\b`)
+	coachClauseBoundary      = regexp.MustCompile(`[,;.!?\n]|\b(?:but|however|although|yet|except|tapi|tetapi|namun|walaupun|meskipun)\b`)
 	coachNegationWords       = map[string]struct{}{
 		"no": {}, "not": {}, "never": {}, "without": {}, "don't": {}, "doesn't": {}, "didn't": {},
 		"can't": {}, "cannot": {}, "isn't": {}, "aren't": {}, "wasn't": {}, "weren't": {},
+		"tidak": {}, "tak": {}, "bukan": {}, "tanpa": {}, "gak": {}, "nggak": {}, "engga": {}, "enggak": {}, "belum": {},
 	}
 )
 

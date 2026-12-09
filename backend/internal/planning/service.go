@@ -231,14 +231,27 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 		}
 	}
 	if request.WorkoutType == "cardio" {
-		activity := candidates[0]
-		main := duration - warm - cool
-		if warm > 0 {
-			addTimed("warmup", activity.ID, "low", warm)
-		}
-		addTimed("main", activity.ID, intensity, main)
-		if cool > 0 {
-			addTimed("cooldown", activity.ID, "low", cool)
+		if len(mobility) > 0 && warm > 0 && cool > 0 {
+			addTimed("warmup", mobility[0].ID, "low", warm)
+			main := duration - warm - cool
+			if duration >= 1800 && len(candidates) > 1 && len(request.PreferredActivityIDs) == 0 {
+				first := main / 2
+				addTimed("main", candidates[0].ID, intensity, first)
+				addTimed("main", candidates[1].ID, intensity, main-first)
+			} else {
+				addTimed("main", candidates[0].ID, intensity, main)
+			}
+			coolID := mobility[0].ID
+			if len(mobility) > 1 {
+				coolID = mobility[1].ID
+			}
+			addTimed("cooldown", coolID, "low", cool)
+		} else if len(candidates) > 1 && len(request.PreferredActivityIDs) == 0 && warm > 0 && cool > 0 {
+			addTimed("warmup", candidates[0].ID, "low", warm)
+			addTimed("main", candidates[1].ID, intensity, duration-warm-cool)
+			addTimed("cooldown", candidates[0].ID, "low", cool)
+		} else {
+			addTimed("main", candidates[0].ID, intensity, duration)
 		}
 	} else {
 		warmList := mobility
@@ -283,7 +296,11 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 			}
 		}
 		if cool > 0 {
-			addTimed("cooldown", coolList[0].ID, "low", cool)
+			coolID := coolList[0].ID
+			if len(coolList) > 1 && coolID == warmList[0].ID {
+				coolID = coolList[1].ID
+			}
+			addTimed("cooldown", coolID, "low", cool)
 		}
 	}
 	sections = mergeSections(sections)
