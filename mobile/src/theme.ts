@@ -1,17 +1,9 @@
 export const colors = {
-  primary: "#2947B6",
-  pressed: "#203A96",
-  accent: "#C5EAF5",
-  accentSoft: "#EAF8FC",
-  background: "#F5F8FF",
-  surface: "#FFFFFF",
-  text: "#182542",
-  muted: "#58667D",
-  border: "#DFE6F3",
-  outline: "#A8B6CB",
-  primarySoft: "#E9EEFF",
-  success: "#22795F",
-  error: "#B43A47",
+  primary: "#1B6969", pressed: "#204D49", secondary: "#204D49",
+  accent: "#BFCB9B", accentSoft: "#DCEBE5", primarySoft: "#DCEBE5",
+  background: "#F5F7F3", surface: "#FFFFFF", text: "#162D2B",
+  muted: "#52655F", border: "#DCE4DF", outline: "#859790",
+  success: "#287D52", warning: "#B07828", error: "#B83F42",
 };
 export const space = {
   xs: 4,

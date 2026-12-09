@@ -1,3 +1,4 @@
+import { Reveal, Fill } from "../../components/motion";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Alert } from "../../components/confirm";
@@ -17,19 +18,34 @@ export default function Active() {
   const s = useStore();
   const { active, setActive } = s;
   const session = active;
-  const [index, setIndex] = useState(() => Math.max(0, active?.actual.findIndex((row) => row.some((status) => status === "pending")) ?? 0));
+  const [index, setIndex] = useState(() =>
+    Math.max(
+      0,
+      active?.actual.findIndex((row) =>
+        row.some((status) => status === "pending"),
+      ) ?? 0,
+    ),
+  );
+  const [guideFor, setGuideFor] = useState("");
   const [leaving, setLeaving] = useState(false);
   const [restRemaining, setRestRemaining] = useState(0);
   useEffect(() => {
     if (!session?.restUntil) return;
     const update = () => {
-      const remaining = Math.max(0, Math.ceil((session.restUntil! - Date.now()) / 1000));
+      const remaining = Math.max(
+        0,
+        Math.ceil((session.restUntil! - Date.now()) / 1000),
+      );
       setRestRemaining(remaining);
-      if (remaining === 0 && session.restUntil) setActive({ ...session, restUntil: undefined });
+      if (remaining === 0 && session.restUntil)
+        setActive({ ...session, restUntil: undefined });
     };
     const initialTick = setTimeout(update, 0);
     const interval = setInterval(update, 1000);
-    return () => { clearTimeout(initialTick); clearInterval(interval); };
+    return () => {
+      clearTimeout(initialTick);
+      clearInterval(interval);
+    };
   }, [session, setActive]);
   const disablePrevention = usePreventRemove(
     !!session && !session.finishedAt && !leaving,
@@ -96,22 +112,26 @@ export default function Active() {
             restRemaining > 0
               ? "Istirahat sebentar"
               : next < 0
-              ? current < session.plan.items.length - 1
-                ? "Gerakan berikutnya"
-                : "Selesaikan latihan"
-              : `Selesaikan set ${next + 1}`
+                ? current < session.plan.items.length - 1
+                  ? "Gerakan berikutnya"
+                  : "Selesaikan latihan"
+                : `Selesaikan set ${next + 1}`
           }
           disabled={restRemaining > 0}
           onPress={() => {
             if (next >= 0) {
               const updated = mark(session, current, next, "completed");
-              const morePending = updated.actual[current].some((value) => value === "pending");
+              const morePending = updated.actual[current].some(
+                (value) => value === "pending",
+              );
               s.setActive({
                 ...updated,
-                restUntil: morePending && item.rest > 0 ? Date.now() + item.rest * 1000 : undefined,
+                restUntil:
+                  morePending && item.rest > 0
+                    ? Date.now() + item.rest * 1000
+                    : undefined,
               });
-            }
-            else if (current < session.plan.items.length - 1)
+            } else if (current < session.plan.items.length - 1)
               setIndex(current + 1);
             else finishSession();
           }}
@@ -135,21 +155,16 @@ export default function Active() {
           </Txt>
         </View>
         <View style={styles.activeTrack}>
-          <View
-            style={[
-              styles.activeProgress,
-              {
-                width: `${Math.min(100, (stat.completed / stat.total) * 100)}%`,
-              },
-            ]}
-          />
+          <Fill value={stat.completed / stat.total} color={colors.accent} />
         </View>
         <Txt variant="small" color={colors.surface}>
           {stat.completed} dari {stat.total} set selesai
         </Txt>
       </View>
-      <Txt variant="title">{item.exercise.name}</Txt>
-      <ExercisePhoto exercise={item.exercise} large />
+      <Reveal key={current}>
+        <Txt variant="title">{item.exercise.name}</Txt>
+        <ExercisePhoto exercise={item.exercise} large />
+      </Reveal>
       <View style={styles.targetPanel}>
         <View style={{ flex: 1 }}>
           <Txt variant="small" color={colors.muted}>
@@ -169,11 +184,27 @@ export default function Active() {
       </View>
       {restRemaining > 0 && (
         <View style={styles.restPanel}>
-          <Txt variant="small" color={colors.muted}>Waktu istirahat</Txt>
-          <Txt variant="timer">
-            {String(Math.floor(restRemaining / 60)).padStart(2, "0")}:{String(restRemaining % 60).padStart(2, "0")}
+          <Txt variant="small" color={colors.muted}>
+            Waktu istirahat
           </Txt>
-          <Button secondary title="Lewati jeda" onPress={() => { setRestRemaining(0); s.setActive({ ...session, restUntil: undefined }); }} />
+          <Txt variant="timer">
+            {String(Math.floor(restRemaining / 60)).padStart(2, "0")}:
+            {String(restRemaining % 60).padStart(2, "0")}
+          </Txt>
+          <View style={styles.track}>
+            <Fill
+              value={restRemaining / Math.max(1, item.rest)}
+              color={colors.primary}
+            />
+          </View>
+          <Button
+            secondary
+            title="Lewati jeda"
+            onPress={() => {
+              setRestRemaining(0);
+              s.setActive({ ...session, restUntil: undefined });
+            }}
+          />
         </View>
       )}
       <Txt variant="small" color={colors.muted}>
@@ -186,11 +217,23 @@ export default function Active() {
           ? "Gunakan jam Anda, lalu konfirmasi setelah durasi selesai."
           : "Konfirmasi hanya set yang benar-benar Anda lakukan."}
       </Txt>
-      {item.exercise.instructions.map((v, i) => (
-        <Txt key={i}>
-          {i + 1}. {v}
-        </Txt>
-      ))}
+      {!!item.exercise.instructions.length && (
+        <Button
+          secondary
+          title={
+            guideFor === item.exercise.id ? "Tutup panduan" : "Panduan gerakan"
+          }
+          onPress={() =>
+            setGuideFor(guideFor === item.exercise.id ? "" : item.exercise.id)
+          }
+        />
+      )}
+      {guideFor === item.exercise.id &&
+        item.exercise.instructions.map((v, i) => (
+          <Txt key={i}>
+            {i + 1}. {v}
+          </Txt>
+        ))}
       <View style={styles.setList}>
         {actual.map((status, i) => (
           <View key={i} style={styles.row}>
@@ -246,6 +289,11 @@ export default function Active() {
       </View>
       <Button title="Akhiri sesi" onPress={finishSession} />
       {!!s.error && <Notice error message={s.error} />}
+      <Button
+        secondary
+        title="Tanya Coach AI"
+        onPress={() => router.push("/coach")}
+      />
     </Screen>
   );
 }

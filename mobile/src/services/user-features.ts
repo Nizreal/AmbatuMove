@@ -5,6 +5,7 @@ export type WorkoutPreset = {
   id: string;
   name: string;
   constraints: Constraints;
+  weekly?: { days: string[]; split: string };
   createdAt: string;
 };
 

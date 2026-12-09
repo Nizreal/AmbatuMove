@@ -62,6 +62,7 @@ function Parameters({
 
 export default function Builder() {
   const s = useStore();
+  const [expanded, setExpanded] = useState("");
   const [error, setError] = useState("");
   function createDraft() {
     s.setPlan({
@@ -144,51 +145,66 @@ export default function Builder() {
               </Txt>
             </View>
           </View>
-          <Parameters
-            item={item}
-            onChange={(next) =>
-              update(plan.items.map((v, i) => (i === index ? next : v)))
+          <Button
+            secondary
+            title={
+              expanded === item.exercise.id
+                ? "Tutup pengaturan"
+                : "Edit gerakan"
+            }
+            onPress={() =>
+              setExpanded(expanded === item.exercise.id ? "" : item.exercise.id)
             }
           />
-          <View style={styles.row}>
-            <Button
-              secondary
-              title="Panduan"
-              onPress={() =>
-                router.push({
-                  pathname: "/exercise/[id]",
-                  params: { id: item.exercise.id },
-                })
-              }
-            />
-            <Button
-              secondary
-              title="Naik"
-              disabled={index === 0}
-              onPress={() => move(index, -1)}
-            />
-            <Button
-              secondary
-              title="Turun"
-              disabled={index === plan.items.length - 1}
-              onPress={() => move(index, 1)}
-            />
-            <Button
-              secondary
-              title="Hapus"
-              onPress={() =>
-                Alert.alert("Hapus gerakan?", item.exercise.name, [
-                  { text: "Batal", style: "cancel" },
-                  {
-                    text: "Hapus",
-                    style: "destructive",
-                    onPress: () =>
-                      update(plan.items.filter((_, i) => i !== index)),
-                  },
-                ])
-              }
-            />
-          </View>
+          {expanded === item.exercise.id && (
+            <>
+              <Parameters
+                item={item}
+                onChange={(next) =>
+                  update(plan.items.map((v, i) => (i === index ? next : v)))
+                }
+              />
+              <View style={styles.row}>
+                <Button
+                  secondary
+                  title="Panduan"
+                  onPress={() =>
+                    router.push({
+                      pathname: "/exercise/[id]",
+                      params: { id: item.exercise.id },
+                    })
+                  }
+                />
+                <Button
+                  secondary
+                  title="Naik"
+                  disabled={index === 0}
+                  onPress={() => move(index, -1)}
+                />
+                <Button
+                  secondary
+                  title="Turun"
+                  disabled={index === plan.items.length - 1}
+                  onPress={() => move(index, 1)}
+                />
+                <Button
+                  secondary
+                  title="Hapus"
+                  onPress={() =>
+                    Alert.alert("Hapus gerakan?", item.exercise.name, [
+                      { text: "Batal", style: "cancel" },
+                      {
+                        text: "Hapus",
+                        style: "destructive",
+                        onPress: () =>
+                          update(plan.items.filter((_, i) => i !== index)),
+                      },
+                    ])
+                  }
+                />
+              </View>
+            </>
+          )}
         </View>
       ))}
       <Button

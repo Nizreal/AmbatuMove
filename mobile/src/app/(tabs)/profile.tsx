@@ -2,7 +2,7 @@ import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { router } from "expo-router";
 import { Pressable, View } from "react-native";
 import { Alert } from "../../components/confirm";
-import { Avatar, Screen, Txt, styles } from "../../components/ui";
+import { Button, Avatar, Screen, Txt, styles } from "../../components/ui";
 import { useStore } from "../../hooks/store";
 import { colors, space } from "../../theme";
 
@@ -94,6 +94,8 @@ export default function Profile() {
       >
         Akun dan sesi workout disinkronkan melalui AmbatuMove. Preferensi favorit, target, dan preset disimpan di perangkat ini.
       </Txt>
+      <Button secondary title="Target mingguan" onPress={()=>router.push("/weekly-goal")}/>
+      <Button secondary title="Target protein" onPress={()=>router.push("/protein")}/>
     </Screen>
   );
 }

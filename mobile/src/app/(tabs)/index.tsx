@@ -1,107 +1,104 @@
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import { Reveal, MotionPress as Pressable } from "../../components/motion";
+import Icon from "@expo/vector-icons/MaterialCommunityIcons";
 import { router } from "expo-router";
-import { Image, Pressable, View } from "react-native";
-import {
-  Avatar,
-  Button,
-  Notice,
-  Screen,
-  Txt,
-  styles,
-} from "../../components/ui";
+import { Image, View } from "react-native";
+import { Button, Notice, Screen, Txt } from "../../components/ui";
 import { useStore } from "../../hooks/store";
-import { colors, radius, space } from "../../theme";
+import { colors, space } from "../../theme";
 import { uid } from "../../domain/workout";
 
-function Action({
-  icon,
-  title,
-  detail,
-  onPress,
-}: {
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  title: string;
-  detail: string;
-  onPress: () => void;
-}) {
+type Shortcut = [string, keyof typeof Icon.glyphMap, () => void];
+function Shortcuts({ title, items }: { title: string; items: Shortcut[] }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.dashboardAction,
-        pressed && { backgroundColor: colors.primarySoft },
-      ]}
-    >
-      <View style={styles.dashboardActionIcon}>
-        <MaterialCommunityIcons name={icon} size={21} color={colors.primary} />
+    <View style={{ gap: 12 }}>
+      <Txt variant="heading">{title}</Txt>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        {items.map(([label, icon, open]) => (
+          <Pressable
+            key={label}
+            accessibilityRole="button"
+            onPress={open}
+            containerStyle={{ width: "18%", minWidth: 48 }}
+            style={{ minWidth: 48, alignItems: "center", gap: 4 }}
+          >
+            <View
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: 12,
+                backgroundColor: colors.primarySoft,
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Icon name={icon} size={22} color={colors.text} />
+            </View>
+            <Txt variant="small">{label}</Txt>
+          </Pressable>
+        ))}
       </View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Txt variant="label">{title}</Txt>
-        <Txt variant="small" color={colors.muted}>
-          {detail}
-        </Txt>
-      </View>
-      <MaterialCommunityIcons
-        name="chevron-right"
-        size={23}
-        color={colors.muted}
-      />
-    </Pressable>
+    </View>
   );
 }
-
 export default function Home() {
   const s = useStore();
-  const avatarInitial = (s.user?.split("@")[0]?.charAt(0) || "A").toUpperCase();
+  function manual() {
+    if (s.plan?.source !== "manual")
+      s.setPlan({
+        id: uid(),
+        title: "Latihan pilihan saya",
+        source: "manual",
+        items: [],
+        createdAt: new Date().toISOString(),
+      });
+    router.push("/manual/builder");
+  }
   return (
     <Screen>
-      <View style={styles.dashboardHeader}>
-        <View style={{ gap: 2 }}>
-          <Txt variant="small" color={colors.muted}>
-            Halo,
-          </Txt>
-          <Txt variant="heading">Selamat datang!</Txt>
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Buka profil"
-          onPress={() => router.push("/(tabs)/profile")}
-        >
-          <Avatar label={avatarInitial} />
-        </Pressable>
+      <Reveal>
+        <Txt variant="heading">AmbatuMove</Txt>
+      </Reveal>
+      <View>
+        <Txt variant="title">Siap bergerak hari ini?</Txt>
+        <Txt color={colors.muted}>Latihan sesuai waktu dan tujuanmu.</Txt>
       </View>
-      {!!s.error && <Notice error message={s.error} />}
-      {!!s.error && (
-        <Button
-          secondary
-          title="Coba simpan lagi"
-          onPress={() => void s.retrySave()}
-        />
-      )}
       <View
         style={{
-          minHeight: 164,
+          padding: 16,
+          borderRadius: 16,
+          backgroundColor: colors.secondary,
           flexDirection: "row",
-          overflow: "hidden",
+          gap: 12,
           alignItems: "center",
-          backgroundColor: colors.accent,
-          borderRadius: radius.xl,
-          borderWidth: 1,
-          borderColor: colors.accent,
         }}
       >
-        <View style={{ flex: 1, gap: space.sm, padding: space.lg }}>
-          <Txt variant="heading">Siap bergerak hari ini?</Txt>
-          <Txt variant="small" color={colors.text}>
-            Atur latihan sesuai waktu dan alat yang tersedia.
+        <View style={{ flex: 1, gap: 8 }}>
+          <Txt variant="small" color={colors.accent}>
+            Latihan adaptif
           </Txt>
+          <Txt variant="title" color={colors.surface}>
+            Mulai dari kondisimu.
+          </Txt>
+          <Txt color={colors.surface}>Pilih tujuan, waktu, dan alat.</Txt>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push("/create")}
+            style={({ pressed }) => ({
+              minHeight: 48,
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: 8,
+              backgroundColor: colors.accent,
+              opacity: pressed ? 0.8 : 1,
+            })}
+          >
+            <Txt variant="label">Buat workout</Txt>
+          </Pressable>
         </View>
         <Image
-          source={require("../../../assets/figma/athlete-hero.jpeg")}
+          source={require("../../../assets/figma/athlete-v2.png")}
           resizeMode="cover"
-          accessibilityLabel="Atlet sedang berlari"
-          style={{ width: 112, height: 164, alignSelf: "flex-end" }}
+          style={{ width: "32%", height: 152, borderRadius: 12 }}
         />
       </View>
       {s.active ? (
@@ -110,37 +107,65 @@ export default function Home() {
           onPress={() => router.push("/workout/active")}
         />
       ) : null}
-      <View style={{ gap: space.sm }}>
-        <Action
-          icon="dumbbell"
-          title="Rekomendasi workout"
-          detail="Rencana sesuai kondisi Anda"
-          onPress={() => router.push("/recommendation/form")}
-        />
-        <Action
-          icon="format-list-bulleted"
-          title="Workout manual"
-          detail="Susun gerakan pilihan sendiri"
-          onPress={() => {
-            if (s.plan?.source !== "manual")
-              s.setPlan({
-                id: uid(),
-                title: "Latihan pilihan saya",
-                source: "manual",
-                items: [],
-                createdAt: new Date().toISOString(),
-              });
-            router.push("/manual/builder");
-          }}
-        />
-      </View>
       <Pressable
         accessibilityRole="button"
-        onPress={() => router.push("/(tabs)/progress")}
-        style={{ minHeight: 48, justifyContent: "center" }}
+        onPress={() => router.push("/weekly")}
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 12,
+          padding: 12,
+          borderRadius: 12,
+          borderWidth: 1,
+          borderColor: colors.border,
+          backgroundColor: colors.surface,
+        }}
       >
-        <Txt variant="label" color={colors.primary}>Lihat progres latihan</Txt>
+        <Icon name="clock-outline" size={22} color={colors.text} />
+        <View style={{ flex: 1 }}>
+          <Txt variant="label">Rencana mingguan</Txt>
+          <Txt variant="small" color={colors.muted}>
+            Susun split & jadwal latihan
+          </Txt>
+        </View>
+        <Icon name="chevron-right" size={22} color={colors.text} />
       </Pressable>
+      <Shortcuts
+        title="Latihan & jelajahi"
+        items={[
+          ["Manual", "dumbbell", manual],
+          ["Katalog", "magnify", () => router.push("/catalog")],
+          ["Gym", "warehouse", () => router.push("/gyms")],
+          ["Favorit", "heart-outline", () => router.push("/favorites")],
+          ["Preset", "bookmark-outline", () => router.push("/presets")],
+        ]}
+      />
+      <View
+        style={{
+          borderTopWidth: 1,
+          borderColor: colors.border,
+          paddingTop: space.md,
+        }}
+      >
+        <Shortcuts
+          title="Kesehatan & nutrisi"
+          items={[
+            ["Protein", "barcode-scan", () => router.push("/protein")],
+            ["Coach AI", "chat-outline", () => router.push("/coach")],
+            ["Medis", "medical-bag", () => router.push("/medical")],
+          ]}
+        />
+      </View>
+      {s.error ? (
+        <>
+          <Notice error message={s.error} />
+          <Button
+            secondary
+            title="Coba simpan lagi"
+            onPress={() => void s.retrySave()}
+          />
+        </>
+      ) : null}
     </Screen>
   );
 }

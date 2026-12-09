@@ -3,6 +3,7 @@ const http = require("node:http");
 const { URL } = require("node:url");
 
 const PREFIXES = {
+  ambatunourish: "/__dev_proxy/ambatunourish",
   ambatumove: "/__dev_proxy/ambatumove",
   ambatufit: "/__dev_proxy/ambatufit",
 };
@@ -35,6 +36,7 @@ function responseError(response, status, code, message) {
 
 function createDevApiProxy(request) {
   const targets = {
+    ambatunourish: new URL("https://stb.stei.fun/api/v1"),
     ambatumove: apiBase(
       "EXPO_PUBLIC_AMBATUMOVE_API_URL",
       "https://nizdri.stei.fun/api/v1",

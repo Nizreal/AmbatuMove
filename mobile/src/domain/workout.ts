@@ -28,6 +28,8 @@ export type Constraints = {
   space: Space | "unrestricted";
   equipment: string[];
   gymId?: string;
+  unregisteredGym?: boolean;
+  assumedEquipment?: boolean;
   equipmentSource?: "gym_inventory" | "explicit";
   intensity: "low" | "moderate" | "vigorous";
 };
@@ -50,6 +52,7 @@ export type Plan = {
   backendVersion?: number;
   backendEstimatedDurationSeconds?: number;
   backendSeed?: number;
+  scheduleKey?: string;
   warnings?: string[];
 };
 export type SetStatus = "pending" | "completed" | "skipped";
@@ -136,7 +139,7 @@ export function validateConstraints(c: Constraints) {
     c.durationMinutes < 5 ||
     c.durationMinutes > 90
     ? "Pilih durasi antara 5–90 menit."
-    : c.environment === "gym" && !c.gymId
+    : c.environment === "gym" && !c.gymId && !c.unregisteredGym
       ? "Pilih gym untuk menggunakan lingkungan gym."
       : "";
 }

@@ -1,3 +1,4 @@
+import { ProductLookup } from "../../components/product-lookup";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useLocalSearchParams, router } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
@@ -41,8 +42,13 @@ export default function ProteinTracker() {
   });
   const [loadedFor, setLoadedFor] = useState("");
   const [name, setName] = useState("");
+  const [editing, setEditing] = useState<string | null>(null);
+  const [allDays, showAllDays] = useState(false);
   const [grams, setGrams] = useState("");
   const [error, setError] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [manualEntry, showManualEntry] = useState(false);
+  const [adjustingGoal, setAdjustingGoal] = useState(false);
   const [goalInput, setGoalInput] = useState("100");
   const storageKey = keyFor(s.user ?? "");
   const ready = loadedFor === storageKey;
@@ -90,35 +96,50 @@ export default function ProteinTracker() {
     0,
   );
   const update = async (next: ProteinData) => {
-    setData(next);
+    setFeedback("");
     try {
       await AsyncStorage.setItem(storageKey, JSON.stringify(next));
+      setData(next);
       setError("");
+      return true;
     } catch {
       setError(
         "Perubahan belum tersimpan di perangkat. Coba lagi sebelum menutup aplikasi.",
       );
+      return false;
     }
   };
-  const addEntry = () => {
+  const addEntry = async () => {
     const value = Number(grams);
     if (!name.trim() || !Number.isFinite(value) || value <= 0 || value > 250) {
       setError("Isi nama makanan dan protein per sajian antara 0,1–250 gram.");
       return;
     }
-    void update({
+    const saved = await update({
       ...data,
-      entries: [
-        {
-          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          name: name.trim(),
-          proteinGrams: value,
-          barcode: capturedBarcode || undefined,
-          createdAt: new Date().toISOString(),
-        },
-        ...data.entries,
-      ],
+      entries: editing
+        ? data.entries.map((entry) =>
+            entry.id === editing
+              ? { ...entry, name: name.trim(), proteinGrams: value }
+              : entry,
+          )
+        : [
+            {
+              id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              name: name.trim(),
+              proteinGrams: value,
+              barcode: capturedBarcode || undefined,
+              createdAt: new Date().toISOString(),
+            },
+            ...data.entries,
+          ],
     });
+    if (!saved) return;
+    setFeedback(
+      editing ? "Catatan protein diperbarui." : "Asupan protein tersimpan.",
+    );
+    setEditing(null);
+    showManualEntry(false);
     setName("");
     setGrams("");
     if (typeof params.barcode === "string")
@@ -142,22 +163,6 @@ export default function ProteinTracker() {
       {!!error && <Notice error message={error} />}
       <View style={styles.planCard}>
         <Txt variant="label">Target hari ini</Txt>
-        <View
-          style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}
-        >
-          <Input
-            label="Gram per hari"
-            keyboardType="number-pad"
-            value={goalInput}
-            onChangeText={setGoalInput}
-          />
-          <Button
-            title="Simpan"
-            secondary
-            onPress={saveGoal}
-            disabled={!ready}
-          />
-        </View>
         <Txt variant="heading">
           {totalGrams} / {data.goalGrams} g
         </Txt>
@@ -165,43 +170,108 @@ export default function ProteinTracker() {
           value={totalGrams / Math.max(1, data.goalGrams)}
           label="Protein tercatat hari ini"
         />
+        <Button
+          secondary
+          title={adjustingGoal ? "Tutup pengaturan target" : "Ubah target"}
+          onPress={() => setAdjustingGoal(!adjustingGoal)}
+        />
+        {adjustingGoal && (
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: space.sm,
+            }}
+          >
+            <Input
+              label="Gram per hari"
+              keyboardType="number-pad"
+              value={goalInput}
+              onChangeText={setGoalInput}
+            />
+            <Button
+              title="Simpan"
+              secondary
+              onPress={saveGoal}
+              disabled={!ready}
+            />
+          </View>
+        )}
       </View>
       <View style={styles.formSection}>
         <Txt variant="label">Tambahkan asupan</Txt>
         <Button
-          secondary
           title="Pindai barcode produk"
           onPress={() => router.push("/protein/scan")}
         />
-        <Input
-          label="Nama makanan"
-          value={name}
-          onChangeText={setName}
-          placeholder="Contoh: susu kedelai"
-        />
-        <Input
-          label="Protein per sajian (gram)"
-          value={grams}
-          onChangeText={setGrams}
-          keyboardType="decimal-pad"
-          placeholder="Masukkan sesuai label"
-        />
         {capturedBarcode ? (
-          <Notice
-            message={`Barcode ${capturedBarcode} dipindai. Masukkan jumlah protein dari label kemasan.`}
+          <ProductLookup
+            key={capturedBarcode}
+            barcode={capturedBarcode}
+            onUse={(product, protein) => {
+              setName(product);
+              setGrams(String(protein));
+            }}
           />
         ) : null}
-        <Button title="Catat asupan" onPress={addEntry} disabled={!ready} />
-        <Notice message="Lookup produk AmbatuNourish belum tersedia. Nilai protein tidak diisi otomatis; gunakan angka pada label kemasan." />
+        {!capturedBarcode && (
+          <Button
+            secondary
+            title={manualEntry ? "Tutup formulir" : "Masukkan asupan manual"}
+            onPress={() => showManualEntry(!manualEntry)}
+          />
+        )}
+        {(manualEntry || !!capturedBarcode) && (
+          <>
+            {" "}
+            <Input
+              label="Nama makanan"
+              value={name}
+              onChangeText={setName}
+              placeholder="Contoh: susu kedelai"
+            />
+            <Input
+              label="Protein per sajian (gram)"
+              value={grams}
+              onChangeText={setGrams}
+              keyboardType="decimal-pad"
+              placeholder="Masukkan sesuai label"
+            />
+            {capturedBarcode ? (
+              <Notice
+                message={`Barcode ${capturedBarcode} dipindai. Masukkan jumlah protein dari label kemasan.`}
+              />
+            ) : null}
+            <Button
+              title={editing ? "Simpan perubahan" : "Catat asupan"}
+              onPress={addEntry}
+              disabled={!ready}
+            />
+          </>
+        )}
+        {feedback ? <Notice message={feedback} /> : null}
       </View>
       <View style={styles.formSection}>
-        <Txt variant="label">Asupan hari ini</Txt>
-        {!todaysEntries.length ? (
+        <Button
+          secondary
+          title={allDays ? "Tampilkan hari ini" : "Lihat semua riwayat asupan"}
+          onPress={() => showAllDays(!allDays)}
+        />
+        <Txt variant="label">
+          {allDays ? "Riwayat asupan" : "Asupan hari ini"}
+        </Txt>
+        {!(allDays ? data.entries : todaysEntries).length ? (
           <Notice message="Belum ada asupan yang dicatat hari ini." />
         ) : (
-          todaysEntries.map((entry) => (
+          (allDays ? data.entries : todaysEntries).map((entry) => (
             <Pressable
               key={entry.id}
+              onPress={() => {
+                showManualEntry(true);
+                setEditing(entry.id);
+                setName(entry.name);
+                setGrams(String(entry.proteinGrams));
+              }}
               onLongPress={() =>
                 Alert.alert("Hapus catatan protein?", entry.name, [
                   { text: "Batal", style: "cancel" },
@@ -230,6 +300,11 @@ export default function ProteinTracker() {
               >
                 <View style={{ flex: 1 }}>
                   <Txt variant="label">{entry.name}</Txt>
+                  {allDays ? (
+                    <Txt variant="small">
+                      {new Date(entry.createdAt).toLocaleDateString("id-ID")}
+                    </Txt>
+                  ) : null}
                   {entry.barcode ? (
                     <Txt variant="small" color={colors.muted}>
                       Kode {entry.barcode}
@@ -242,7 +317,7 @@ export default function ProteinTracker() {
           ))
         )}
         <Txt variant="small" color={colors.muted}>
-          Tekan lama catatan untuk menghapusnya.
+          Ketuk catatan untuk mengubahnya. Tekan lama untuk menghapus.
         </Txt>
       </View>
       {!ready && <Notice message="Memuat catatan lokal…" />}
