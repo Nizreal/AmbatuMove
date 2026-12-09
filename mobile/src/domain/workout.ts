@@ -83,7 +83,7 @@ export const defaults: Constraints = {
   experience: "beginner",
   durationMinutes: 20,
   environment: "home",
-  space: "small",
+  space: "medium",
   equipment: ["bodyweight"],
   intensity: "moderate",
 };
@@ -137,8 +137,8 @@ export function compatible(e: Exercise, c: Constraints) {
 export function validateConstraints(c: Constraints) {
   return !Number.isInteger(c.durationMinutes) ||
     c.durationMinutes < 5 ||
-    c.durationMinutes > 90
-    ? "Pilih durasi antara 5–90 menit."
+    c.durationMinutes > 180
+    ? "Pilih durasi antara 5–180 menit."
     : c.environment === "gym" && !c.gymId && !c.unregisteredGym
       ? "Pilih gym untuk menggunakan lingkungan gym."
       : "";

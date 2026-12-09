@@ -75,17 +75,6 @@ export default function Profile() {
           <Txt variant="label">{s.user ?? "—"}</Txt>
         </View>
       </View>
-      <View style={styles.profileEmail}>
-        <MaterialCommunityIcons
-          name="shield-check-outline"
-          size={22}
-          color={colors.primary}
-        />
-        <View style={{ flex: 1, gap: 2 }}>
-          <Txt variant="small" color={colors.muted}>Peran akun</Txt>
-          <Txt variant="label">{s.userInfo?.role ?? "Tidak tersedia"}</Txt>
-        </View>
-      </View>
       {!!s.error && <Txt color={colors.error}>{s.error}</Txt>}
       <Txt
         variant="small"
@@ -95,7 +84,7 @@ export default function Profile() {
         Akun dan sesi workout disinkronkan melalui AmbatuMove. Preferensi favorit, target, dan preset disimpan di perangkat ini.
       </Txt>
       <Button secondary title="Target mingguan" onPress={()=>router.push("/weekly-goal")}/>
-      <Button secondary title="Target protein" onPress={()=>router.push("/protein")}/>
+      <Button secondary title="Target kalori" onPress={()=>router.push("/protein")}/>
     </Screen>
   );
 }

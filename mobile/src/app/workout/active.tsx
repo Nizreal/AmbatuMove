@@ -1,3 +1,4 @@
+import {duration} from "../../domain/duration";
 import { Reveal, Fill } from "../../components/motion";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
@@ -171,7 +172,7 @@ export default function Active() {
             Target per set
           </Txt>
           <Txt variant="heading">
-            {item.target} {item.exercise.timed ? "detik" : "repetisi"}
+            {item.exercise.timed?duration(item.target):item.target+" repetisi"}
           </Txt>
         </View>
         <View style={styles.targetDivider} />
@@ -212,7 +213,7 @@ export default function Active() {
         {CALORIE_REFERENCE_WEIGHT_KG} kg; bukan estimasi server)
       </Txt>
       <Txt color={colors.muted}>
-        Jeda {item.rest} detik antarset.{" "}
+        Jeda {duration(item.rest)} antarset.{" "}
         {item.exercise.timed
           ? "Gunakan jam Anda, lalu konfirmasi setelah durasi selesai."
           : "Konfirmasi hanya set yang benar-benar Anda lakukan."}

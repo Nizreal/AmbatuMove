@@ -48,8 +48,8 @@ export default function Wellness() {
       <View style={{ gap: space.sm }}>
         <WellnessAction
           icon="food-apple-outline"
-          title="Protein harian"
-          detail="Catat asupan dan target protein · AmbatuNourish"
+          title="Kalori harian"
+          detail="Catat asupan dan target kalori · AmbatuNourish"
           onPress={() => router.push("/protein")}
         />
         <WellnessAction

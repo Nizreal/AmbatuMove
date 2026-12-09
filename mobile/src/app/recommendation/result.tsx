@@ -1,3 +1,4 @@
+import {duration} from "../../domain/duration";
 import { Reveal } from "../../components/motion";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -59,10 +60,7 @@ export default function Result() {
       ) : null}
       <Txt color={colors.muted}>
         {p.items.length} gerakan · sekitar{" "}
-        {p.backendEstimatedDurationSeconds
-          ? Math.ceil(p.backendEstimatedDurationSeconds / 60)
-          : estimate(p.items)}{" "}
-        menit
+        {duration(p.backendEstimatedDurationSeconds || estimate(p.items)*60)}
       </Txt>
       <Notice
         message={

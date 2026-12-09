@@ -25,12 +25,12 @@ test("barcode and generic food unwrap the gateway envelope and respect mass/volu
   const data = {
     name: "Produk uji",
     basis: "VOLUME",
-    nutrientsPer100: { protein: 0 },
+    nutrientsPer100: { energy: 0 },
     serving: { unit: "ml", quantity: 180 },
   };
   reply({ data });
   expect(await lookupFood("123456789012", true, signal)).toMatchObject({
-    protein: 0,
+    kcal: 0,
     unit: "ml",
     quantity: 180,
   });
@@ -52,18 +52,18 @@ test("barcode and generic food unwrap the gateway envelope and respect mass/volu
   });
   expect(validBarcode("12345678")).toBe(false);
 });
-test("portion assessment uses the selected quantity and rejects missing protein", async () => {
+test("portion assessment uses the selected quantity and rejects missing energy", async () => {
   reply({
-    data: { portion: { quantity: 30, unit: "g" }, values: { protein: 1.89 } },
+    data: { portion: { quantity: 30, unit: "g" }, values: { energy: 161.7 } },
   });
-  expect(await assessPortion("3017620422003", 30, "g", signal)).toBe(1.89);
+  expect(await assessPortion("3017620422003", 30, "g", signal)).toBe(161.7);
   expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
     barcode: "3017620422003",
     portion: { quantity: 30, unit: "g" },
     preferences: [],
   });
   reply({
-    data: { portion: { quantity: 30, unit: "g" }, values: { protein: null } },
+    data: { portion: { quantity: 30, unit: "g" }, values: { energy: null } },
   });
   await expect(
     assessPortion("3017620422003", 30, "g", signal),

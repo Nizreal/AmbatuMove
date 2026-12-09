@@ -1,4 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
+import { View } from "react-native";
 import { useEffect, useState } from "react";
 import { Button, Notice, Screen, Txt } from "../../components/ui";
 import { ExerciseInfo, ExercisePhoto, FavoriteToggle } from "../../components/exercise";
@@ -71,8 +72,10 @@ export default function Detail() {
   return (
     <Screen>
       <ExercisePhoto exercise={exercise} large />
-      <FavoriteToggle exercise={exercise} />
-      <ExerciseInfo exercise={exercise} />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <View style={{ flex: 1 }}><ExerciseInfo exercise={exercise} /></View>
+        <FavoriteToggle exercise={exercise} />
+      </View>
       <Txt variant="heading">Panduan gerakan</Txt>
       {exercise.description && <Txt>{exercise.description}</Txt>}
       {exercise.instructions.length ? (

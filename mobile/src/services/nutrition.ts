@@ -11,16 +11,16 @@ export function parseFood(data: unknown) {
     data.basisKnown === false ||
     (data.basis !== "MASS" && data.basis !== "VOLUME") ||
     !record(data.nutrientsPer100) ||
-    !nutrient(data.nutrientsPer100.protein)
+    !nutrient(data.nutrientsPer100.energy)
   )
     throw new Error(
-      "Data protein atau satuan belum lengkap. Gunakan label kemasan.",
+      "Data kalori atau satuan belum lengkap. Gunakan label kemasan.",
     );
   const unit = data.basis === "MASS" ? "g" : "ml";
   const serving = data.serving;
   return {
     name: data.name,
-    protein: data.nutrientsPer100.protein,
+    kcal: data.nutrientsPer100.energy,
     unit,
     quantity:
       record(serving) &&
@@ -67,11 +67,11 @@ export async function assessPortion(
   if (
     !record(data) ||
     !record(data.values) ||
-    !nutrient(data.values.protein) ||
+    !nutrient(data.values.energy) ||
     !record(data.portion) ||
     data.portion.quantity !== quantity ||
     data.portion.unit !== unit
   )
-    throw new Error("Data protein untuk porsi ini belum tersedia.");
-  return data.values.protein;
+    throw new Error("Data kalori untuk porsi ini belum tersedia.");
+  return data.values.energy;
 }

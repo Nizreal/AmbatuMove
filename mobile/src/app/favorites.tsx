@@ -20,12 +20,6 @@ export default function Favorites() {
   }, [s.user]);
   const items = useMemo(() => s.catalog.filter((exercise) => ids.includes(exercise.id)), [s.catalog, ids]);
   const missing = ids.filter((id) => !s.catalog.some((exercise) => exercise.id === id));
-  async function remove(id: string) {
-    if (!s.user) return;
-    const next = ids.filter((value) => value !== id);
-    try { await featureStorage.setFavorites(s.user, next); setIds(next); setError(""); }
-    catch { setError("Perubahan favorit belum tersimpan. Coba lagi."); }
-  }
   return (
     <Screen>
       <Txt variant="title">Gerakan favorit</Txt>
@@ -35,7 +29,18 @@ export default function Favorites() {
       {s.catalogLoading && <Notice message="Memuat katalog AmbatuMove…" />}
       {!ready && <Notice message="Memuat pilihan favorit…" />}
       {ready && !items.length && !missing.length && <View style={styles.emptyState}><Txt variant="heading">Belum ada favorit</Txt><Txt color={colors.muted}>Simpan gerakan dari katalog agar mudah ditemukan lagi.</Txt><Button title="Buka katalog" onPress={() => router.push("/catalog")} /></View>}
-      {items.map((exercise) => <View key={exercise.id} style={styles.card}><View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Txt variant="label">Disimpan</Txt><FavoriteToggle exercise={exercise} onChange={(favorite) => { if (!favorite) void remove(exercise.id); }} /></View><ExercisePhoto exercise={exercise} /><ExerciseInfo exercise={exercise} /><Button secondary title="Lihat panduan" onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: exercise.id } })} /></View>)}
+      {items.map((exercise) => (
+        <View key={exercise.id} style={styles.card}>
+          <ExercisePhoto exercise={exercise} />
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+            <View style={{ flex: 1 }}><ExerciseInfo exercise={exercise} /></View>
+            <FavoriteToggle exercise={exercise} onChange={(favorite) => {
+              if (!favorite) setIds((current) => current.filter((id) => id !== exercise.id));
+            }} />
+          </View>
+          <Button secondary title="Lihat panduan" onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: exercise.id } })} />
+        </View>
+      ))}
       {missing.length > 0 && <Notice message={`${missing.length} favorit tidak ada di katalog aktif saat ini dan tidak ditampilkan sebagai gerakan yang masih tersedia.`} />}
     </Screen>
   );

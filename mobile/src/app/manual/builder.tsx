@@ -1,3 +1,4 @@
+import {duration} from "../../domain/duration";
 import { useState } from "react";
 import { View } from "react-native";
 import { Alert } from "../../components/confirm";
@@ -122,7 +123,7 @@ export default function Builder() {
         onChangeText={(title) => s.setPlan({ ...plan, title })}
       />
       <Txt color={colors.muted}>
-        {plan.items.length} gerakan · sekitar {estimate(plan.items)} menit
+        {plan.items.length} gerakan · sekitar {duration(60*estimate(plan.items))}
       </Txt>
       {!plan.items.length && (
         <Notice message="Draf masih kosong. Tambahkan gerakan dari katalog untuk menyusun sesi." />
@@ -140,8 +141,7 @@ export default function Builder() {
                 {item.exercise.muscle} · {item.exercise.level}
               </Txt>
               <Txt variant="small">
-                {item.sets} set × {item.target}{" "}
-                {item.exercise.timed ? "detik" : "repetisi"}
+                {item.sets} set × {item.exercise.timed?duration(item.target):item.target+" repetisi"}
               </Txt>
             </View>
           </View>
@@ -210,7 +210,7 @@ export default function Builder() {
       <Button
         secondary
         title="Tambah dari katalog"
-        onPress={() => router.push("/catalog")}
+        onPress={() => router.push({ pathname: "/catalog", params: { mode: "manual" } })}
       />
       {!!error && <Notice error message={error} />}
     </Screen>

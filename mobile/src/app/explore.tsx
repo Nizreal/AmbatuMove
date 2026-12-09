@@ -27,7 +27,7 @@ export default function Explore() {
       <View style={{ gap: 8 }}>
         <LinkRow icon="dumbbell" title="Katalog gerakan" detail={s.catalogLoading ? "Memuat data langsung" : `${s.catalog.length} gerakan`} onPress={() => router.push("/catalog")} />
         <LinkRow icon="map-marker-outline" title="Direktori gym" detail={s.gymsLoading ? "Memuat data langsung" : `${s.gyms.length} lokasi tercatat`} onPress={() => router.push("/gyms")} />
-        <LinkRow icon="star-outline" title="Gerakan favorit" detail="Pilihan Anda tersimpan di perangkat" onPress={() => router.push("/favorites")} />
+        <LinkRow icon="heart-outline" title="Gerakan favorit" detail="Pilihan Anda tersimpan di perangkat" onPress={() => router.push("/favorites")} />
         <LinkRow icon="tune-variant" title="Preferensi tersimpan" detail="Buat rencana berulang lebih cepat" onPress={() => router.push("/presets")} />
       </View>
     </Screen>

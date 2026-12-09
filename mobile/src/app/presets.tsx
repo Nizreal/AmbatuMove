@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import {duration} from "../domain/duration";
+import { useCallback, useState } from "react";
 import { View } from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { Alert } from "../components/confirm";
 import { Button, Input, Notice, Screen, Txt, styles } from "../components/ui";
 import { useStore } from "../hooks/store";
@@ -19,7 +20,7 @@ export default function Presets() {
   const [items, setItems] = useState<WorkoutPreset[]>([]);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     let alive = true;
     if (!s.user) return;
     void featureStorage
@@ -36,7 +37,7 @@ export default function Presets() {
     return () => {
       alive = false;
     };
-  }, [s.user]);
+  }, [s.user]));
   async function save() {
     if (!s.user) return;
     if (!name.trim()) {
@@ -90,25 +91,21 @@ export default function Presets() {
             : "Simpan preset"
           : "Preset tersimpan"}
       </Txt>
-      <Txt color={colors.muted}>
+      {!formOpen && <Txt color={colors.muted}>
         Simpan kombinasi latihan di perangkat ini. Data tidak dikirim ke
         AmbatuMove sampai Anda membuat rekomendasi.
-      </Txt>
+      </Txt>}
       {!formOpen && (
         <Button
           secondary
           title="Buat preset baru"
-          onPress={() => {
-            edit(null);
-            setName("");
-            showForm(true);
-          }}
+          onPress={() => router.push("/recommendation/form")}
         />
       )}
       {formOpen && (
         <View style={styles.formSection}>
           <Input
-            label="Nama preferensi"
+            label="Nama preset"
             value={name}
             onChangeText={setName}
             maxLength={60}
@@ -120,10 +117,10 @@ export default function Presets() {
                 ? "Simpan perubahan"
                 : weekly
                   ? "Simpan preset mingguan"
-                  : "Simpan kondisi saat ini"
+                  : "Simpan"
             }
             onPress={() => void save()}
-            disabled={!ready}
+            disabled={!ready || !name.trim()}
           />
           <Button
             secondary
@@ -139,14 +136,14 @@ export default function Presets() {
       )}
       {!!error && <Notice error message={error} />}
       {!ready && <Notice message="Memuat preferensi…" />}
-      {ready && !items.length && (
+      {!formOpen && ready && !items.length && (
         <Notice message="Belum ada preferensi tersimpan. Atur kondisi pada formulir rekomendasi, lalu simpan di sini." />
       )}
-      {items.map((item) => (
+      {!formOpen && items.map((item) => (
         <View key={item.id} style={styles.card}>
           <Txt variant="heading">{item.name}</Txt>
           <Txt variant="small" color={colors.muted}>
-            {item.constraints.goal} · {item.constraints.durationMinutes} menit ·{" "}
+            {item.constraints.goal} · {duration(60*item.constraints.durationMinutes)} ·{" "}
             {item.constraints.environment} · {item.constraints.experience}
           </Txt>
           <Txt variant="small">
@@ -162,7 +159,10 @@ export default function Presets() {
                     pathname: "/weekly",
                     params: { preset: JSON.stringify(item.weekly) },
                   });
-                else router.push("/recommendation/form");
+                else router.push({
+                  pathname: "/recommendation/form",
+                  params: { mode: "review" },
+                });
               }}
             />
             <Button

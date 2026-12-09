@@ -97,8 +97,10 @@ function Navigation() {
           <Stack.Screen name="wellness" options={{ title: "Kesehatan" }} />
           <Stack.Screen
             name="protein/index"
-            options={{ title: "Protein harian" }}
+            options={{ title: "Kalori harian" }}
           />
+          <Stack.Screen name="protein/history" options={{title:"Riwayat asupan"}}/>
+          <Stack.Screen name="protein/add" options={{title:"Catat makanan"}}/>
           <Stack.Screen
             name="protein/scan"
             options={{ title: "Pindai barcode" }}

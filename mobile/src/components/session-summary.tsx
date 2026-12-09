@@ -1,3 +1,4 @@
+import {duration} from "../domain/duration";
 import { View } from "react-native";
 import {
   CALORIE_REFERENCE_WEIGHT_KG,
@@ -40,13 +41,7 @@ export function SessionSummary({ session: s }: { session: Session }) {
       {s.finishedAt && (
         <Txt variant="small">
           Waktu sesi:{" "}
-          {Math.max(
-            1,
-            Math.round(
-              (Date.parse(s.finishedAt) - Date.parse(s.startedAt)) / 60000,
-            ),
-          )}{" "}
-          menit (termasuk jeda)
+          {duration((Date.parse(s.finishedAt)-Date.parse(s.startedAt))/1000)}  (termasuk jeda)
         </Txt>
       )}
       <View style={styles.caloriePanel}>
@@ -70,8 +65,7 @@ export function SessionSummary({ session: s }: { session: Session }) {
             {i + 1}. {p.exercise.name}
           </Txt>
           <Txt color={colors.muted}>
-            Rencana: {p.sets} × {p.target}{" "}
-            {p.exercise.timed ? "detik" : "repetisi"}
+            Rencana: {p.sets} × {p.exercise.timed?duration(p.target):p.target+" repetisi"}
           </Txt>
           <Txt>
             Aktual: {s.actual[i].filter((v) => v === "completed").length} set
@@ -84,7 +78,7 @@ export function SessionSummary({ session: s }: { session: Session }) {
             <Txt key={j} variant="small">
               Set {j + 1}:{" "}
               {v === "completed"
-                ? `${p.target} ${p.exercise.timed ? "detik" : "repetisi"} selesai`
+                ? (p.exercise.timed?duration(p.target):p.target+" repetisi")+" selesai"
                 : v === "skipped"
                   ? "dilewati"
                   : "belum selesai"}

@@ -9,7 +9,7 @@ export function ProductLookup({
   onUse,
 }: {
   barcode?: string;
-  onUse: (name: string, grams: number) => void;
+  onUse: (name: string, kcal: number) => void;
 }) {
   const [query, setQuery] = useState("");
   const [submitted, submitQuery] = useState("");
@@ -37,7 +37,7 @@ export function ProductLookup({
           if (!ctrl.signal.aborted)
             setError(
               e instanceof IntegrationError && e.status === 404
-                ? "Makanan belum ditemukan. Anda dapat mencatat protein secara manual."
+                ? "Makanan belum ditemukan. Anda dapat mencatat kalori secara manual."
                 : errorMessage(e),
             );
         });
@@ -55,10 +55,10 @@ export function ProductLookup({
   }
   const amount = Number(quantity.replace(",", "."));
   const valid = Number.isFinite(amount) && amount > 0;
-  const grams = barcode
+  const kcal = barcode
     ? assessment
     : food && valid
-      ? Math.round(food.protein * amount) / 100
+      ? Math.round(food.kcal * amount) / 100
       : null;
   async function assess() {
     if (!food || !barcode || !valid || pending.current) return;
@@ -125,7 +125,7 @@ export function ProductLookup({
             </Txt>
           ) : null}
           <Txt>
-            {food.protein} g protein per 100 {food.unit}
+            {food.kcal} kkal per 100 {food.unit}
           </Txt>
           <Input
             label={"Jumlah dikonsumsi (" + food.unit + ")"}
@@ -138,24 +138,21 @@ export function ProductLookup({
               setError("");
             }}
           />
-          {barcode && grams === null ? (
+          {barcode && kcal === null ? (
             <Button
-              title="Hitung protein porsi"
+              title="Hitung kalori porsi"
               busy={assessing}
               disabled={!valid}
               onPress={() => void assess()}
             />
           ) : null}
-          {grams !== null && valid ? (
+          {kcal !== null && valid ? (
             <Button
               secondary
-              title={"Gunakan " + grams + " g protein"}
-              disabled={grams > 250}
-              onPress={() => onUse(food.name, grams)}
+              title={"Gunakan " + kcal + " kkal"}
+              disabled={!Number.isFinite(kcal)}
+              onPress={() => onUse(food.name, kcal)}
             />
-          ) : null}
-          {grams !== null && grams > 250 ? (
-            <Notice message="Porsi melebihi batas pencatatan 250 g protein." />
           ) : null}
         </>
       ) : null}

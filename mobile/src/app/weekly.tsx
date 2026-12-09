@@ -1,3 +1,4 @@
+import {duration} from "../domain/duration";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
@@ -224,8 +225,7 @@ export default function Weekly() {
           style={{ gap: 16 }}
         >
           <Txt color={colors.muted}>
-            {days.length} hari latihan · {schedule.conditions.durationMinutes}{" "}
-            menit per sesi
+            {days.length} hari latihan · {duration(60*schedule.conditions.durationMinutes)} per sesi
             {schedule.program.saved
               ? schedule.split
                 ? " · Tersimpan di perangkat"
@@ -344,18 +344,39 @@ export default function Weekly() {
             }
           />
           <Txt variant="heading">Pembagian sesi</Txt>
-          <Chips
-            values={
-              s.conditions.goal === "cardio"
-                ? ["cardio"]
-                : ["auto", "full", "upperLower", "ppl"]
-            }
-            selected={s.conditions.goal === "cardio" ? "cardio" : split}
-            names={splits}
-            onSelect={setSplit}
-          />
+          {(s.conditions.goal === "cardio"
+            ? ["cardio"]
+            : ["auto", "full", "upperLower", "ppl"]
+          ).map((key) => (
+            <MotionPress
+              key={key}
+              accessibilityRole="button"
+              accessibilityState={{
+                selected:
+                  key === (s.conditions.goal === "cardio" ? "cardio" : split),
+              }}
+              onPress={() => setSplit(key)}
+              style={{
+                minHeight: 52,
+                padding: 14,
+                borderRadius: 12,
+                borderWidth: 1,
+                borderColor:
+                  key === (s.conditions.goal === "cardio" ? "cardio" : split)
+                    ? colors.primary
+                    : colors.border,
+                backgroundColor:
+                  key === (s.conditions.goal === "cardio" ? "cardio" : split)
+                    ? colors.primarySoft
+                    : colors.surface,
+              }}
+            >
+              <Txt variant="label">{splits[key]}</Txt>
+            </MotionPress>
+          ))}
+
           <Txt>
-            {s.conditions.durationMinutes} menit per sesi ·{" "}
+            {duration(60*s.conditions.durationMinutes)} per sesi ·{" "}
             {labels[s.conditions.experience]}
           </Txt>
         </>

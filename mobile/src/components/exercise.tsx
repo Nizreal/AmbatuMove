@@ -1,3 +1,4 @@
+import {duration} from "../domain/duration";
 import { ActivityIndicator, View } from "react-native";
 import { MotionPress as Pressable } from "./motion";
 import { useEffect, useState } from "react";
@@ -69,8 +70,8 @@ export function FavoriteToggle({
         }}
       >
         <MaterialCommunityIcons
-          name={favorite ? "star" : "star-outline"}
-          size={22}
+          name={favorite ? "heart" : "heart-outline"}
+          size={28}
           color={favorite ? colors.primary : colors.muted}
         />
       </Pressable>
@@ -180,8 +181,7 @@ export function PlanRow({
             {labels[item.exercise.muscle]} · {labels[item.exercise.level]}
           </Txt>
           <Txt variant="small">
-            {item.sets} set × {item.target}{" "}
-            {item.exercise.timed ? "detik" : "repetisi"}
+            {item.sets} set × {item.exercise.timed?duration(item.target):item.target+" repetisi"}
           </Txt>
         </View>
       </View>
@@ -189,7 +189,7 @@ export function PlanRow({
         {item.exercise.equipment.length
           ? item.exercise.equipment.map((e) => labels[e]).join(", ")
           : "Tanpa alat"}{" "}
-        · jeda {item.rest} detik
+        · jeda {duration(item.rest)}
       </Txt>
       <Button
         secondary

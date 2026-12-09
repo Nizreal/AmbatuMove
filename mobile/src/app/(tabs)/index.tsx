@@ -150,7 +150,7 @@ export default function Home() {
         <Shortcuts
           title="Kesehatan & nutrisi"
           items={[
-            ["Protein", "barcode-scan", () => router.push("/protein")],
+            ["Kalori", "barcode-scan", () => router.push("/protein")],
             ["Coach AI", "chat-outline", () => router.push("/coach")],
             ["Medis", "medical-bag", () => router.push("/medical")],
           ]}

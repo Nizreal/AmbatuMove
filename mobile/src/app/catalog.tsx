@@ -17,7 +17,7 @@ import {
   ExercisePhoto,
   FavoriteToggle,
 } from "../components/exercise";
-import { Exercise, itemFor, labels } from "../domain/workout";
+import { Exercise, itemFor, labels, validateItem } from "../domain/workout";
 import { useStore } from "../hooks/store";
 import {
   describeApiError,
@@ -26,7 +26,7 @@ import {
 import { colors, space } from "../theme";
 export default function Catalog() {
   const s = useStore(),
-    { swap } = useLocalSearchParams<{ swap?: string }>(),
+    { swap, mode } = useLocalSearchParams<{ swap?: string; mode?: string }>(),
     [filtersOpen, setFiltersOpen] = useState(false),
     [query, setQuery] = useState(""),
     [muscle, setMuscle] = useState("full"),
@@ -38,6 +38,9 @@ export default function Catalog() {
   const insets = useSafeAreaInsets();
   const catalog = s.catalog;
   const index = swap === undefined ? null : Number(swap);
+  const manual = mode === "manual" && index === null && s.plan?.source === "manual";
+  const [sets, setSets] = useState("");
+  const [target, setTarget] = useState("");
   const current = index !== null ? s.plan?.items[index] : null;
   const currentExercise = current?.exercise;
   const constraints = s.plan?.constraints;
@@ -110,12 +113,15 @@ export default function Catalog() {
         ),
       };
       s.setPlan(updated);
-    } else {
+    } else if (manual) {
+      if (localItems.some((old) => old.exercise.id === e.id)) return;
+      const configured = { ...item, sets: Number(sets), target: Number(target) };
+      if (!validateItem(configured)) return;
       s.setPlan({
         ...p,
         backendWorkoutId: null,
         backendVersion: undefined,
-        items: [...localItems, item],
+        items: [...localItems, configured],
       });
     }
     router.back();
@@ -213,6 +219,19 @@ export default function Catalog() {
         {!alternativesLoading && !alternativesError && !results.length && (
           <Notice message="AmbatuMove tidak menemukan alternatif yang sesuai untuk kondisi ini." />
         )}
+      </Screen>
+    );
+  }
+  const configuring = manual && catalog.find((e) => e.id === selectedId);
+  if (configuring) {
+    const valid = validateItem({ ...itemFor(configuring), sets: Number(sets), target: Number(target) });
+    return (
+      <Screen footer={<Button title="Tambahkan ke latihan" disabled={!valid} onPress={() => choose(configuring)} />}>
+        <Txt variant="title">Atur gerakan</Txt>
+        <ExerciseInfo exercise={configuring} />
+        <Input label="Jumlah set (1–10)" keyboardType="number-pad" value={sets} onChangeText={(v) => setSets(v.replace(/[^0-9]/g, ""))} />
+        <Input label={configuring.timed ? "Durasi per set (1–600 detik)" : "Repetisi per set (1–100)"} keyboardType="number-pad" value={target} onChangeText={(v) => setTarget(v.replace(/[^0-9]/g, ""))} />
+        <Button secondary title="Pilih gerakan lain" onPress={() => setSelectedId("")} />
       </Screen>
     );
   }
@@ -332,11 +351,11 @@ export default function Catalog() {
               </Pressable>
               <FavoriteToggle exercise={item} />
             </View>
-            {s.plan && (
+            {manual && (
               <Button
                 title={added ? "Sudah ditambahkan" : "Tambahkan gerakan"}
                 disabled={added || !s.plan}
-                onPress={() => choose(item)}
+                onPress={() => { setSets(""); setTarget(""); setSelectedId(item.id); }}
               />
             )}
           </View>

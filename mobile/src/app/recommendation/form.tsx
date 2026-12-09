@@ -1,9 +1,10 @@
 import { Reveal, Fill } from "../../components/motion";
-import Slider from "@react-native-community/slider";
+import { duration } from "../../domain/duration";
 import { useEffect, useState, useRef } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import {
+  Input,
   Button,
   OptionRow,
   Chips,
@@ -27,10 +28,21 @@ import { colors } from "../../theme";
 
 export default function Form() {
   const s = useStore();
-  const weekly = useLocalSearchParams<{ mode?: string }>().mode === "weekly";
+  const { mode } = useLocalSearchParams<{ mode?: string }>();
+  const weekly = mode === "weekly";
   const c = s.conditions;
+  const [hours, setHours] = useState(
+    String(Math.floor(c.durationMinutes / 60)),
+  );
+  const [minutes, setMinutes] = useState(String(c.durationMinutes % 60));
+  const total = Number(hours) * 60 + Number(minutes);
+  const valid =
+    /^\d*$/.test(hours) &&
+    /^\d*$/.test(minutes) &&
+    Number(minutes) < 60 &&
+    total >= 5 &&
+    total <= 180;
   const [direction, setDirection] = useState(1);
-  const [step, setStep] = useState(0);
   const steps = [
     "Tujuan",
     ...(c.goal === "cardio" ? [] : ["Fokus"]),
@@ -39,8 +51,16 @@ export default function Form() {
     "Alat",
     "Tinjau",
   ];
+  const [step, setStep] = useState(() => mode === "review" ? steps.length - 1 : 0);
   const current = steps[step];
   function advance() {
+    if (current === "Durasi") {
+      if (!valid) {
+        setError("Pilih total 5–180 menit, dengan kolom menit antara 0 dan 59.");
+        return;
+      }
+      set({ durationMinutes: total });
+    }
     if (current === "Fokus" && specific && mainFocus.includes(c.focus)) {
       setError("Pilih kelompok otot untuk melanjutkan.");
       return;
@@ -155,7 +175,7 @@ export default function Form() {
       if (e instanceof ApiError && e.code === "UNFEASIBLE_PLAN") {
         setUnavailable(true);
         setError(
-          "Belum ada rencana yang memenuhi semua pilihan latihan saat ini. Pilihan Anda tetap tersimpan. Coba ubah durasi, ruang gerak, fokus, atau alat yang tersedia.",
+          "Belum ada rencana yang memenuhi semua pilihan latihan saat ini. Pilihan Anda tetap tersimpan. Coba ubah durasi, fokus, atau alat yang tersedia.",
         );
       } else {
         setError(describeApiError(e));
@@ -378,28 +398,34 @@ export default function Form() {
             </Txt>
             <View style={styles.formSection}>
               <SectionTitle>Durasi latihan</SectionTitle>
-              <Txt variant="stat">{c.durationMinutes} menit</Txt>
-              <Slider
-                accessibilityLabel="Durasi latihan"
-                minimumValue={5}
-                maximumValue={90}
-                step={1}
-                value={c.durationMinutes}
-                style={{ height: 48 }}
-                onSlidingComplete={(durationMinutes) =>
-                  set({ durationMinutes })
-                }
-                minimumTrackTintColor={colors.primary}
-              />
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                }}
-              >
-                <Txt variant="small">5 menit</Txt>
-                <Txt variant="small">90 menit</Txt>
+              <Txt variant="stat">
+                {valid
+                  ? String(Number(hours)).padStart(2, "0") +
+                    ":" +
+                    String(Number(minutes)).padStart(2, "0")
+                  : "—"}
+              </Txt>
+              <View style={{ flexDirection: "row", gap: 12 }}>
+                <View style={{ flex: 1 }}>
+                  <Input
+                    label="Jam"
+                    keyboardType="number-pad"
+                    value={hours}
+                    onChangeText={setHours}
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Input
+                    label="Menit"
+                    keyboardType="number-pad"
+                    value={minutes}
+                    onChangeText={setMinutes}
+                  />
+                </View>
               </View>
+              <Txt variant="small">
+                Total 5–180 menit. Isi kolom menit dengan 0–59.
+              </Txt>
             </View>
             <SectionTitle>Pengalaman latihan</SectionTitle>
             {(["beginner", "intermediate", "advanced"] as const).map(
@@ -539,20 +565,6 @@ export default function Form() {
                 )}
               </View>
             )}
-            <View style={styles.formSection}>
-              <SectionTitle>Ruang gerak</SectionTitle>
-              <Chips
-                values={["small", "medium", "large", "unrestricted"]}
-                selected={c.space}
-                names={{
-                  small: "Terbatas",
-                  medium: "Sedang",
-                  large: "Luas",
-                  unrestricted: "Bebas",
-                }}
-                onSelect={(spaceValue) => set({ space: spaceValue })}
-              />
-            </View>
           </>
         ) : null}
         {current === "Alat" ? (
@@ -713,7 +725,7 @@ export default function Form() {
                       focusNames[c.focus as keyof typeof focusNames] ?? c.focus,
                     ],
                   ]),
-              ["Durasi", c.durationMinutes + " menit"],
+              ["Durasi", duration(c.durationMinutes * 60)],
               ["Pengalaman", labels[c.experience]],
               [
                 "Lokasi",
@@ -724,15 +736,7 @@ export default function Form() {
                   outdoor: "Luar ruangan",
                 }[c.environment],
               ],
-              [
-                "Ruang gerak",
-                {
-                  small: "Terbatas",
-                  medium: "Sedang",
-                  large: "Luas",
-                  unrestricted: "Bebas",
-                }[c.space],
-              ],
+
               [
                 "Alat",
                 c.equipment.map((id) => equipmentLabels[id] ?? id).join(", ") ||

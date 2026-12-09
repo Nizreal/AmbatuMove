@@ -48,8 +48,8 @@ export default function ProteinBarcodeScanner() {
           onPress={() => {
             const normalized = manualCode.replace(/\s/g, "");
             if (validBarcode(normalized))
-              router.dismissTo({
-                pathname: "/protein",
+              router.replace({
+                pathname: "/protein/add",
                 params: { barcode: normalized },
               });
           }}
@@ -59,12 +59,15 @@ export default function ProteinBarcodeScanner() {
   const applyCode = (value: string) => {
     const normalized = value.replace(/\s/g, "");
     if (!validBarcode(normalized)) return;
-    router.dismissTo({ pathname: "/protein", params: { barcode: normalized } });
+    router.replace({
+      pathname: "/protein/add",
+      params: { barcode: normalized },
+    });
   };
   return (
     <Screen>
       <Txt variant="title">Pindai barcode</Txt>
-      <Notice message="Arahkan barcode produk ke kamera. Setelah pemindaian, cari produk untuk menghitung protein per porsi." />
+      <Notice message="Arahkan barcode produk ke kamera. Setelah pemindaian, cari produk untuk menghitung kalori per porsi." />
       {!scanned && (
         <View
           style={{

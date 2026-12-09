@@ -170,22 +170,22 @@ export function Chips<T extends string>({
         return (
           <MotionPress
             key={v}
-            containerStyle={{ borderRadius: radius.md }}
-            tint={active ? colors.primarySoft : colors.surface}
+            containerStyle={{ borderRadius: 24 }}
+            tint={active ? colors.primary : colors.surface}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
             onPress={() => onSelect(v)}
             style={({ pressed }) => [
               styles.chip,
               {
+                borderRadius: 24,
                 borderColor: active ? colors.primary : colors.outline,
                 backgroundColor: "transparent",
                 opacity: pressed ? 0.7 : 1,
               },
             ]}
           >
-            <Txt color={active ? colors.primary : colors.text}>
-              {active ? "✓ " : ""}
+            <Txt color={active ? colors.surface : colors.text}>
               {names?.[v] ?? v}
             </Txt>
           </MotionPress>

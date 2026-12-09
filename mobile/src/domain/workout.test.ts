@@ -1,3 +1,4 @@
+import {duration} from "./duration";
 import {
   begin,
   counts,
@@ -98,4 +99,8 @@ describe("local calorie estimate", () => {
     expect(calories.items[0].kcal).toBe(estimatedCalories(plan.items[0], 1));
     expect(calories.totalKcal).toBeGreaterThan(0);
   });
+});
+
+test("formats durations without empty units", () => {
+ expect([30,60,90,120,2700,3600,5400,7200,3661].map(duration)).toEqual(["30 detik","1 menit","1 menit 30 detik","2 menit","45 menit","1 jam","1 jam 30 menit","2 jam","1 jam 1 menit 1 detik"]);
 });

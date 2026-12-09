@@ -1,40 +1,23 @@
 import { useEffect, useState } from "react";
-import { Platform, View } from "react-native";
-import { openApplication } from "expo-intent-launcher";
+import { View } from "react-native";
+
 import { Button, Chips, Notice, Screen, Txt, styles } from "../components/ui";
 import {
   availableSlots,
   listProfessionals,
   Professional,
 } from "../services/ambatufit";
-import { colors, space } from "../theme";
+import { colors } from "../theme";
 
 const names: Record<string, string> = {
   doctor: "Dokter",
   dietitian: "Ahli gizi",
 };
-function Booking() {
-  const [error, setError] = useState("");
-  if (Platform.OS !== "android")
-    return (
-      <Notice message="Untuk booking, buka aplikasi AmbatuFit di perangkat Android Anda." />
-    );
+function clock(d: Date) {
   return (
-    <View style={{ gap: space.sm }}>
-      <Button
-        title="Booking di AmbatuFit"
-        onPress={async () => {
-          try {
-            await openApplication("id.ambatufit.app");
-          } catch {
-            setError(
-              "AmbatuFit belum bisa dibuka. Pastikan aplikasinya terpasang.",
-            );
-          }
-        }}
-      />
-      {error ? <Notice error message={error} /> : null}
-    </View>
+    String(d.getHours()).padStart(2, "0") +
+    ":" +
+    String(d.getMinutes()).padStart(2, "0")
   );
 }
 function Schedule({ doctor }: { doctor: Professional }) {
@@ -73,19 +56,71 @@ function Schedule({ doctor }: { doctor: Professional }) {
         <Notice message="Memuat jadwal dari AmbatuFit…" />
       ) : slots.length ? (
         <>
-          <Txt variant="small">Waktu lokal perangkat</Txt>
-          {slots.map((s) => (
-            <Txt key={s.professional_id + "/" + s.starts_at}>
-              {new Date(s.starts_at).toLocaleString("id-ID")} –{" "}
-              {new Date(s.ends_at).toLocaleTimeString("id-ID")}
-            </Txt>
+          <Txt variant="small">
+            Zona waktu: {Intl.DateTimeFormat().resolvedOptions().timeZone}
+          </Txt>
+          {Array.from(
+            new Set(
+              slots.map((slot) => new Date(slot.starts_at).toDateString()),
+            ),
+          ).map((day) => (
+            <View key={day} style={{ gap: 8 }}>
+              <Txt variant="label">
+                {new Date(day).toLocaleDateString("id-ID", {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </Txt>
+              <View style={styles.wrap}>
+                {slots
+                  .filter(
+                    (slot) => new Date(slot.starts_at).toDateString() === day,
+                  )
+                  .map((slot) => {
+                    const start = new Date(slot.starts_at),
+                      end = new Date(slot.ends_at);
+                    const days =
+                      (Date.UTC(
+                        end.getFullYear(),
+                        end.getMonth(),
+                        end.getDate(),
+                      ) -
+                        Date.UTC(
+                          start.getFullYear(),
+                          start.getMonth(),
+                          start.getDate(),
+                        )) /
+                      86400000;
+                    return (
+                      <View
+                        key={slot.starts_at}
+                        style={{
+                          padding: 8,
+                          backgroundColor: colors.primarySoft,
+                          borderRadius: 8,
+                        }}
+                      >
+                        <Txt variant="small">
+                          {clock(start)}–{clock(end)}
+                          {days > 0 ? " (+" + days + " hari)" : ""}
+                        </Txt>
+                      </View>
+                    );
+                  })}
+              </View>
+            </View>
           ))}
         </>
       ) : (
         <Notice message="Belum ada jadwal konsultasi yang tersedia." />
       )}
       {error ? <Notice error message={error} /> : null}
-      <Booking />
+      <Txt variant="small">
+        Untuk melakukan pemesanan konsultasi, silakan gunakan aplikasi
+        AmbatuFit.
+      </Txt>
     </View>
   );
 }
@@ -116,12 +151,12 @@ export default function Professionals() {
     <Screen>
       {selected ? (
         <>
+          <Schedule key={selected.id} doctor={selected} />
           <Button
             secondary
             title="Kembali ke daftar"
             onPress={() => select(null)}
           />
-          <Schedule key={selected.id} doctor={selected} />
         </>
       ) : (
         <>
@@ -147,7 +182,10 @@ export default function Professionals() {
                   retry((n) => n + 1);
                 }}
               />
-              <Booking />
+              <Txt variant="small">
+                Untuk melakukan pemesanan konsultasi, silakan gunakan aplikasi
+                AmbatuFit.
+              </Txt>
             </>
           ) : !visible ? (
             <Notice message="Memuat direktori AmbatuFit…" />

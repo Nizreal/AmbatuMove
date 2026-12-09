@@ -1,8 +1,15 @@
 import { Reveal, useReducedMotionSetting } from "../components/motion";
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+
 import { useRef, useState } from "react";
 import { router } from "expo-router";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import {
+  Pressable,
+  Switch,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { Button, Notice, Screen, Txt, styles } from "../components/ui";
 import { useStore } from "../hooks/store";
 import {
@@ -206,9 +213,9 @@ export default function Coach() {
       )}
       <Txt variant="label">Persetujuan pemrosesan AI</Txt>
       <Pressable
-        accessibilityRole="checkbox"
+        accessibilityRole="switch"
         accessibilityState={{ checked: consent }}
-        onPress={() => setConsent((value) => !value)}
+        onPress={() => setConsent(!consent)}
         style={{
           minHeight: 52,
           flexDirection: "row",
@@ -216,11 +223,21 @@ export default function Coach() {
           gap: space.md,
         }}
       >
-        <MaterialCommunityIcons
-          name={consent ? "checkbox-marked-outline" : "checkbox-blank-outline"}
-          size={24}
-          color={consent ? colors.primary : colors.muted}
-        />
+        <View
+          pointerEvents="none"
+          importantForAccessibility="no-hide-descendants"
+        >
+          <Switch
+            accessible={false}
+            tabIndex={-1}
+            accessibilityLabel="Izinkan pemrosesan pertanyaan oleh AI eksternal"
+            value={consent}
+            onValueChange={setConsent}
+            thumbColor={colors.surface}
+            ios_backgroundColor={colors.outline}
+            trackColor={{ false: colors.outline, true: colors.primary }}
+          />
+        </View>
         <Txt style={{ flex: 1 }} variant="small">
           Saya setuju pertanyaan dikirim ke penyedia AI eksternal untuk
           diproses.
