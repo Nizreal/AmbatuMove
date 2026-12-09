@@ -1,6 +1,7 @@
 package storage
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"database/sql"
@@ -16,10 +17,11 @@ import (
 var migrationName = regexp.MustCompile(`^([0-9]{4})_[a-z0-9_]+\.sql$`)
 
 type migration struct {
-	version  int64
-	name     string
-	sql      string
-	checksum string
+	version     int64
+	name        string
+	sql         string
+	checksum    string
+	altChecksum string
 }
 
 func ApplyMigrations(ctx context.Context, db *sql.DB, migrationFS fs.FS) error {
@@ -43,8 +45,17 @@ func ApplyMigrations(ctx context.Context, db *sql.DB, migrationFS fs.FS) error {
 		if err != nil {
 			return fmt.Errorf("read migration %q: %w", name, err)
 		}
-		digest := sha256.Sum256(body)
-		migrations = append(migrations, migration{version: version, name: name, sql: string(body), checksum: hex.EncodeToString(digest[:])})
+		lfBody := bytes.ReplaceAll(body, []byte("\r\n"), []byte("\n"))
+		crlfBody := bytes.ReplaceAll(lfBody, []byte("\n"), []byte("\r\n"))
+		lfDigest := sha256.Sum256(lfBody)
+		crlfDigest := sha256.Sum256(crlfBody)
+		migrations = append(migrations, migration{
+			version:     version,
+			name:        name,
+			sql:         string(body),
+			checksum:    hex.EncodeToString(lfDigest[:]),
+			altChecksum: hex.EncodeToString(crlfDigest[:]),
+		})
 		previous = version
 	}
 
@@ -84,7 +95,7 @@ func applyOne(ctx context.Context, conn *sql.Conn, item migration) error {
 	var existing string
 	err := conn.QueryRowContext(ctx, "SELECT checksum FROM schema_migrations WHERE version = ?", item.version).Scan(&existing)
 	if err == nil {
-		if existing != item.checksum {
+		if existing != item.checksum && existing != item.altChecksum {
 			return fmt.Errorf("migration %s checksum mismatch: applied=%s current=%s", item.name, existing, item.checksum)
 		}
 		if _, err := conn.ExecContext(ctx, "COMMIT"); err != nil {

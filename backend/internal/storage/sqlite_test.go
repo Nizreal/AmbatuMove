@@ -67,3 +67,23 @@ func TestMigrateAppliesMigrationAndVerifiesChecksum(t *testing.T) {
 		t.Fatal("ApplyMigrations() accepted changed checksum")
 	}
 }
+
+func TestMigrateTreatsCRLFAndLFLineEndingsAsEquivalent(t *testing.T) {
+	db, err := OpenSQLite(context.Background(), filepath.Join(t.TempDir(), "migrations-eol.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+
+	crlfSQL := "CREATE TABLE sample (\r\n\tid INTEGER PRIMARY KEY\r\n);\r\n"
+	lfSQL := "CREATE TABLE sample (\n\tid INTEGER PRIMARY KEY\n);\n"
+	if err := ApplyMigrations(context.Background(), db, testMigrations(crlfSQL)); err != nil {
+		t.Fatalf("initial CRLF ApplyMigrations() error = %v", err)
+	}
+	if err := ApplyMigrations(context.Background(), db, testMigrations(lfSQL)); err != nil {
+		t.Fatalf("equivalent LF ApplyMigrations() error = %v", err)
+	}
+	if err := ApplyMigrations(context.Background(), db, testMigrations("CREATE TABLE altered (\n\tid INTEGER PRIMARY KEY\n);\n")); err == nil {
+		t.Fatal("ApplyMigrations() accepted modified SQL content")
+	}
+}

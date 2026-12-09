@@ -6,6 +6,12 @@
 !.env.example
 **/.env.*
 !**/.env.example
+.dev.vars
+**/.dev.vars
+.wrangler/
+**/.wrangler/
+AmbatuFit.md
+AmbatuNourish.md
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
