@@ -16,7 +16,10 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "app.ambatumove.mobile",
-      "softwareKeyboardLayoutMode": "resize"
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
     },
     "web": {
       "favicon": "./public/favicon-teal-v2.png"
@@ -43,6 +46,16 @@
       "./scripts/with-ambatufit.cjs",
       "expo-status-bar"
     ],
-    "scheme": "ambatumove"
+    "scheme": "ambatumove",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "6eb4490e-eb31-4965-a260-e3694f3a9493"
+      }
+    }
   }
 }
