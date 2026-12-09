@@ -84,4 +84,14 @@ func TestProgressionMarksSparseDataInsufficient(t *testing.T) {
 	if err != nil || len(got.Items) != 1 || got.Items[0].Status != "insufficient_data" {
 		t.Fatalf("sparse progression=%+v err=%v", got, err)
 	}
+
+	// Also verify Trends computes current and longest streak days.
+	yesterday := time.Now().UTC().AddDate(0, 0, -1).Format(time.RFC3339Nano)
+	if _, err = db.Exec(`INSERT INTO workout_logs(id,user_id,status,started_at,finished_at,items_json,created_at,source) VALUES('l2','u1','completed',?,?,?,?,'manual')`, yesterday, yesterday, string(item), yesterday); err != nil {
+		t.Fatal(err)
+	}
+	trends, err := s.Trends(ctx, "u1", 30, "UTC")
+	if err != nil || trends.CurrentStreakDays < 2 || trends.LongestStreakDays < 2 {
+		t.Fatalf("trends streaks=%+v err=%v", trends, err)
+	}
 }

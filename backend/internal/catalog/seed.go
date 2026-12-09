@@ -17,7 +17,7 @@ var equipmentSeeds = []Equipment{
 	{"barbell", "Barbell", "free_weight", true}, {"flat_bench", "Flat bench", "bench", true},
 	{"adjustable_bench", "Adjustable bench", "bench", true}, {"cable_machine", "Cable machine", "machine", true},
 	{"squat_rack", "Squat rack", "rack", true}, {"kettlebell", "Kettlebell", "free_weight", true},
-	{"resistance_band", "Resistance band", "band", true}, {"pull_up_bar", "Pull-up bar", "bodyweight", true},
+	{"resistance_band", "Resistance band", "band", true}, {"pull_up_bar", "Pull-up bar", "bar", true},
 	{"treadmill", "Treadmill", "cardio_machine", true}, {"stationary_bike", "Stationary bike", "cardio_machine", true}, {"bicycle", "Bicycle", "cardio_equipment", true},
 	{"rowing_machine", "Rowing machine", "cardio_machine", true}, {"yoga_mat", "Exercise mat", "accessory", true},
 	{"medicine_ball", "Medicine ball", "free_weight", true},

@@ -21,10 +21,12 @@ type TrendWeek struct {
 	CardioDurationMinutes int     `json:"cardio_duration_minutes"`
 }
 type Trends struct {
-	From     string      `json:"from"`
-	To       string      `json:"to"`
-	Timezone string      `json:"timezone"`
-	Weeks    []TrendWeek `json:"weeks"`
+	From              string      `json:"from"`
+	To                string      `json:"to"`
+	Timezone          string      `json:"timezone"`
+	CurrentStreakDays int         `json:"current_streak_days"`
+	LongestStreakDays int         `json:"longest_streak_days"`
+	Weeks             []TrendWeek `json:"weeks"`
 }
 type ProgressionItem struct {
 	ExerciseID    string   `json:"exercise_id"`
@@ -71,6 +73,7 @@ func (s *Service) Trends(ctx context.Context, userID string, days int, timezone 
 		return Trends{}, err
 	}
 	weeks := map[string]*TrendWeek{}
+	activeDays := map[string]bool{}
 	for _, entry := range logs {
 		if entry.status != "completed" {
 			continue
@@ -80,6 +83,7 @@ func (s *Service) Trends(ctx context.Context, userID string, days int, timezone 
 			continue
 		}
 		local := at.In(loc)
+		activeDays[local.Format("2006-01-02")] = true
 		weekStart := localDateWeek(local)
 		w := weeks[weekStart]
 		if w == nil {
@@ -118,11 +122,56 @@ func (s *Service) Trends(ctx context.Context, userID string, days int, timezone 
 		keys = append(keys, key)
 	}
 	sort.Strings(keys)
-	out := Trends{From: start.Format("2006-01-02"), To: end.Format("2006-01-02"), Timezone: timezone, Weeks: make([]TrendWeek, 0, len(keys))}
+	currentStreak, longestStreak := computeStreaks(activeDays, end)
+	out := Trends{
+		From:              start.Format("2006-01-02"),
+		To:                end.Format("2006-01-02"),
+		Timezone:          timezone,
+		CurrentStreakDays: currentStreak,
+		LongestStreakDays: longestStreak,
+		Weeks:             make([]TrendWeek, 0, len(keys)),
+	}
 	for _, key := range keys {
 		out.Weeks = append(out.Weeks, *weeks[key])
 	}
 	return out, nil
+}
+
+func computeStreaks(activeDays map[string]bool, now time.Time) (current, longest int) {
+	if len(activeDays) == 0 {
+		return 0, 0
+	}
+	dates := make([]string, 0, len(activeDays))
+	for d := range activeDays {
+		dates = append(dates, d)
+	}
+	sort.Strings(dates)
+	run := 0
+	var prev time.Time
+	for i, d := range dates {
+		parsed, err := time.Parse("2006-01-02", d)
+		if err != nil {
+			continue
+		}
+		if i == 0 || parsed.Sub(prev) == 24*time.Hour {
+			run++
+		} else {
+			run = 1
+		}
+		if run > longest {
+			longest = run
+		}
+		prev = parsed
+	}
+	cursor := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	if !activeDays[cursor.Format("2006-01-02")] {
+		cursor = cursor.AddDate(0, 0, -1)
+	}
+	for activeDays[cursor.Format("2006-01-02")] {
+		current++
+		cursor = cursor.AddDate(0, 0, -1)
+	}
+	return current, longest
 }
 
 func (s *Service) Progression(ctx context.Context, userID string, days int, exerciseID, timezone string, limit int) (Progression, error) {

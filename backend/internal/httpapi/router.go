@@ -19,6 +19,7 @@ import (
 	"github.com/ambatumove/core/internal/programs"
 	"github.com/ambatumove/core/internal/saved"
 	"github.com/ambatumove/core/internal/tracking"
+	"github.com/ambatumove/core/internal/weeklyplans"
 )
 
 const serviceName = "ambatumove-core"
@@ -40,6 +41,7 @@ type Dependencies struct {
 	PartnerRateLimitRPM  int
 	PlannerConcurrency   int
 	Tracking             *tracking.Service
+	WeeklyPlans          *weeklyplans.Service
 	Coach                *coach.Service
 	CORSAllowedOrigins   []string
 	TrustedProxyCIDRs    []string
@@ -90,10 +92,13 @@ func NewRouter(logger *slog.Logger, database Pinger, dependencies ...Dependencie
 		registerIdentityRoutes(mux, deps.Identity, deps.Profiles)
 	}
 	if deps.Saved != nil && deps.Identity != nil {
-		registerSavedRoutes(mux, deps.Planning, deps.Programs, deps.Identity, deps.Saved)
+		registerSavedRoutes(mux, deps.Catalog, deps.Planning, deps.Programs, deps.Identity, deps.Saved)
 	}
 	if deps.Tracking != nil && deps.Identity != nil {
 		registerTrackingRoutes(mux, deps.Identity, deps.Tracking)
+	}
+	if deps.WeeklyPlans != nil && deps.Identity != nil {
+		registerWeeklyPlanRoutes(mux, deps.Identity, deps.WeeklyPlans)
 	}
 	if deps.Coach != nil && deps.Identity != nil {
 		registerCoachRoutes(mux, deps.Identity, deps.Coach)

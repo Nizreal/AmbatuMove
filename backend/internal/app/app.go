@@ -21,6 +21,7 @@ import (
 	"github.com/ambatumove/core/internal/saved"
 	"github.com/ambatumove/core/internal/storage"
 	"github.com/ambatumove/core/internal/tracking"
+	"github.com/ambatumove/core/internal/weeklyplans"
 	"github.com/ambatumove/core/migrations"
 )
 
@@ -79,12 +80,13 @@ func New(ctx context.Context, cfg config.Config, logger *slog.Logger) (*Applicat
 	profileService := profiles.NewService(db)
 	savedService := saved.NewService(db)
 	trackingService := tracking.NewService(db)
+	weeklyPlanService := weeklyplans.NewService(db, planningService, savedService)
 	var aiProvider coach.Provider
 	if cfg.AIEnabled && cfg.GeminiAPIKey != "" {
 		aiProvider = coach.NewGeminiClient(cfg.GeminiAPIKey, cfg.GeminiModel, time.Duration(cfg.AITimeoutSeconds)*time.Second)
 	}
 	coachService := coach.NewService(db, aiProvider, catalogService, profileService, savedService, coach.ServiceConfig{Enabled: cfg.AIEnabled, Timeout: time.Duration(cfg.AITimeoutSeconds) * time.Second, MaxOutputTokens: cfg.AIMaxOutputTokens, RateLimitRPM: cfg.AIRateLimitRPM, MaxConcurrent: cfg.AIMaxConcurrentRequests})
-	return &Application{Config: cfg, Logger: logger, DB: db, Handler: httpapi.NewRouter(logger, db, httpapi.Dependencies{Catalog: catalogService, Planning: planningService, Programs: programService, Gyms: gymService, Calories: calorieService, Identity: identityService, Profiles: profileService, Saved: savedService, Tracking: trackingService, Coach: coachService, PublicRateLimitRPM: cfg.PublicRateLimitRPM, PartnerRateLimitRPM: cfg.PartnerRateLimitRPM, PlannerConcurrency: 2, PlannerMaxGeneration: time.Duration(cfg.PlannerMaxGenerationMS) * time.Millisecond, TrustedProxyCIDRs: cfg.TrustedProxyCIDRs, CORSAllowedOrigins: cfg.CORSAllowedOrigins})}, nil
+	return &Application{Config: cfg, Logger: logger, DB: db, Handler: httpapi.NewRouter(logger, db, httpapi.Dependencies{Catalog: catalogService, Planning: planningService, Programs: programService, Gyms: gymService, Calories: calorieService, Identity: identityService, Profiles: profileService, Saved: savedService, Tracking: trackingService, WeeklyPlans: weeklyPlanService, Coach: coachService, PublicRateLimitRPM: cfg.PublicRateLimitRPM, PartnerRateLimitRPM: cfg.PartnerRateLimitRPM, PlannerConcurrency: 2, PlannerMaxGeneration: time.Duration(cfg.PlannerMaxGenerationMS) * time.Millisecond, TrustedProxyCIDRs: cfg.TrustedProxyCIDRs, CORSAllowedOrigins: cfg.CORSAllowedOrigins})}, nil
 }
 
 func (a *Application) Close() error {

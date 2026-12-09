@@ -32,8 +32,8 @@ func registerPlanningRoutes(mux *http.ServeMux, service *planning.Service, auth 
 				WriteError(w, r, 500, "INTERNAL_ERROR", "Fitness preferences could not be loaded.", nil)
 				return
 			}
-			useGymInventory := request.GymID != "" && request.EquipmentSource != "explicit"
-			if request.AvailableEquipment == nil && !useGymInventory {
+			skipUserEquipmentDefaults := (request.GymID != "" && request.EquipmentSource != "explicit") || request.EquipmentSource == "assumed_common_gym"
+			if request.AvailableEquipment == nil && !skipUserEquipmentDefaults {
 				preset, presetErr := profileService.GetEquipmentPreset(r.Context(), principal.UserID)
 				if presetErr != nil {
 					WriteError(w, r, 500, "INTERNAL_ERROR", "Equipment preferences could not be loaded.", nil)
@@ -76,7 +76,29 @@ func registerPlanningRoutes(mux *http.ServeMux, service *planning.Service, auth 
 				WriteError(w, r, http.StatusUnauthorized, "AUTH_REQUIRED", "Authentication is required to save a workout.", nil)
 				return
 			}
-			session, err = savedService.SaveWorkout(r.Context(), principal.UserID, session)
+			if request.ReplaceWorkoutID != "" {
+				current, getErr := savedService.GetWorkout(r.Context(), principal.UserID, request.ReplaceWorkoutID)
+				if errors.Is(getErr, saved.ErrNotFound) {
+					WriteError(w, r, http.StatusNotFound, "RESOURCE_NOT_FOUND", "Workout was not found.", nil)
+					return
+				}
+				if getErr != nil {
+					WriteError(w, r, http.StatusInternalServerError, "INTERNAL_ERROR", "The workout could not be loaded.", nil)
+					return
+				}
+				if current.Status == "completed" || (request.ExpectedVersion > 0 && request.ExpectedVersion != current.Version) {
+					WriteError(w, r, http.StatusPreconditionFailed, "VERSION_CONFLICT", "Completed workout facts cannot be changed, or the version is stale.", nil)
+					return
+				}
+				session.ID = current.ID
+				session, err = savedService.UpdateWorkout(r.Context(), principal.UserID, request.ReplaceWorkoutID, current.Version, session, "regeneration")
+				if errors.Is(err, saved.ErrVersion) {
+					WriteError(w, r, http.StatusPreconditionFailed, "VERSION_CONFLICT", "Workout version has changed.", nil)
+					return
+				}
+			} else {
+				session, err = savedService.SaveWorkout(r.Context(), principal.UserID, session)
+			}
 			if err != nil {
 				if errors.Is(err, context.DeadlineExceeded) || errors.Is(r.Context().Err(), context.DeadlineExceeded) {
 					WriteError(w, r, http.StatusGatewayTimeout, "PLANNER_TIMEOUT", "Workout generation exceeded its configured time limit.", nil)
@@ -253,7 +275,7 @@ func applyWorkoutDefaults(request *planning.GenerateRequest, p profiles.Profile)
 	if request.Space == "" {
 		request.Space = p.Space
 	}
-	if request.AvailableEquipment == nil && (request.GymID == "" || request.EquipmentSource == "explicit") {
+	if request.AvailableEquipment == nil && (request.GymID == "" || request.EquipmentSource == "explicit") && request.EquipmentSource != "assumed_common_gym" {
 		request.AvailableEquipment = append([]string{}, p.Equipment...)
 	}
 	if request.PreferredActivityIDs == nil {

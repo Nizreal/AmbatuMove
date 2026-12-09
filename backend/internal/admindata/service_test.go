@@ -134,15 +134,15 @@ func TestGymImportUsesCuratedDatasetAndNotSurveyQueue(t *testing.T) {
 	}
 	service = New(service.db, catalog.NewService(service.db), gyms.NewService(service.db))
 	result, err := service.Import(context.Background(), Gym, strings.NewReader(string(data)), false)
-	if err != nil || result.Count != 9 {
+	if err != nil || result.Count != 13 {
 		t.Fatalf("curated gym import=%+v err=%v", result, err)
 	}
 	page, err := gymService.Search(context.Background(), gyms.Search{Limit: 100})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if page.Total != 9 {
-		t.Fatalf("public gym count=%d, want only 9 curated gyms", page.Total)
+	if page.Total != 13 {
+		t.Fatalf("public gym count=%d, want only 13 curated gyms", page.Total)
 	}
 	if _, err := gymService.Get(context.Background(), "gym_bandung_fithub_merdeka"); err != gyms.ErrNotFound {
 		t.Fatalf("survey queue FIT HUB Merdeka was imported: err=%v", err)

@@ -1,5 +1,7 @@
 package planning
 
+import "github.com/ambatumove/core/internal/catalog"
+
 type GenerateRequest struct {
 	Goal                 string   `json:"goal"`
 	WorkoutType          string   `json:"workout_type"`
@@ -16,6 +18,8 @@ type GenerateRequest struct {
 	PreferredActivityIDs []string `json:"preferred_activity_ids,omitempty"`
 	Intensity            string   `json:"intensity,omitempty"`
 	Save                 bool     `json:"save,omitempty"`
+	ReplaceWorkoutID     string   `json:"replace_workout_id,omitempty"`
+	ExpectedVersion      int      `json:"expected_version,omitempty"`
 	Seed                 *int64   `json:"seed,omitempty"`
 }
 
@@ -61,6 +65,7 @@ type SessionConstraints struct {
 	Environment          string   `json:"environment"`
 	AvailableEquipment   []string `json:"available_equipment"`
 	UnavailableEquipment []string `json:"unavailable_equipment,omitempty"`
+	EquipmentAssumed     bool     `json:"equipment_assumed,omitempty"`
 	ExperienceLevel      string   `json:"experience_level"`
 	Space                string   `json:"space"`
 }
@@ -126,15 +131,19 @@ type AlternativeRequest struct {
 	Space                string   `json:"space,omitempty"`
 	Goal                 string   `json:"goal"`
 	MaxResults           int      `json:"max_results"`
+	MaxDurationSeconds   int      `json:"max_duration_seconds,omitempty"`
 	ExcludedExerciseIDs  []string `json:"excluded_exercise_ids,omitempty"`
 }
 
 type Alternative struct {
-	ExerciseID        string   `json:"exercise_id"`
-	Score             float64  `json:"score"`
-	RequiredEquipment []string `json:"required_equipment"`
-	Reason            string   `json:"reason"`
-	Tradeoffs         []string `json:"tradeoffs"`
+	ExerciseID        string              `json:"exercise_id"`
+	Name              string              `json:"name,omitempty"`
+	MeasurementType   string              `json:"measurement_type,omitempty"`
+	Score             float64             `json:"score"`
+	RequiredEquipment []string            `json:"required_equipment"`
+	EquipmentDetails  []catalog.Equipment `json:"equipment_details,omitempty"`
+	Reason            string              `json:"reason"`
+	Tradeoffs         []string            `json:"tradeoffs"`
 }
 
 type Alternatives struct {

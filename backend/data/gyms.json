@@ -1,50 +1,44 @@
 [
   {
-    "id": "gym_bandung_saraga_itb",
-    "name": "SARAGA ITB Fitness Center",
+    "id": "gym_bandung_79_gym",
+    "name": "79 Gym Fitness Center",
     "address": {
-      "street": "Jl. Tamansari No. 90, Lebak Siliwangi, Coblong",
+      "street": "Jl. Pelesiran No. 79, Tamansari, Bandung Wetan",
       "city": "Bandung",
       "region": "West Java",
       "country": "Indonesia"
     },
     "location": {
-      "latitude": -6.8858957,
-      "longitude": 107.6107082
-    },
-    "timezone": "Asia/Jakarta",
-    "contact": {
-      "website_url": "https://itb.ac.id/sports-center"
-    },
-    "opening_hours": {},
-    "price_info": {
-      "notes": "Day pass and monthly membership available; prices unknown."
+      "latitude": -6.8953791,
+      "longitude": 107.6053138
     },
     "verification_status": "unverified",
-    "source_type": "official",
-    "source_reference": "https://itb.ac.id/sports-center | https://fitnesloka.com/location/saraga-itb-fitness/ | Desk research 2026-11-22. ITB lists treadmill and static bike. Bench press also mentioned, but bench type is unclear. Address no. 73 is for the overall sports complex; gym-specific listing gives no. 90. Published hours conflict; confirm with operator. Daily pass and monthly membership mentioned, rates unknown.",
+    "source_type": "admin",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {},
+    "opening_hours": {
+      "friday": "09:00-22:00",
+      "monday": "09:00-22:00",
+      "saturday": "09:00-22:00",
+      "sunday": "closed",
+      "thursday": "09:00-22:00",
+      "tuesday": "09:00-22:00",
+      "wednesday": "09:00-22:00"
+    },
+    "price_info": {
+      "currency": "IDR",
+      "day_pass": 15000,
+      "notes": "Community-reported, last checked October 2026; confirm current rate."
+    },
+    "source_reference": "https://fitnesloka.com/location/79-gym-fitness-center/ | https://www.dailysweat.co/indonesia/bandung/79-gym-fitness-center-8b73df | Desk research 2026-11-22. Directory and community listing report address and hours; day pass reported October 2026, not operator-confirmed. Equipment list, quantities, and facilities are unconfirmed and require on-site survey.",
     "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
     "facilities": [],
     "equipment": [
       {
-        "equipment_id": "treadmill",
-        "label": "Treadmill",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "official"
-      },
-      {
-        "equipment_id": "stationary_bike",
-        "label": "Stationary bike",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "official"
-      },
-      {
-        "equipment_id": "dumbbell",
-        "label": "Dumbbell",
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
         "quantity": null,
         "status": "present",
         "verified_at": null,
@@ -53,6 +47,22 @@
       {
         "equipment_id": "barbell",
         "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
         "quantity": null,
         "status": "present",
         "verified_at": null,
@@ -75,114 +85,15 @@
         "source_type": "admin"
       },
       {
-        "equipment_id": "yoga_mat",
-        "label": "Exercise mat",
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
         "quantity": null,
         "status": "present",
         "verified_at": null,
         "source_type": "admin"
       }
-    ]
-  },
-  {
-    "id": "gym_bandung_rebel_dago",
-    "name": "Rebel Gym Dago",
-    "address": {
-      "street": "Jl. Kyai Gede Utama No. 14, Lebakgede, Coblong",
-      "city": "Bandung",
-      "region": "West Java",
-      "country": "Indonesia"
-    },
-    "location": {
-      "latitude": -6.896556,
-      "longitude": 107.6142787
-    },
-    "timezone": "Asia/Jakarta",
-    "contact": {
-      "phone": "+6281220033666",
-      "website_url": "https://www.rebelkombat.com/rebeldago"
-    },
-    "opening_hours": {},
-    "price_info": {},
-    "verification_status": "unverified",
-    "source_type": "official",
-    "source_reference": "https://www.rebelkombat.com/rebeldago | https://fitnesloka.com/location/rebel-gym/ | Desk research 2026-11-22. Branch advertises kettlebell training; other specific machines not confirmed. Website and directory report different hours; confirm current opening times.",
-    "verified_at": null,
-    "facilities": [],
-    "equipment": [
-      {
-        "equipment_id": "kettlebell",
-        "label": "Kettlebell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "official"
-      },
-      {
-        "equipment_id": "dumbbell",
-        "label": "Dumbbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "barbell",
-        "label": "Barbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "squat_rack",
-        "label": "Squat rack",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "pull_up_bar",
-        "label": "Pull-up bar",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "resistance_band",
-        "label": "Resistance band",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "medicine_ball",
-        "label": "Medicine ball",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "rowing_machine",
-        "label": "Rowing machine",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "yoga_mat",
-        "label": "Exercise mat",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      }
-    ]
+    ],
+    "active": true
   },
   {
     "id": "gym_bandung_ajs",
@@ -197,27 +108,29 @@
       "latitude": -6.8819454,
       "longitude": 107.6168193
     },
+    "verification_status": "unverified",
+    "source_type": "admin",
+    "approved_review_count": 0,
     "timezone": "Asia/Jakarta",
     "contact": {},
     "opening_hours": {
-      "monday": "07:00-21:00",
-      "tuesday": "07:00-21:00",
-      "wednesday": "07:00-21:00",
-      "thursday": "07:00-21:00",
       "friday": "07:00-21:00",
+      "monday": "07:00-21:00",
       "saturday": "07:00-17:00",
-      "sunday": "closed"
+      "sunday": "closed",
+      "thursday": "07:00-21:00",
+      "tuesday": "07:00-21:00",
+      "wednesday": "07:00-21:00"
     },
     "price_info": {},
-    "verification_status": "unverified",
-    "source_type": "admin",
-    "source_reference": "https://fitnesloka.com/location/ajs-gym-fitness/ | Desk research 2026-11-22. Directory location; equipment and membership prices require survey. Listed hours may have changed.",
+    "source_reference": "https://fitnesloka.com/location/ajs-gym-fitness/ | Desk research 2026-11-22. Directory location; equipment items, quantities, facilities, and membership prices are unconfirmed and require survey. Listed hours may have changed.",
     "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
     "facilities": [],
     "equipment": [
       {
-        "equipment_id": "dumbbell",
-        "label": "Dumbbell",
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
         "quantity": null,
         "status": "present",
         "verified_at": null,
@@ -232,24 +145,24 @@
         "source_type": "admin"
       },
       {
-        "equipment_id": "flat_bench",
-        "label": "Flat bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "adjustable_bench",
-        "label": "Adjustable bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
         "equipment_id": "cable_machine",
         "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
         "quantity": null,
         "status": "present",
         "verified_at": null,
@@ -271,441 +184,8 @@
         "verified_at": null,
         "source_type": "admin"
       }
-    ]
-  },
-  {
-    "id": "gym_bandung_79_gym",
-    "name": "79 Gym Fitness Center",
-    "address": {
-      "street": "Jl. Pelesiran No. 79, Tamansari, Bandung Wetan",
-      "city": "Bandung",
-      "region": "West Java",
-      "country": "Indonesia"
-    },
-    "location": {
-      "latitude": -6.8953791,
-      "longitude": 107.6053138
-    },
-    "timezone": "Asia/Jakarta",
-    "contact": {},
-    "opening_hours": {
-      "monday": "09:00-22:00",
-      "tuesday": "09:00-22:00",
-      "wednesday": "09:00-22:00",
-      "thursday": "09:00-22:00",
-      "friday": "09:00-22:00",
-      "saturday": "09:00-22:00",
-      "sunday": "closed"
-    },
-    "price_info": {
-      "currency": "IDR",
-      "day_pass": 15000,
-      "notes": "Community-reported, last checked October 2026; confirm current rate."
-    },
-    "verification_status": "unverified",
-    "source_type": "admin",
-    "source_reference": "https://fitnesloka.com/location/79-gym-fitness-center/ | https://www.dailysweat.co/indonesia/bandung/79-gym-fitness-center-8b73df | Desk research 2026-11-22. Directory and community listing report address and hours; day pass reported October 2026, not operator-confirmed. Locker security and equipment need survey.",
-    "verified_at": null,
-    "facilities": [],
-    "equipment": [
-      {
-        "equipment_id": "dumbbell",
-        "label": "Dumbbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "barbell",
-        "label": "Barbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "flat_bench",
-        "label": "Flat bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "adjustable_bench",
-        "label": "Adjustable bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "cable_machine",
-        "label": "Cable machine",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "pull_up_bar",
-        "label": "Pull-up bar",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "stationary_bike",
-        "label": "Stationary bike",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      }
-    ]
-  },
-  {
-    "id": "gym_bandung_rendi",
-    "name": "Rendi Fitness",
-    "address": {
-      "street": "Jl. Sederhana, Pasteur, Sukajadi",
-      "city": "Bandung",
-      "region": "West Java",
-      "country": "Indonesia"
-    },
-    "location": {
-      "latitude": -6.8911905,
-      "longitude": 107.5993084
-    },
-    "timezone": "Asia/Jakarta",
-    "contact": {},
-    "opening_hours": {},
-    "price_info": {},
-    "verification_status": "unverified",
-    "source_type": "admin",
-    "source_reference": "https://fitnesloka.com/location/rendi-fitness/ | Desk research 2026-11-22. Directory listing; current operation, hours and inventory require confirmation.",
-    "verified_at": null,
-    "facilities": [],
-    "equipment": [
-      {
-        "equipment_id": "dumbbell",
-        "label": "Dumbbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "barbell",
-        "label": "Barbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "flat_bench",
-        "label": "Flat bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "cable_machine",
-        "label": "Cable machine",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "treadmill",
-        "label": "Treadmill",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "stationary_bike",
-        "label": "Stationary bike",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      }
-    ]
-  },
-  {
-    "id": "gym_bandung_david_sports",
-    "name": "David Sports Gym Bandung",
-    "address": {
-      "street": "Jl. Lemahnendeut No. 7, Sukawarna, Sukajadi",
-      "city": "Bandung",
-      "region": "West Java",
-      "country": "Indonesia"
-    },
-    "location": {
-      "latitude": -6.883484,
-      "longitude": 107.5802883
-    },
-    "timezone": "Asia/Jakarta",
-    "contact": {},
-    "opening_hours": {},
-    "price_info": {},
-    "verification_status": "unverified",
-    "source_type": "admin",
-    "source_reference": "https://fitnesloka.com/location/david-sports-gym-bandung/ | Desk research 2026-11-22. Directory listing; confirm current operation, membership access and equipment.",
-    "verified_at": null,
-    "facilities": [],
-    "equipment": [
-      {
-        "equipment_id": "dumbbell",
-        "label": "Dumbbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "barbell",
-        "label": "Barbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "flat_bench",
-        "label": "Flat bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "adjustable_bench",
-        "label": "Adjustable bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "cable_machine",
-        "label": "Cable machine",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "squat_rack",
-        "label": "Squat rack",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "treadmill",
-        "label": "Treadmill",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "stationary_bike",
-        "label": "Stationary bike",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "pull_up_bar",
-        "label": "Pull-up bar",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      }
-    ]
-  },
-  {
-    "id": "gym_bandung_fitness_ideal",
-    "name": "Fitness Ideal Universitas Padjadjaran",
-    "address": {
-      "street": "Jl. Dipati Ukur No. 46, Lebakgede, Coblong",
-      "city": "Bandung",
-      "region": "West Java",
-      "country": "Indonesia"
-    },
-    "location": {
-      "latitude": -6.8951794,
-      "longitude": 107.6177191
-    },
-    "timezone": "Asia/Jakarta",
-    "contact": {},
-    "opening_hours": {},
-    "price_info": {},
-    "verification_status": "unverified",
-    "source_type": "official",
-    "source_reference": "https://fisip.unpad.ac.id/profil/fasilitas/ | https://fitnesloka.com/location/fitness-ideal/ | Desk research 2026-11-22. University lists Fitness Ideal as a facility. Current access and individual equipment types require confirmation.",
-    "verified_at": null,
-    "facilities": [],
-    "equipment": [
-      {
-        "equipment_id": "dumbbell",
-        "label": "Dumbbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "flat_bench",
-        "label": "Flat bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "adjustable_bench",
-        "label": "Adjustable bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "resistance_band",
-        "label": "Resistance band",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "yoga_mat",
-        "label": "Exercise mat",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "treadmill",
-        "label": "Treadmill",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "stationary_bike",
-        "label": "Stationary bike",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      }
-    ]
-  },
-  {
-    "id": "gym_bandung_ninety_six",
-    "name": "Ninety Six Fitness Center",
-    "address": {
-      "street": "Holiday Inn Bandung Pasteur, Jl. Dr. Djunjunan No. 96, Pasteur, Sukajadi",
-      "city": "Bandung",
-      "region": "West Java",
-      "country": "Indonesia"
-    },
-    "location": {
-      "latitude": -6.8956246,
-      "longitude": 107.5910148
-    },
-    "timezone": "Asia/Jakarta",
-    "contact": {
-      "website_url": "https://bandungpasteur.holidayinn.com/facilities/"
-    },
-    "opening_hours": {},
-    "price_info": {
-      "currency": "IDR",
-      "monthly_membership": 500000,
-      "notes": "Published promotional one-month membership; confirm current offer."
-    },
-    "verification_status": "unverified",
-    "source_type": "official",
-    "source_reference": "https://bandungpasteur.holidayinn.com/facilities/ | https://www.ihg.com/holidayinn/hotels/us/en/bandung/bdopa/hoteldetail/amenities | https://bandungpasteur.holidayinn.com/special-offers/ | https://fitnesloka.com/location/ninety-six-fitness-center/ | Desk research 2026-11-22. Hotel and membership gym. IHG lists rower, stationary bicycle and treadmill. Generic free weights not mapped to dumbbell/barbell without confirmation. Hotel and member hours differ; English and Indonesian pages conflict on member hours. Price is advertised membership offer, subject to change.",
-    "verified_at": null,
-    "facilities": [
-      "locker",
-      "parking"
     ],
-    "equipment": [
-      {
-        "equipment_id": "rowing_machine",
-        "label": "Rowing machine",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "official"
-      },
-      {
-        "equipment_id": "stationary_bike",
-        "label": "Stationary bike",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "official"
-      },
-      {
-        "equipment_id": "treadmill",
-        "label": "Treadmill",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "official"
-      },
-      {
-        "equipment_id": "dumbbell",
-        "label": "Dumbbell",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "adjustable_bench",
-        "label": "Adjustable bench",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "cable_machine",
-        "label": "Cable machine",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      },
-      {
-        "equipment_id": "yoga_mat",
-        "label": "Exercise mat",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "admin"
-      }
-    ]
+    "active": true
   },
   {
     "id": "gym_bandung_anytime_summarecon",
@@ -720,46 +200,48 @@
       "latitude": -6.9549875,
       "longitude": 107.696703125
     },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
     "timezone": "Asia/Jakarta",
     "contact": {
       "website_url": "https://www.anytimefitness.com/en-id/locations/bandung-java-id-0033"
     },
     "opening_hours": {
-      "notes": "24-hour member access advertised; staffed hours may differ."
+      "notes": "24-hour member access advertised; staffed hours and pricing are unconfirmed."
     },
     "price_info": {},
-    "verification_status": "unverified",
-    "source_type": "official",
-    "source_reference": "https://www.anytimefitness.com/en-id/locations/bandung-java-id-0033 | Desk research 2026-11-22. Coordinates decoded from branch-listed short Plus Code 2MWW+2M4 in Bandung (full code 6P592MWW+2M4). Equipment and facilities listed on branch page; quantities and current serviceability require field confirmation.",
+    "source_reference": "https://www.anytimefitness.com/en-id/locations/bandung-java-id-0033 | Desk research 2026-11-22. Coordinates decoded from branch-listed short Plus Code 2MWW+2M4 in Bandung. Equipment items, quantities, pricing, and current serviceability require confirmation.",
     "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
     "facilities": [
-      "shower",
-      "parking"
+      "parking",
+      "shower"
     ],
     "equipment": [
       {
-        "equipment_id": "stationary_bike",
-        "label": "Stationary bike",
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
         "quantity": null,
         "status": "present",
         "verified_at": null,
         "source_type": "official"
       },
       {
-        "equipment_id": "rowing_machine",
-        "label": "Rowing machine",
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
         "quantity": null,
         "status": "present",
         "verified_at": null,
-        "source_type": "official"
-      },
-      {
-        "equipment_id": "treadmill",
-        "label": "Treadmill",
-        "quantity": null,
-        "status": "present",
-        "verified_at": null,
-        "source_type": "official"
+        "source_type": "admin"
       },
       {
         "equipment_id": "dumbbell",
@@ -768,6 +250,14 @@
         "status": "present",
         "verified_at": null,
         "source_type": "official"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
       },
       {
         "equipment_id": "kettlebell",
@@ -786,6 +276,14 @@
         "source_type": "official"
       },
       {
+        "equipment_id": "pull_up_bar",
+        "label": "Pull-up bar",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
         "equipment_id": "resistance_band",
         "label": "Resistance band",
         "quantity": null,
@@ -794,8 +292,8 @@
         "source_type": "official"
       },
       {
-        "equipment_id": "barbell",
-        "label": "Barbell",
+        "equipment_id": "rowing_machine",
+        "label": "Rowing machine",
         "quantity": null,
         "status": "present",
         "verified_at": null,
@@ -810,6 +308,82 @@
         "source_type": "official"
       },
       {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "official"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "official"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_david_sports",
+    "name": "David Sports Gym Bandung",
+    "address": {
+      "street": "Jl. Lemahnendeut No. 7, Sukawarna, Sukajadi",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.883484,
+      "longitude": 107.5802883
+    },
+    "verification_status": "unverified",
+    "source_type": "admin",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {},
+    "opening_hours": {},
+    "price_info": {},
+    "source_reference": "https://fitnesloka.com/location/david-sports-gym-bandung/ | Desk research 2026-11-22. Directory listing; opening hours, pricing, facilities, and equipment items/quantities are unconfirmed.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
         "equipment_id": "flat_bench",
         "label": "Flat bench",
         "quantity": null,
@@ -817,6 +391,159 @@
         "verified_at": null,
         "source_type": "admin"
       },
+      {
+        "equipment_id": "pull_up_bar",
+        "label": "Pull-up bar",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "squat_rack",
+        "label": "Squat rack",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_fitness_ideal",
+    "name": "Fitness Ideal Universitas Padjadjaran",
+    "address": {
+      "street": "Jl. Dipati Ukur No. 46, Lebakgede, Coblong",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.8951794,
+      "longitude": 107.6177191
+    },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {},
+    "opening_hours": {},
+    "price_info": {},
+    "source_reference": "https://fisip.unpad.ac.id/profil/fasilitas/ | https://fitnesloka.com/location/fitness-ideal/ | Desk research 2026-11-22. University lists Fitness Ideal as a facility. Opening hours, pricing, facilities, and specific equipment items/quantities are unconfirmed.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "resistance_band",
+        "label": "Resistance band",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_ninety_six",
+    "name": "Ninety Six Fitness Center",
+    "address": {
+      "street": "Holiday Inn Bandung Pasteur, Jl. Dr. Djunjunan No. 96, Pasteur, Sukajadi",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.8956246,
+      "longitude": 107.5910148
+    },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {
+      "website_url": "https://bandungpasteur.holidayinn.com/facilities/"
+    },
+    "opening_hours": {},
+    "price_info": {
+      "currency": "IDR",
+      "monthly_membership": 500000,
+      "notes": "Published promotional one-month membership; confirm current offer."
+    },
+    "source_reference": "https://bandungpasteur.holidayinn.com/facilities/ | https://www.ihg.com/holidayinn/hotels/us/en/bandung/bdopa/hoteldetail/amenities | https://bandungpasteur.holidayinn.com/special-offers/ | https://fitnesloka.com/location/ninety-six-fitness-center/ | Desk research 2026-11-22. Hotel and membership gym. Rower, stationary bicycle, and treadmill referenced; other equipment items, quantities, and exact member hours require confirmation.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [
+      "locker",
+      "parking"
+    ],
+    "equipment": [
       {
         "equipment_id": "adjustable_bench",
         "label": "Adjustable bench",
@@ -834,13 +561,612 @@
         "source_type": "admin"
       },
       {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "rowing_machine",
+        "label": "Rowing machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "official"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "official"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "official"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_rebel_dago",
+    "name": "Rebel Gym Dago",
+    "address": {
+      "street": "Jl. Kyai Gede Utama No. 14, Lebakgede, Coblong",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.896556,
+      "longitude": 107.6142787
+    },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {
+      "phone": "+6281220033666",
+      "website_url": "https://www.rebelkombat.com/rebeldago"
+    },
+    "opening_hours": {},
+    "price_info": {},
+    "source_reference": "https://www.rebelkombat.com/rebeldago | https://fitnesloka.com/location/rebel-gym/ | Desk research 2026-11-22. Branch page notes kettlebell training; other equipment items, quantities, pricing, facilities, and current opening hours are unconfirmed.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "kettlebell",
+        "label": "Kettlebell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "official"
+      },
+      {
+        "equipment_id": "medicine_ball",
+        "label": "Medicine ball",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
         "equipment_id": "pull_up_bar",
         "label": "Pull-up bar",
         "quantity": null,
         "status": "present",
         "verified_at": null,
         "source_type": "admin"
+      },
+      {
+        "equipment_id": "resistance_band",
+        "label": "Resistance band",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "rowing_machine",
+        "label": "Rowing machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "squat_rack",
+        "label": "Squat rack",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
       }
-    ]
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_rendi",
+    "name": "Rendi Fitness",
+    "address": {
+      "street": "Jl. Sederhana, Pasteur, Sukajadi",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.8911905,
+      "longitude": 107.5993084
+    },
+    "verification_status": "unverified",
+    "source_type": "admin",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {},
+    "opening_hours": {},
+    "price_info": {},
+    "source_reference": "https://fitnesloka.com/location/rendi-fitness/ | Desk research 2026-11-22. Directory listing; opening hours, pricing, facilities, and equipment items/quantities are unconfirmed.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_saraga_itb",
+    "name": "SARAGA ITB Fitness Center",
+    "address": {
+      "street": "Jl. Tamansari No. 90, Lebak Siliwangi, Coblong",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.8858957,
+      "longitude": 107.6107082
+    },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {
+      "website_url": "https://itb.ac.id/sports-center"
+    },
+    "opening_hours": {},
+    "price_info": {
+      "notes": "Day pass and monthly membership mentioned in listing; rates unconfirmed."
+    },
+    "source_reference": "https://itb.ac.id/sports-center | https://fitnesloka.com/location/saraga-itb-fitness/ | Desk research 2026-11-22. Opening hours, pricing, facilities, and full equipment inventory/quantities require operator confirmation.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "pull_up_bar",
+        "label": "Pull-up bar",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "official"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "official"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_fithub_setiabudi",
+    "name": "FIT HUB Setiabudi Bandung",
+    "address": {
+      "street": "Jl. Dr. Setiabudi No. 41G, 2nd Floor, Pasteur, Sukajadi",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.8823204,
+      "longitude": 107.5997924
+    },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {
+      "website_url": "https://fithub.id/location/bandung/setiabudi-bandung"
+    },
+    "opening_hours": {
+      "saturday": "06:00-21:00",
+      "sunday": "06:00-21:00"
+    },
+    "price_info": {},
+    "source_reference": "https://fithub.id/location/bandung/setiabudi-bandung | https://fithub.id/location/bandung | Desk research 2026-12-09. Official club page confirms address and weekend hours; weekday hours, pricing, exact equipment inventory/quantities, and facilities require confirmation.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_fithub_buahbatu",
+    "name": "FIT HUB Buahbatu Bandung",
+    "address": {
+      "street": "Jl. Buah Batu No. 258, Turangga, Lengkong",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.927,
+      "longitude": 107.624
+    },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {
+      "website_url": "https://fithub.id/location/bandung/buah-batu"
+    },
+    "opening_hours": {},
+    "price_info": {},
+    "source_reference": "https://fithub.id/location/bandung/buah-batu | https://fithub.id/location/bandung | Desk research 2026-12-09. Official club page confirms address; exact coordinates, hours, pricing, facilities, and equipment items/quantities are unconfirmed and require survey.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_celebrity_tsm",
+    "name": "Celebrity Fitness Trans Studio Mall Bandung",
+    "address": {
+      "street": "Trans Studio Mall Bandung, Jl. Gatot Subroto No. 289",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.927944,
+      "longitude": 107.636603
+    },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {
+      "phone": "02130514233",
+      "website_url": "https://www.celebrityfitness.com/id/id/clubs/trans-studio-mall-bandung"
+    },
+    "opening_hours": {
+      "monday": "06:00-21:00",
+      "tuesday": "06:00-21:00",
+      "wednesday": "06:00-21:00",
+      "thursday": "06:00-21:00",
+      "friday": "06:00-21:00",
+      "saturday": "06:00-21:00"
+    },
+    "price_info": {},
+    "source_reference": "https://www.celebrityfitness.com/id/id/clubs/trans-studio-mall-bandung | Desk research 2026-12-09. Official club page lists address, contact, and Mon-Sat hours; Sunday hours, pricing, facilities, and exact equipment items/quantities require confirmation.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "gym_bandung_celebrity_pvj",
+    "name": "Celebrity Fitness Paris Van Java Bandung",
+    "address": {
+      "street": "Sky Level SL#01A, Paris Van Java, Jl. Sukajadi No. 137-139, Sukajadi",
+      "city": "Bandung",
+      "region": "West Java",
+      "country": "Indonesia"
+    },
+    "location": {
+      "latitude": -6.8931293,
+      "longitude": 107.5970631
+    },
+    "verification_status": "unverified",
+    "source_type": "official",
+    "approved_review_count": 0,
+    "timezone": "Asia/Jakarta",
+    "contact": {
+      "phone": "02130514233",
+      "website_url": "https://www.celebrityfitness.com/id/id/clubs/paris-van-java"
+    },
+    "opening_hours": {
+      "monday": "06:00-21:00",
+      "tuesday": "06:00-21:00",
+      "wednesday": "06:00-21:00",
+      "thursday": "06:00-21:00",
+      "friday": "06:00-21:00",
+      "saturday": "06:00-21:00"
+    },
+    "price_info": {},
+    "source_reference": "https://www.celebrityfitness.com/id/id/clubs/paris-van-java | Desk research 2026-12-09. Official club page lists address, contact, and Mon-Sat hours; Sunday hours, pricing, facilities, and exact equipment items/quantities require confirmation.",
+    "verified_at": null,
+    "last_updated_at": "2026-12-09T08:25:13Z",
+    "facilities": [],
+    "equipment": [
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ],
+    "active": true
   }
 ]

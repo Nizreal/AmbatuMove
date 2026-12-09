@@ -32,10 +32,24 @@ func NewService(catalogService *catalog.Service, inventory ...gyms.InventoryProv
 	return service
 }
 
+var assumedCommonGymEquipment = []string{
+	"bodyweight", "dumbbell", "barbell", "flat_bench", "adjustable_bench",
+	"cable_machine", "squat_rack", "pull_up_bar", "treadmill", "stationary_bike",
+}
+
+// NormalizeGoal maps client aliases such as "fitness" to canonical planner goals.
+func NormalizeGoal(goal string) string {
+	if goal == "fitness" {
+		return "general_fitness"
+	}
+	return goal
+}
+
 func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Session, *Failure, error) {
 	if err := ctx.Err(); err != nil {
 		return Session{}, nil, err
 	}
+	request.Goal = NormalizeGoal(request.Goal)
 	if err := validateRequest(request); err != nil {
 		return Session{}, nil, err
 	}
@@ -45,6 +59,14 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 	}
 	request.Seed = &seed
 	warnings := make([]string, 0)
+	equipmentAssumed := false
+	if request.EquipmentSource == "assumed_common_gym" && request.GymID == "" {
+		if len(request.AvailableEquipment) == 0 {
+			request.AvailableEquipment = append([]string{}, assumedCommonGymEquipment...)
+		}
+		equipmentAssumed = true
+		warnings = append(warnings, "Using assumed common gym equipment availability (not confirmed for a specific gym).")
+	}
 	if request.GymID != "" {
 		if s.gyms == nil {
 			return Session{}, nil, fmt.Errorf("%w: gym inventory service is unavailable", ErrInvalidRequest)
@@ -104,7 +126,7 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 			if exercise.Category != category || blocked[exercise.ID] || !levelAllowed(exercise.Difficulty, request.ExperienceLevel) || !spaceAllowed(exercise.MinimumSpace, request.Space) || !environmentAllowed(exercise.Environments, request.Environment) || !equipmentAllowed(exercise.RequiredEquipment, available) {
 				continue
 			}
-			if len(request.FocusMuscles) > 0 && !hasAny(exercise.PrimaryMuscles, request.FocusMuscles) {
+			if len(request.FocusMuscles) > 0 && category != "cardio" && !hasAny(exercise.PrimaryMuscles, request.FocusMuscles) {
 				continue
 			}
 			if category == "cardio" && len(preferred) > 0 && !preferred[exercise.ID] {
@@ -125,6 +147,9 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 	case "mobility":
 		candidates = mobility
 	case "cardio":
+		if len(request.FocusMuscles) > 0 {
+			warnings = append(warnings, "Target muscle groups are ignored for cardio-only workouts.")
+		}
 		candidates = cardio
 	case "mixed":
 		if len(strength) == 0 || len(cardio) == 0 {
@@ -149,13 +174,13 @@ func (s *Service) Generate(ctx context.Context, request GenerateRequest) (Sessio
 	if err := ctx.Err(); err != nil {
 		return Session{}, nil, err
 	}
-	return assemble(request, seed, candidates, strength, cardio, mobility, warnings), nil, nil
+	return assemble(request, seed, candidates, strength, cardio, mobility, warnings, equipmentAssumed), nil, nil
 }
 
 func validateRequest(request GenerateRequest) error {
 	if !oneOf(request.Goal, "general_fitness", "strength", "hypertrophy", "endurance", "mobility", "active_recovery") ||
 		!oneOf(request.WorkoutType, "strength", "cardio", "mobility", "mixed") ||
-		request.DurationMinutes < 5 || request.DurationMinutes > 180 ||
+		request.DurationMinutes < 1 || request.DurationMinutes > 180 ||
 		!oneOf(request.ExperienceLevel, "beginner", "intermediate", "advanced") ||
 		!oneOf(request.Environment, "home", "gym", "indoor", "outdoor") {
 		return ErrInvalidRequest
@@ -166,19 +191,16 @@ func validateRequest(request GenerateRequest) error {
 	if !oneOf(request.Space, "small", "medium", "large", "unrestricted") {
 		return ErrInvalidRequest
 	}
-	if request.WorkoutType == "cardio" && len(request.FocusMuscles) > 0 {
-		return fmt.Errorf("%w: focus_muscles cannot be used for cardio-only sessions", ErrInvalidRequest)
-	}
 	if request.Intensity != "" && !oneOf(request.Intensity, "low", "moderate", "vigorous") {
 		return ErrInvalidRequest
 	}
-	if request.EquipmentSource != "" && request.EquipmentSource != "explicit" && request.EquipmentSource != "gym_inventory" {
+	if request.EquipmentSource != "" && !oneOf(request.EquipmentSource, "explicit", "gym_inventory", "assumed_common_gym") {
 		return ErrInvalidRequest
 	}
 	return nil
 }
 
-func assemble(request GenerateRequest, seed int64, candidates, strength, cardio, mobility []catalog.ExerciseSummary, warnings []string) Session {
+func assemble(request GenerateRequest, seed int64, candidates, strength, cardio, mobility []catalog.ExerciseSummary, warnings []string, equipmentAssumed bool) Session {
 	duration := request.DurationMinutes * 60
 	space := request.Space
 	if space == "" {
@@ -194,35 +216,31 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 		order++
 		sections = appendSectionItem(sections, section, Item{ItemID: fmt.Sprintf("wi_%03d", order), ExerciseID: exerciseID, Order: order, Prescription: map[string]any{"duration_seconds": seconds, "intensity": intensity}, EstimatedDurationSeconds: seconds})
 	}
+	warm, cool := duration/10, duration/10
+	if duration < 300 {
+		warm, cool = 0, 0
+	} else {
+		if warm < 60 {
+			warm = 60
+		}
+		if cool < 60 {
+			cool = 60
+		}
+		if warm+cool >= duration {
+			warm, cool = duration/5, duration/5
+		}
+	}
 	if request.WorkoutType == "cardio" {
 		activity := candidates[0]
-		warm := duration / 10
-		cool := duration / 10
-		if warm < 60 {
-			warm = 60
-		}
-		if cool < 60 {
-			cool = 60
-		}
-		if warm+cool >= duration {
-			warm, cool = duration/5, duration/5
-		}
 		main := duration - warm - cool
-		addTimed("warmup", activity.ID, "low", warm)
+		if warm > 0 {
+			addTimed("warmup", activity.ID, "low", warm)
+		}
 		addTimed("main", activity.ID, intensity, main)
-		addTimed("cooldown", activity.ID, "low", cool)
+		if cool > 0 {
+			addTimed("cooldown", activity.ID, "low", cool)
+		}
 	} else {
-		warm := duration / 10
-		cool := duration / 10
-		if warm < 60 {
-			warm = 60
-		}
-		if cool < 60 {
-			cool = 60
-		}
-		if warm+cool >= duration {
-			warm, cool = duration/5, duration/5
-		}
 		warmList := mobility
 		if len(warmList) == 0 {
 			warmList = candidates
@@ -231,14 +249,16 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 		if len(coolList) == 0 {
 			coolList = candidates
 		}
-		addTimed("warmup", warmList[0].ID, "low", warm)
+		if warm > 0 {
+			addTimed("warmup", warmList[0].ID, "low", warm)
+		}
 		mainDuration := duration - warm - cool
 		if request.WorkoutType == "mobility" {
 			list := choosePool(mobility, candidates)
-			count := min(4, max(1, mainDuration/120))
+			count := min(len(list), min(8, max(1, mainDuration/120)))
 			for i := 0; i < count; i++ {
 				seconds := mainDuration / count
-				addTimed("main", list[i%len(list)].ID, "moderate", seconds)
+				addTimed("main", list[i].ID, "moderate", seconds)
 			}
 		} else if request.WorkoutType == "mixed" {
 			// Reserve meaningful time for one strength movement and one requested cardio mode.
@@ -246,7 +266,7 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 			if strengthBudget < 1 {
 				strengthBudget = 1
 			}
-			addStrengthItem(&sections, &order, strength[0], request.ExperienceLevel, strengthBudget)
+			addStrengthItem(&sections, &order, strength[0], request.ExperienceLevel, request.Goal, intensity, strengthBudget)
 			cardioBudget := mainDuration - strengthBudget
 			if cardioBudget < 1 {
 				cardioBudget = 1
@@ -254,14 +274,17 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 			addTimed("main", cardio[0].ID, intensity, cardioBudget)
 		} else {
 			pool := choosePool(strength, candidates)
-			sets, reps, rest := 3, 10, restSeconds(request.ExperienceLevel)
+			sets, reps, rest := prescriptionTargets(request.ExperienceLevel, request.Goal, intensity)
 			perItem := sets*reps*3 + (sets-1)*rest + 15
-			count := min(4, max(1, mainDuration/perItem))
+			targetCount := min(8, max(1, mainDuration/max(1, perItem)))
+			count := min(len(pool), targetCount)
 			for i := 0; i < count; i++ {
-				addStrengthItem(&sections, &order, pool[i%len(pool)], request.ExperienceLevel, mainDuration/count)
+				addStrengthItem(&sections, &order, pool[i], request.ExperienceLevel, request.Goal, intensity, mainDuration/count)
 			}
 		}
-		addTimed("cooldown", coolList[0].ID, "low", cool)
+		if cool > 0 {
+			addTimed("cooldown", coolList[0].ID, "low", cool)
+		}
 	}
 	sections = mergeSections(sections)
 	total := 0
@@ -276,7 +299,7 @@ func assemble(request GenerateRequest, seed int64, candidates, strength, cardio,
 	available := append([]string{}, request.AvailableEquipment...)
 	return Session{
 		ID: nil, Saved: false, Version: 1, Goal: request.Goal, WorkoutType: request.WorkoutType, Status: "planned",
-		Constraints:            SessionConstraints{DurationMinutes: request.DurationMinutes, Environment: request.Environment, AvailableEquipment: available, UnavailableEquipment: request.UnavailableEquipment, ExperienceLevel: request.ExperienceLevel, Space: space},
+		Constraints:            SessionConstraints{DurationMinutes: request.DurationMinutes, Environment: request.Environment, AvailableEquipment: available, UnavailableEquipment: request.UnavailableEquipment, EquipmentAssumed: equipmentAssumed, ExperienceLevel: request.ExperienceLevel, Space: space},
 		PlannedDurationSeconds: duration, EstimatedDurationSeconds: total, Sections: sections,
 		Warnings: warnings, Generation: Generation{AlgorithmVersion: algorithmVersion, Seed: seed},
 		GenerationPreferences: &GenerationPreferences{
@@ -482,8 +505,64 @@ func (s *Service) AdaptPreview(ctx context.Context, workout Session, changes Con
 	return result, nil, nil
 }
 
-func addStrengthItem(sections *[]Section, order *int, exercise catalog.ExerciseSummary, level string, maxSeconds int) {
-	sets, reps, rest := 3, 10, restSeconds(level)
+func prescriptionTargets(level, goal, intensity string) (sets, reps, rest int) {
+	rest = restSeconds(level)
+	switch NormalizeGoal(goal) {
+	case "strength":
+		sets, reps, rest = 4, 6, rest+30
+	case "hypertrophy":
+		sets, reps = 4, 10
+	case "endurance", "active_recovery":
+		sets, reps, rest = 3, 15, max(30, rest-15)
+	default:
+		sets, reps = 3, 10
+	}
+	switch intensity {
+	case "low":
+		sets = max(2, sets-1)
+		rest += 15
+	case "vigorous":
+		if NormalizeGoal(goal) == "strength" {
+			sets = min(5, sets+1)
+		} else {
+			reps += 2
+		}
+		rest = max(30, rest-10)
+	}
+	return sets, reps, rest
+}
+
+// BuildPrescription computes an adaptive exercise prescription and estimated
+// duration in seconds for either repetition-based or duration-based exercises.
+func BuildPrescription(exercise catalog.ExerciseSummary, level, goal, intensity string, maxSeconds int) (map[string]any, int) {
+	if maxSeconds < 15 {
+		maxSeconds = 60
+	}
+	if exercise.MeasurementType == "duration" {
+		sets := 3
+		hold := 40
+		rest := max(20, restSeconds(level)/2)
+		switch intensity {
+		case "low":
+			sets, hold, rest = 2, 25, rest+10
+		case "vigorous":
+			sets, hold, rest = 4, 55, max(20, rest-10)
+		}
+		if level == "beginner" && hold > 35 {
+			hold = 35
+		}
+		work := sets*hold + (sets-1)*rest
+		for work > maxSeconds && sets > 1 {
+			sets--
+			work = sets*hold + (sets-1)*rest
+		}
+		if work > maxSeconds {
+			hold = max(15, maxSeconds/sets)
+			work = sets*hold + (sets-1)*rest
+		}
+		return map[string]any{"sets": sets, "duration_seconds": hold, "rest_seconds": rest}, work
+	}
+	sets, reps, rest := prescriptionTargets(level, goal, intensity)
 	work := sets*reps*3 + (sets-1)*rest
 	for work > maxSeconds && sets > 1 {
 		sets--
@@ -493,8 +572,13 @@ func addStrengthItem(sections *[]Section, order *int, exercise catalog.ExerciseS
 		reps = max(5, maxSeconds/3)
 		work = sets*reps*3 + (sets-1)*rest
 	}
+	return map[string]any{"sets": sets, "reps": reps, "rest_seconds": rest, "load_kg": nil}, work
+}
+
+func addStrengthItem(sections *[]Section, order *int, exercise catalog.ExerciseSummary, level, goal, intensity string, maxSeconds int) {
+	prescription, work := BuildPrescription(exercise, level, goal, intensity, maxSeconds)
 	*order++
-	item := Item{ItemID: fmt.Sprintf("wi_%03d", *order), ExerciseID: exercise.ID, Order: *order, Prescription: map[string]any{"sets": sets, "reps": reps, "rest_seconds": rest, "load_kg": nil}, EstimatedDurationSeconds: work}
+	item := Item{ItemID: fmt.Sprintf("wi_%03d", *order), ExerciseID: exercise.ID, Order: *order, Prescription: prescription, EstimatedDurationSeconds: work}
 	*sections = appendSectionItem(*sections, "main", item)
 }
 
@@ -563,6 +647,14 @@ func (s *Service) FindAlternatives(ctx context.Context, originalID string, reque
 	if err != nil {
 		return Alternatives{}, err
 	}
+	equipmentList, err := s.catalog.ListEquipment(ctx, "")
+	if err != nil {
+		return Alternatives{}, err
+	}
+	equipmentByID := make(map[string]catalog.Equipment, len(equipmentList))
+	for _, eq := range equipmentList {
+		equipmentByID[eq.ID] = eq
+	}
 	available := makeSet(request.AvailableEquipment)
 	available["bodyweight"] = true
 	for _, id := range request.UnavailableEquipment {
@@ -577,6 +669,12 @@ func (s *Service) FindAlternatives(ctx context.Context, originalID string, reque
 		}
 		if excluded[item.ID] || item.Category != original.Category || !levelAllowed(item.Difficulty, request.ExperienceLevel) || !spaceAllowed(item.MinimumSpace, request.Space) || !environmentAllowed(item.Environments, request.Environment) || !equipmentAllowed(item.RequiredEquipment, available) {
 			continue
+		}
+		if request.MaxDurationSeconds > 0 && request.MaxDurationSeconds < 45 && item.MeasurementType == "repetitions" {
+			_, est := BuildPrescription(item, request.ExperienceLevel, request.Goal, "low", request.MaxDurationSeconds)
+			if est > request.MaxDurationSeconds {
+				continue
+			}
 		}
 		muscle := similarity(original.PrimaryMuscles, item.PrimaryMuscles)
 		pattern := 0.0
@@ -599,7 +697,22 @@ func (s *Service) FindAlternatives(ctx context.Context, originalID string, reque
 		if pattern < 1 {
 			tradeoffs = append(tradeoffs, "Uses a different movement pattern")
 		}
-		candidates = append(candidates, Alternative{ExerciseID: item.ID, Score: score, RequiredEquipment: item.RequiredEquipment, Reason: reason, Tradeoffs: tradeoffs})
+		eqDetails := make([]catalog.Equipment, 0, len(item.RequiredEquipment))
+		for _, eqID := range item.RequiredEquipment {
+			if eq, ok := equipmentByID[eqID]; ok {
+				eqDetails = append(eqDetails, eq)
+			}
+		}
+		candidates = append(candidates, Alternative{
+			ExerciseID:        item.ID,
+			Name:              item.Name,
+			MeasurementType:   item.MeasurementType,
+			Score:             score,
+			RequiredEquipment: item.RequiredEquipment,
+			EquipmentDetails:  eqDetails,
+			Reason:            reason,
+			Tradeoffs:         tradeoffs,
+		})
 	}
 	sort.Slice(candidates, func(i, j int) bool {
 		if ctx.Err() != nil {

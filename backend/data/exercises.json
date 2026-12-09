@@ -1,0 +1,1966 @@
+[
+  {
+    "id": "act_bodyweight_training",
+    "name": "Bodyweight Training Session",
+    "category": "strength",
+    "movement_pattern": "bodyweight",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Structured bodyweight circuit or session building whole-body muscular endurance and movement control.",
+    "secondary_muscles": [
+      "core",
+      "glutes",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Warm up joints and major muscle groups for 3 to 5 minutes.",
+      "Move through controlled bodyweight exercises with steady breathing and rest as needed.",
+      "Stop a set early if form breaks down or sharp discomfort occurs."
+    ],
+    "cautions": [
+      "Progress volume or pace gradually if new to regular training.",
+      "Use low-impact variations if knees or joints feel sensitive."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_cycle_outdoor",
+    "name": "Outdoor Cycling",
+    "category": "cardio",
+    "movement_pattern": "cycling",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "bicycle"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration_distance",
+    "environments": [
+      "outdoor"
+    ],
+    "minimum_space": "unrestricted",
+    "description": "Outdoor aerobic ride over flat or undulating routes to build cardiovascular stamina and lower-body endurance.",
+    "secondary_muscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Check brakes, tire pressure, and chain before riding.",
+      "Adjust saddle height for a slight knee bend at the bottom of the pedal stroke.",
+      "Maintain a steady cadence and signal turns clearly in traffic."
+    ],
+    "cautions": [
+      "Wear a properly fitted helmet and visible clothing, especially on busy or hilly roads.",
+      "Watch for wet pavement, gravel, and potholes in Bandung traffic and climbs."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_cycle_stationary",
+    "name": "Stationary Cycling",
+    "category": "cardio",
+    "movement_pattern": "cycling",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "stationary_bike"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration_distance",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Low-impact indoor cycling session supporting aerobic conditioning and leg endurance at controlled resistance.",
+    "secondary_muscles": [
+      "calves",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Set seat height so your knee stays slightly bent at the lowest pedal point.",
+      "Keep your torso relaxed, core lightly braced, and knees tracking forward.",
+      "Increase resistance gradually and cool down for several minutes at low resistance."
+    ],
+    "cautions": [
+      "Avoid locking knees at full extension or rounding the lower back over the handlebars."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_marching_in_place",
+    "name": "Marching in Place",
+    "category": "cardio",
+    "movement_pattern": "bodyweight",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Accessible low-impact cardio movement to raise heart rate and warm up hips, legs, and arms in tight spaces.",
+    "secondary_muscles": [
+      "core",
+      "glutes",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Stand tall with feet hip-width apart and swing arms naturally.",
+      "Lift one knee at a time to a comfortable height and alternate smoothly.",
+      "Breathe rhythmically and adjust tempo to stay within a conversational effort."
+    ],
+    "cautions": [
+      "Keep a wall or sturdy chair nearby if balance feels unsteady."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_mobility_flow",
+    "name": "Mobility Flow",
+    "category": "mobility",
+    "movement_pattern": "mobility",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Continuous low-intensity movement sequence improving joint range of motion, posture, and warm-up readiness.",
+    "secondary_muscles": [
+      "back",
+      "core",
+      "glutes",
+      "shoulders"
+    ],
+    "instructions": [
+      "Transition smoothly between stretches and controlled joint rotations.",
+      "Coordinate slow nasal or steady breathing with each phase of movement.",
+      "Stay within a pain-free range of motion."
+    ],
+    "cautions": [
+      "Do not force end-range positions or bounce into stretches."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_run_outdoor",
+    "name": "Outdoor Running",
+    "category": "cardio",
+    "movement_pattern": "running",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [],
+    "difficulty": "intermediate",
+    "measurement_type": "duration_distance",
+    "environments": [
+      "outdoor"
+    ],
+    "minimum_space": "unrestricted",
+    "description": "Outdoor endurance run building aerobic capacity, bone load tolerance, and running rhythm.",
+    "secondary_muscles": [
+      "calves",
+      "glutes",
+      "hamstrings",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Warm up with brisk walking and dynamic leg swings before picking up pace.",
+      "Land lightly under your center of mass with a relaxed upper body and arm swing.",
+      "Finish with an easy walk to bring heart rate down gradually."
+    ],
+    "cautions": [
+      "Increase weekly mileage gradually to reduce shin, knee, or Achilles overload.",
+      "Choose well-lit, even surfaces and stay hydrated."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_run_treadmill",
+    "name": "Treadmill Running",
+    "category": "cardio",
+    "movement_pattern": "running",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [
+      "treadmill"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "duration_distance",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Controlled indoor running session on a motorized belt for steady-state aerobic or interval work.",
+    "secondary_muscles": [
+      "calves",
+      "glutes",
+      "hamstrings",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Attach the safety clip to your clothing and step onto the side rails first.",
+      "Start the belt at a walk, build to your target running speed, and stay centered on the belt.",
+      "Slow the belt down before stepping off."
+    ],
+    "cautions": [
+      "Avoid looking down sharply at the console or leaning heavily on the handrails while running."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_strength_training",
+    "name": "Resistance Training Session",
+    "category": "strength",
+    "movement_pattern": "strength_training",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "General resistance-based workout session focused on progressive muscular strength and movement control.",
+    "secondary_muscles": [
+      "back",
+      "chest",
+      "core",
+      "glutes"
+    ],
+    "instructions": [
+      "Select a load that allows clean technique for all planned repetitions.",
+      "Control both the lowering and lifting phases without momentum.",
+      "Rest adequately between sets to maintain quality."
+    ],
+    "cautions": [
+      "Avoid holding your breath continuously during heavy effort; exhale on exertion."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_walk_outdoor",
+    "name": "Outdoor Walking",
+    "category": "cardio",
+    "movement_pattern": "walking",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [],
+    "difficulty": "beginner",
+    "measurement_type": "duration_distance",
+    "environments": [
+      "outdoor"
+    ],
+    "minimum_space": "unrestricted",
+    "description": "Low-impact outdoor walk supporting cardiovascular health, active recovery, and daily movement.",
+    "secondary_muscles": [
+      "calves",
+      "glutes",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Walk tall with eyes forward, shoulders relaxed, and natural arm swing.",
+      "Roll smoothly from heel to toe at a comfortable, brisk pace.",
+      "Adjust route slope and distance to match fitness and recovery needs."
+    ],
+    "cautions": [
+      "Wear supportive footwear and watch for uneven sidewalks or crossings."
+    ],
+    "active": true
+  },
+  {
+    "id": "act_walk_treadmill",
+    "name": "Treadmill Walking",
+    "category": "cardio",
+    "movement_pattern": "walking",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [
+      "treadmill"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration_distance",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Controlled indoor walk with adjustable speed and incline for low-impact cardio or warm-up.",
+    "secondary_muscles": [
+      "calves",
+      "glutes",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Attach the safety clip and start at a slow pace before increasing speed or incline.",
+      "Maintain an upright posture and take natural strides near the middle of the belt.",
+      "Lower incline and speed before stopping."
+    ],
+    "cautions": [
+      "High incline with fast speed can strain calves or lower back if posture leans excessively forward."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_ankle_rock",
+    "name": "Knee-to-Wall Ankle Rock",
+    "category": "mobility",
+    "movement_pattern": "ankle_mobility",
+    "primary_muscles": [
+      "calves"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Targeted ankle dorsiflexion drill to improve calf flexibility and squat/lunge mechanics.",
+    "secondary_muscles": [],
+    "instructions": [
+      "Face a wall in a split stance with the front foot a few inches back and hands on the wall.",
+      "Keep the front heel planted and drive the front knee forward toward the wall.",
+      "Return to start and repeat for set reps before switching sides."
+    ],
+    "cautions": [
+      "Do not let the front heel lift off the floor or the knee collapse inward."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_band_pull_apart",
+    "name": "Band Pull-Apart",
+    "category": "strength",
+    "movement_pattern": "horizontal_pull",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "resistance_band"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Upper-back and rear-shoulder exercise that promotes scapular control and posture.",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "instructions": [
+      "Hold the resistance band with both hands at shoulder height and arms nearly straight.",
+      "Pull the band apart by squeezing the shoulder blades together until hands reach roughly torso width.",
+      "Return slowly to the start without shrugging your shoulders."
+    ],
+    "cautions": [
+      "Avoid arching the lower back or flaring the ribs as you pull the band apart."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_barbell_back_squat",
+    "name": "Barbell Back Squat",
+    "category": "strength",
+    "movement_pattern": "squat",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "barbell",
+      "squat_rack"
+    ],
+    "difficulty": "advanced",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Compound lower-body barbell lift developing quadriceps, glutes, and trunk stability.",
+    "secondary_muscles": [
+      "core",
+      "glutes",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Set safety pins in the rack and position the bar across the upper traps or rear delts.",
+      "Unrack, step back cleanly, brace your core, and sit hips down and back while keeping knees tracking over toes.",
+      "Drive through the mid-foot to stand tall and re-rack carefully."
+    ],
+    "cautions": [
+      "Use safety arms/spotter bars and prioritize depth with a neutral spine over heavy weight."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_barbell_bench_press",
+    "name": "Barbell Bench Press",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "chest"
+    ],
+    "required_equipment": [
+      "barbell",
+      "flat_bench"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Classic upper-body pressing exercise targeting the chest, anterior deltoids, and triceps.",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "instructions": [
+      "Lie on the flat bench with eyes under the bar, feet planted, and shoulder blades retracted.",
+      "Unrack with straight arms, lower the bar under control toward the lower chest, and keep elbows tucked at a moderate angle.",
+      "Press evenly back to lockout without bouncing off the chest."
+    ],
+    "cautions": [
+      "Consider a spotter or safety catches when lifting near maximal effort."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_barbell_deadlift",
+    "name": "Barbell Deadlift",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "required_equipment": [
+      "barbell"
+    ],
+    "difficulty": "advanced",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Full-body hip-hinge lift building posterior-chain strength across the hamstrings, glutes, back, and grip.",
+    "secondary_muscles": [
+      "back",
+      "forearms",
+      "glutes"
+    ],
+    "instructions": [
+      "Stand with mid-foot under the bar, hinge down, grip just outside the knees, and flatten the back.",
+      "Brace your core, take slack out of the bar, and push the floor away until standing tall.",
+      "Hinge hips back first and lower the bar smoothly close to your legs."
+    ],
+    "cautions": [
+      "Stop the set if the lower back rounds or grip fails."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_barbell_row",
+    "name": "Barbell Row",
+    "category": "strength",
+    "movement_pattern": "horizontal_pull",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Bent-over barbell pull strengthening the lats, mid-back, rear shoulders, biceps, and forearms.",
+    "secondary_muscles": [
+      "biceps",
+      "forearms"
+    ],
+    "instructions": [
+      "Hold the barbell with a shoulder-width grip, hinge forward at the hips with a braced core, and keep a slight knee bend.",
+      "Pull the bar toward the lower ribs/upper abdomen while leading with the elbows.",
+      "Lower under control without jerking the torso."
+    ],
+    "cautions": [
+      "Keep the neck neutral and avoid rounding or hyperextending the lower back."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_biceps_curl",
+    "name": "Dumbbell Biceps Curl",
+    "category": "strength",
+    "movement_pattern": "elbow_flexion",
+    "primary_muscles": [
+      "biceps"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Isolation movement for the biceps that also challenges forearm grip and shoulder stability.",
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "instructions": [
+      "Stand tall holding a dumbbell in each hand with arms extended and elbows pinned near your sides.",
+      "Curl the weights upward by flexing the elbows while keeping upper arms stationary.",
+      "Lower slowly to full comfortable extension."
+    ],
+    "cautions": [
+      "Avoid swinging your torso or rocking hips to lift heavier weights."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_bird_dog",
+    "name": "Bird Dog",
+    "category": "strength",
+    "movement_pattern": "anti_rotation",
+    "primary_muscles": [
+      "core"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Quadruped stability exercise building deep core, glute, and lower-back control without spinal twist.",
+    "secondary_muscles": [
+      "back",
+      "glutes"
+    ],
+    "instructions": [
+      "Start on hands and knees with wrists under shoulders and knees under hips.",
+      "Brace your core and slowly extend one arm forward and the opposite leg back.",
+      "Return smoothly to the start and alternate sides."
+    ],
+    "cautions": [
+      "Keep hips level and avoid arching the lower back as the leg extends."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_bodyweight_squat",
+    "name": "Bodyweight Squat",
+    "category": "strength",
+    "movement_pattern": "squat",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Foundational lower-body strength and mobility exercise targeting quads and glutes.",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "instructions": [
+      "Stand with feet roughly shoulder-width apart and toes slightly turned out.",
+      "Push hips back and bend knees to lower until thighs reach at least parallel or a comfortable depth.",
+      "Press through the whole foot to stand back up."
+    ],
+    "cautions": [
+      "Keep knees tracking in line with your toes rather than caving inward."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_cable_chest_fly",
+    "name": "Cable Chest Fly",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "chest"
+    ],
+    "required_equipment": [
+      "cable_machine"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Constant-tension chest movement using cables to emphasize pectoral stretch and contraction.",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "instructions": [
+      "Set both pulleys near chest height, grab the handles, and step forward into a staggered stance.",
+      "With a slight, fixed bend in the elbows, sweep hands forward and together in an arc.",
+      "Open slowly back to a comfortable stretch without overextending the shoulder joint."
+    ],
+    "cautions": [
+      "Use moderate weight and avoid deep, jerky stretching if anterior shoulder discomfort occurs."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_cable_row",
+    "name": "Seated Cable Row",
+    "category": "strength",
+    "movement_pattern": "horizontal_pull",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "cable_machine"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Controlled horizontal pulling exercise for the mid-back, lats, and biceps.",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "instructions": [
+      "Sit with feet braced on the platform, knees softly bent, and torso tall.",
+      "Pull the handle toward your lower ribs while drawing shoulder blades back.",
+      "Extend arms smoothly under control without rounding forward heavily."
+    ],
+    "cautions": [
+      "Avoid leaning far back and yanking the handle with momentum."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_cable_triceps_pressdown",
+    "name": "Cable Triceps Pressdown",
+    "category": "strength",
+    "movement_pattern": "elbow_extension",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "required_equipment": [
+      "cable_machine"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Focused cable exercise isolating the triceps through elbow extension.",
+    "secondary_muscles": [],
+    "instructions": [
+      "Stand facing the high pulley, brace your core, and pin elbows close to your sides.",
+      "Press the attachment downward until elbows are straight without shrugging shoulders.",
+      "Return slowly until forearms reach roughly parallel to the floor or slightly higher."
+    ],
+    "cautions": [
+      "Keep wrists straight and do not let elbows drift far forward or flare wide."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_calf_raise",
+    "name": "Standing Calf Raise",
+    "category": "strength",
+    "movement_pattern": "plantar_flexion",
+    "primary_muscles": [
+      "calves"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Simple lower-leg movement strengthening the gastrocnemius and soleus muscles.",
+    "secondary_muscles": [],
+    "instructions": [
+      "Stand tall with feet hip-width apart and light fingertip support on a wall if needed.",
+      "Push through the balls of your feet to rise onto your toes and pause briefly at the top.",
+      "Lower heels slowly back to the floor."
+    ],
+    "cautions": [
+      "Avoid bouncing rapidly at the bottom; keep movement smooth and controlled."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_cat_cow",
+    "name": "Cat-Cow Mobility",
+    "category": "mobility",
+    "movement_pattern": "spinal_mobility",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "yoga_mat"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Gentle spinal flexion and extension flow on a mat to ease stiffness and warm up the back.",
+    "secondary_muscles": [
+      "core"
+    ],
+    "instructions": [
+      "Start on hands and knees with shoulders over wrists and hips over knees.",
+      "Inhale as you gently drop the belly and lift chest and tailbone slightly (Cow).",
+      "Exhale as you round the spine upward and tuck chin gently (Cat)."
+    ],
+    "cautions": [
+      "Move smoothly within a comfortable range; avoid pinching in the neck or lower back."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dead_bug",
+    "name": "Dead Bug",
+    "category": "strength",
+    "movement_pattern": "anti_extension",
+    "primary_muscles": [
+      "core"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Floor-based anti-extension core exercise training deep abdominal control and limb coordination.",
+    "secondary_muscles": [],
+    "instructions": [
+      "Lie on your back with arms reaching up and knees bent above hips.",
+      "Press your lower back gently into the floor and slowly lower opposite arm and leg.",
+      "Return to start and alternate sides while keeping ribs down."
+    ],
+    "cautions": [
+      "Only lower the leg and arm as far as you can keep your lower back from arching off the floor."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_diamond_push_up",
+    "name": "Close-Grip Push-Up",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Narrow-hand push-up variation placing greater demand on the triceps alongside chest and core.",
+    "secondary_muscles": [
+      "chest",
+      "shoulders"
+    ],
+    "instructions": [
+      "Start in a high plank with hands closer together beneath the chest.",
+      "Brace your core and lower your chest under control while keeping elbows tracking back.",
+      "Press through the palms back to the starting plank."
+    ],
+    "cautions": [
+      "Drop to knees or elevate hands on a bench if wrists or lower back experience strain."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_bench_press",
+    "name": "Dumbbell Bench Press",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "chest"
+    ],
+    "required_equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Beginner-friendly chest press allowing independent arm paths and a natural range of motion.",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "instructions": [
+      "Lie back on the flat bench holding a dumbbell in each hand above the chest with feet planted.",
+      "Lower dumbbells slowly until elbows reach roughly bench level or a comfortable stretch.",
+      "Press smoothly upward without clanking weights together at the top."
+    ],
+    "cautions": [
+      "Keep wrists stacked over elbows and avoid flaring elbows out to 90 degrees."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_deadlift",
+    "name": "Dumbbell Deadlift",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Accessible hip-hinge movement building hamstring, glute, and back strength with dumbbells.",
+    "secondary_muscles": [
+      "back",
+      "glutes"
+    ],
+    "instructions": [
+      "Stand hip-width apart with dumbbells held at your sides or front of thighs.",
+      "Push hips back with a soft knee bend and neutral spine until you feel hamstring tension.",
+      "Drive hips forward to stand tall."
+    ],
+    "cautions": [
+      "Keep weights close to your legs and avoid rounding the upper or lower back."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_fly",
+    "name": "Dumbbell Chest Fly",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "chest"
+    ],
+    "required_equipment": [
+      "dumbbell",
+      "flat_bench"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Chest-focused opening movement on a flat bench using lighter dumbbells for controlled stretch.",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "instructions": [
+      "Lie on a flat bench holding dumbbells above your chest with a soft, fixed bend in the elbows.",
+      "Lower arms wide in a controlled arc until you feel a comfortable stretch across the chest.",
+      "Bring dumbbells back up along the same arc using chest contraction."
+    ],
+    "cautions": [
+      "Use lighter loads than pressing weights and stop before any shoulder joint pinch."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_lunge",
+    "name": "Dumbbell Lunge",
+    "category": "strength",
+    "movement_pattern": "lunge",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Unilateral lower-body exercise building single-leg strength, balance, and quad/glute endurance.",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "instructions": [
+      "Stand tall holding dumbbells comfortably at your sides with core braced.",
+      "Step forward or backward into a lunge so both knees bend toward roughly 90 degrees.",
+      "Push through the front foot to return to standing and switch legs."
+    ],
+    "cautions": [
+      "Take a long enough step so the front knee does not travel excessively past the toes or cave inward."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_row",
+    "name": "Single-Arm Dumbbell Row",
+    "category": "strength",
+    "movement_pattern": "horizontal_pull",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Unilateral rowing exercise strengthening the lat, mid-back, and biceps one side at a time.",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "instructions": [
+      "Support one hand and knee on a bench (or brace one hand on a sturdy surface) with a flat back.",
+      "Row the dumbbell toward your hip while keeping your shoulder relaxed away from your ear.",
+      "Lower slowly to full stretch without twisting the torso."
+    ],
+    "cautions": [
+      "Avoid rotating the spine excessively or jerking the weight at the bottom."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_dumbbell_shoulder_press",
+    "name": "Dumbbell Shoulder Press",
+    "category": "strength",
+    "movement_pattern": "vertical_push",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Overhead pressing exercise targeting the deltoids and triceps while challenging trunk stability.",
+    "secondary_muscles": [
+      "triceps",
+      "core"
+    ],
+    "instructions": [
+      "Stand or sit tall holding dumbbells near shoulder height with core braced.",
+      "Press dumbbells overhead until arms extend without shrugging or arching the lower back.",
+      "Lower slowly back to shoulder height."
+    ],
+    "cautions": [
+      "Keep ribs tucked down rather than leaning back to press heavy dumbbells."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_glute_bridge",
+    "name": "Glute Bridge",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Floor hip-extension movement strengthening the glutes and hamstrings with minimal lower-back load.",
+    "secondary_muscles": [
+      "hamstrings",
+      "core"
+    ],
+    "instructions": [
+      "Lie on your back with knees bent, feet flat hip-width apart, and arms relaxed by your sides.",
+      "Brace your core and drive through your heels to lift hips until shoulders, hips, and knees align.",
+      "Pause briefly and lower hips back down under control."
+    ],
+    "cautions": [
+      "Avoid over-arching the lower back at the top of the bridge."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_goblet_squat",
+    "name": "Goblet Squat",
+    "category": "strength",
+    "movement_pattern": "squat",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "kettlebell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Front-loaded kettlebell squat encouraging an upright torso, depth control, and quad/glute strength.",
+    "secondary_muscles": [
+      "core",
+      "glutes"
+    ],
+    "instructions": [
+      "Hold a kettlebell close to your chest with elbows tucked down.",
+      "Sit your hips down between your knees while keeping chest tall and heels grounded.",
+      "Drive smoothly through the feet to stand."
+    ],
+    "cautions": [
+      "Keep the weight close to your body so it does not pull your chest forward."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_hamstring_mobility",
+    "name": "Supine Hamstring Mobility",
+    "category": "mobility",
+    "movement_pattern": "hamstring_mobility",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "required_equipment": [
+      "yoga_mat"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Gentle lying hamstring stretch on a mat to reduce posterior thigh tightness.",
+    "secondary_muscles": [
+      "calves"
+    ],
+    "instructions": [
+      "Lie on your back on a mat with one knee bent and the other leg raised toward the ceiling.",
+      "Support behind the thigh or calf (or loop a strap/towel) and gently straighten to a mild stretch.",
+      "Breathe steadily for the set duration, then switch sides."
+    ],
+    "cautions": [
+      "Keep the back of the neck and shoulders relaxed and avoid pulling aggressively behind the knee."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_hip_flexor_mobility",
+    "name": "Half-Kneeling Hip Flexor Mobility",
+    "category": "mobility",
+    "movement_pattern": "hip_mobility",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "required_equipment": [
+      "yoga_mat"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Half-kneeling stretch targeting tight front hips from prolonged sitting.",
+    "secondary_muscles": [
+      "quadriceps",
+      "core"
+    ],
+    "instructions": [
+      "Kneel on a mat with one knee down and the opposite foot forward at roughly a 90-degree angle.",
+      "Gently tuck your pelvis under and brace your abs before shifting hips slightly forward.",
+      "Hold with steady breathing, then switch sides."
+    ],
+    "cautions": [
+      "Pad under the kneeling knee and avoid arching the lower back instead of stretching the hip front."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_incline_dumbbell_press",
+    "name": "Incline Dumbbell Press",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "chest"
+    ],
+    "required_equipment": [
+      "adjustable_bench",
+      "dumbbell"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Incline pressing exercise emphasizing the upper chest and front shoulders.",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "instructions": [
+      "Set an adjustable bench to a moderate incline (typically 15 to 30 degrees) and plant feet firmly.",
+      "Press dumbbells up from shoulder/upper-chest level and lower under control.",
+      "Keep shoulder blades back against the pad throughout the set."
+    ],
+    "cautions": [
+      "Set incline angle comfortably to avoid excessive front-shoulder strain."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_inverted_row",
+    "name": "Inverted Row",
+    "category": "strength",
+    "movement_pattern": "horizontal_pull",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "pull_up_bar"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Bodyweight horizontal pull under a bar strengthening the mid-back, lats, and biceps.",
+    "secondary_muscles": [
+      "biceps",
+      "core"
+    ],
+    "instructions": [
+      "Set a sturdy bar at waist-to-hip height, grip slightly wider than shoulder width, and walk feet forward.",
+      "Keep body in a straight line from heels/knees to shoulders and pull chest toward the bar.",
+      "Lower arms fully under control and repeat."
+    ],
+    "cautions": [
+      "Bend knees to make the movement easier and keep hips from sagging."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_kettlebell_swing",
+    "name": "Kettlebell Swing",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "required_equipment": [
+      "kettlebell"
+    ],
+    "difficulty": "advanced",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "outdoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Ballistic hip-hinge movement developing explosive glute and hamstring power plus conditioning.",
+    "secondary_muscles": [
+      "core",
+      "hamstrings",
+      "shoulders"
+    ],
+    "instructions": [
+      "Stand with feet slightly wider than shoulder width and kettlebell a foot in front on the floor.",
+      "Hinge back with a flat spine to grip the handle, hike it slightly back, and snap hips forward to stand tall.",
+      "Let the bell float to chest height with relaxed arms, then hinge back as it descends."
+    ],
+    "cautions": [
+      "Power the swing with a crisp hip snap—not a squat or shoulder lift—and keep lower back braced."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_knee_push_up",
+    "name": "Knee Push-Up",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "chest"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Scalable push-up variation building chest, shoulder, and triceps pushing strength.",
+    "secondary_muscles": [
+      "triceps",
+      "shoulders"
+    ],
+    "instructions": [
+      "Start on hands and knees with hands slightly wider than shoulders and core braced.",
+      "Maintain a straight line from knees to head and lower chest smoothly toward the floor.",
+      "Press back to straight arms without letting hips sag or pike."
+    ],
+    "cautions": [
+      "Place a mat or folded towel under the knees for comfort on hard floors."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_lat_pulldown",
+    "name": "Lat Pulldown",
+    "category": "strength",
+    "movement_pattern": "vertical_pull",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "cable_machine"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Cable vertical pulling exercise targeting the latissimus dorsi, upper back, and biceps.",
+    "secondary_muscles": [
+      "biceps"
+    ],
+    "instructions": [
+      "Adjust thigh pad snugly, grasp the bar slightly wider than shoulder width, and sit tall.",
+      "Pull the bar down toward the upper chest while driving elbows down and back.",
+      "Control the bar back up until arms extend without shrugging out of control."
+    ],
+    "cautions": [
+      "Avoid pulling behind the neck or leaning excessively backward."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_lateral_raise",
+    "name": "Dumbbell Lateral Raise",
+    "category": "strength",
+    "movement_pattern": "shoulder_abduction",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Lateral deltoid isolation exercise helping broaden shoulder width and stability.",
+    "secondary_muscles": [],
+    "instructions": [
+      "Stand tall holding light dumbbells at your sides with a slight bend in the elbows.",
+      "Raise arms out to the sides up to roughly shoulder height while keeping shoulders down.",
+      "Lower slowly back to the start."
+    ],
+    "cautions": [
+      "Choose light weights so you do not shrug traps or swing your torso."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_mountain_climber",
+    "name": "Mountain Climber",
+    "category": "strength",
+    "movement_pattern": "core_stability",
+    "primary_muscles": [
+      "core"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Dynamic plank-based exercise challenging core stability, shoulder endurance, and heart rate.",
+    "secondary_muscles": [
+      "shoulders",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Start in a strong high plank with hands under shoulders and core braced.",
+      "Drive one knee smoothly toward the chest, return it, and alternate with the other leg.",
+      "Keep hips steady and neck neutral throughout the interval."
+    ],
+    "cautions": [
+      "Slow down the pace if hips bounce high or lower back begins to sag."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_plank",
+    "name": "Front Plank",
+    "category": "strength",
+    "movement_pattern": "anti_extension",
+    "primary_muscles": [
+      "core"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Isometric core exercise building abdominal, oblique, and shoulder endurance.",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "instructions": [
+      "Place forearms or hands on the floor with elbows under shoulders and legs extended back.",
+      "Brace your abs and glutes to hold a straight line from head to heels.",
+      "Breathe steadily without holding your breath."
+    ],
+    "cautions": [
+      "End the set when lower back sags or discomfort develops."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_pull_up",
+    "name": "Pull-Up",
+    "category": "strength",
+    "movement_pattern": "vertical_pull",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "pull_up_bar"
+    ],
+    "difficulty": "advanced",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Challenging vertical bodyweight pull developing the lats, upper back, biceps, and grip.",
+    "secondary_muscles": [
+      "biceps",
+      "forearms"
+    ],
+    "instructions": [
+      "Grip a secure pull-up bar slightly wider than shoulder width with palms facing away.",
+      "Engage lats and pull yourself upward until your chin clears the bar without excessive kipping.",
+      "Lower under control until arms are straight."
+    ],
+    "cautions": [
+      "Ensure the bar and doorway/rack are firmly rated for bodyweight."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_push_up",
+    "name": "Push-Up",
+    "category": "strength",
+    "movement_pattern": "horizontal_push",
+    "primary_muscles": [
+      "chest"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Core upper-body pressing exercise for the chest, anterior deltoids, triceps, and trunk.",
+    "secondary_muscles": [
+      "shoulders",
+      "triceps",
+      "core"
+    ],
+    "instructions": [
+      "Start in a high plank with hands slightly wider than shoulders and body in a straight line.",
+      "Lower your chest under control while keeping elbows angled roughly 30 to 45 degrees from your torso.",
+      "Press smoothly back to full arm extension."
+    ],
+    "cautions": [
+      "Keep core braced so hips do not sag toward the floor."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_rdl",
+    "name": "Romanian Deadlift",
+    "category": "strength",
+    "movement_pattern": "hip_hinge",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "required_equipment": [
+      "barbell"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Hip-hinge barbell lift targeting the hamstrings and glutes through a controlled stretch.",
+    "secondary_muscles": [
+      "back",
+      "glutes"
+    ],
+    "instructions": [
+      "Hold a barbell at hip level with feet hip-width apart and a soft bend in the knees.",
+      "Push hips straight back with a flat spine, sliding the bar close to thighs/shins until hamstrings stretch.",
+      "Drive hips forward to stand tall without leaning backward."
+    ],
+    "cautions": [
+      "Stop lowering as soon as your lower back begins to round rather than pushing for extra range."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_reverse_lunge",
+    "name": "Reverse Lunge",
+    "category": "strength",
+    "movement_pattern": "lunge",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Joint-friendly stepping lunge training single-leg stability, quadriceps, and glutes.",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "instructions": [
+      "Stand tall with feet hip-width apart and hands at chest or hips.",
+      "Step one foot back and lower until both knees bend comfortably toward 90 degrees.",
+      "Push through the front heel to return to standing and alternate sides."
+    ],
+    "cautions": [
+      "Keep front shin mostly upright and torso tall without lunging onto a slippery surface."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_shoulder_circles",
+    "name": "Shoulder Circles",
+    "category": "mobility",
+    "movement_pattern": "shoulder_mobility",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Simple shoulder mobility drill to warm up the glenohumeral joint and upper shoulder girdle.",
+    "secondary_muscles": [],
+    "instructions": [
+      "Stand or sit tall with arms relaxed at your sides or extended slightly out.",
+      "Make slow, smooth circular motions forward, then reverse direction.",
+      "Keep breathing relaxed and avoid sharp pinching."
+    ],
+    "cautions": [
+      "Shrink the circle size if you feel catching or discomfort in the shoulder."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_side_plank",
+    "name": "Side Plank",
+    "category": "strength",
+    "movement_pattern": "anti_lateral_flexion",
+    "primary_muscles": [
+      "core"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Lateral core stability exercise strengthening obliques, quadratus lumborum, and shoulder support.",
+    "secondary_muscles": [
+      "shoulders",
+      "glutes"
+    ],
+    "instructions": [
+      "Lie on one side with elbow directly under shoulder and feet stacked (or staggered).",
+      "Lift hips off the floor so head, torso, hips, and feet form a straight line.",
+      "Hold steadily, then switch sides."
+    ],
+    "cautions": [
+      "Drop the bottom knee to the floor for a modified side plank if full hip lift is too taxing."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_step_up",
+    "name": "Step-Up",
+    "category": "strength",
+    "movement_pattern": "single_leg",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Practical single-leg step exercise building quad and glute strength for stairs and hills.",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "instructions": [
+      "Face a sturdy step or low platform and place one whole foot firmly on top.",
+      "Press through the elevated foot to stand tall, then step down under control.",
+      "Complete set reps or alternate legs cleanly."
+    ],
+    "cautions": [
+      "Use a stable, non-slip step and avoid pushing off aggressively with the back foot."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_thoracic_rotation",
+    "name": "Open-Book Thoracic Rotation",
+    "category": "mobility",
+    "movement_pattern": "thoracic_mobility",
+    "primary_muscles": [
+      "back"
+    ],
+    "required_equipment": [
+      "yoga_mat"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Side-lying rotation drill improving mid-back mobility and shoulder opening.",
+    "secondary_muscles": [
+      "shoulders"
+    ],
+    "instructions": [
+      "Lie on your side on a mat with knees bent to roughly 90 degrees and arms extended forward together.",
+      "Rotate your top arm and chest slowly across and open toward the opposite side while keeping knees together.",
+      "Return smoothly to start and repeat before switching sides."
+    ],
+    "cautions": [
+      "Let the rotation come from the mid-back rather than forcing the shoulder to the floor."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_wall_sit",
+    "name": "Wall Sit",
+    "category": "strength",
+    "movement_pattern": "isometric_squat",
+    "primary_muscles": [
+      "quadriceps"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Isometric lower-body hold building quadriceps and glute muscular endurance.",
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "instructions": [
+      "Stand with back against a wall and walk feet out to shoulder width.",
+      "Slide down until thighs are parallel to the floor or at a comfortable angle with shins vertical.",
+      "Keep back flat against the wall and breathe steadily."
+    ],
+    "cautions": [
+      "Start with a higher hip angle and shorter holds if knees feel pressured."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_rowing_machine_interval",
+    "name": "Rowing Machine Steady & Interval Row",
+    "category": "cardio",
+    "movement_pattern": "rowing",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [
+      "rowing_machine"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "duration_distance",
+    "environments": [
+      "gym",
+      "indoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Low-impact full-body cardio movement combining leg drive, core brace, and upper-back pull on a rower.",
+    "secondary_muscles": [
+      "back",
+      "biceps",
+      "core",
+      "glutes",
+      "hamstrings",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Strap feet comfortably over the widest part of the foot and sit with a tall, braced spine.",
+      "Drive legs first, swing torso slightly back, and pull the handle toward lower ribs.",
+      "Extend arms, hinge torso forward, and slide knees up smoothly on the recovery."
+    ],
+    "cautions": [
+      "Avoid rounding the lower back at the catch or yanking the handle before legs extend."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_medicine_ball_slam",
+    "name": "Medicine Ball Overhead Slam",
+    "category": "strength",
+    "movement_pattern": "vertical_push",
+    "primary_muscles": [
+      "core"
+    ],
+    "required_equipment": [
+      "medicine_ball"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "outdoor"
+    ],
+    "minimum_space": "medium",
+    "description": "Dynamic full-body power and core conditioning exercise using a non-bouncing medicine ball.",
+    "secondary_muscles": [
+      "back",
+      "shoulders",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Stand with feet shoulder-width apart and hold the medicine ball at chest/hip height.",
+      "Reach tall overhead without over-arching, then hinge at hips and slam the ball firmly down in front of you.",
+      "Bend knees to pick up the ball with a braced core and reset."
+    ],
+    "cautions": [
+      "Use a slam-rated medicine ball rather than a high-bounce ball that can rebound toward your face."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_farmer_carry_dumbbell",
+    "name": "Dumbbell Farmer's Carry",
+    "category": "strength",
+    "movement_pattern": "carry",
+    "primary_muscles": [
+      "forearms"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "duration",
+    "environments": [
+      "gym",
+      "indoor",
+      "outdoor"
+    ],
+    "minimum_space": "large",
+    "description": "Loaded walk building forearm grip strength, shoulder/trap stability, and core posture.",
+    "secondary_muscles": [
+      "core",
+      "shoulders",
+      "glutes"
+    ],
+    "instructions": [
+      "Pick up a dumbbell in each hand with a firm grip, shoulders back, and core braced.",
+      "Walk smoothly in a straight line with steady, controlled steps.",
+      "Set dumbbells down carefully using a hip hinge at the end of the set."
+    ],
+    "cautions": [
+      "Keep space clear of obstacles and avoid leaning sideways toward one weight."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_outdoor_park_circuit",
+    "name": "Outdoor Park Calisthenics & Jog Circuit",
+    "category": "cardio",
+    "movement_pattern": "bodyweight",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "required_equipment": [
+      "bodyweight"
+    ],
+    "difficulty": "intermediate",
+    "measurement_type": "duration",
+    "environments": [
+      "outdoor"
+    ],
+    "minimum_space": "large",
+    "description": "Open-air conditioning circuit pairing light jogging or brisk movement with bodyweight strength intervals.",
+    "secondary_muscles": [
+      "chest",
+      "core",
+      "glutes",
+      "quadriceps"
+    ],
+    "instructions": [
+      "Warm up with easy walking and mobility drills in an open outdoor space.",
+      "Alternate short blocks of brisk movement with bodyweight squats, push-ups, or lunges.",
+      "Cool down with slow walking and gentle stretching."
+    ],
+    "cautions": [
+      "Check ground traction—especially after rain in Bandung—and pace effort during warm midday sun."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_triceps_overhead_dumbbell_extension",
+    "name": "Dumbbell Overhead Triceps Extension",
+    "category": "strength",
+    "movement_pattern": "elbow_extension",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Overhead extension emphasizing the long head of the triceps with a single dumbbell.",
+    "secondary_muscles": [
+      "core"
+    ],
+    "instructions": [
+      "Sit or stand tall with core braced and hold one dumbbell with both hands overhead.",
+      "Lower the weight behind your head by bending elbows while keeping upper arms close to your head.",
+      "Extend elbows smoothly back to the top without flaring ribs."
+    ],
+    "cautions": [
+      "Use a weight you can control smoothly behind the head without neck strain."
+    ],
+    "active": true
+  },
+  {
+    "id": "ex_wrist_roller_forearm_curl",
+    "name": "Dumbbell Wrist Curl & Extension",
+    "category": "strength",
+    "movement_pattern": "wrist_flexion_extension",
+    "primary_muscles": [
+      "forearms"
+    ],
+    "required_equipment": [
+      "dumbbell"
+    ],
+    "difficulty": "beginner",
+    "measurement_type": "repetitions",
+    "environments": [
+      "gym",
+      "home",
+      "indoor"
+    ],
+    "minimum_space": "small",
+    "description": "Targeted forearm wrist flexors and extensors exercise supporting grip durability and elbow health.",
+    "secondary_muscles": [],
+    "instructions": [
+      "Sit with one forearm resting along a bench or thigh and wrist just past the edge holding a light dumbbell.",
+      "Curl the weight upward through the wrist joint slowly, then lower back down.",
+      "Repeat for set reps and switch arms."
+    ],
+    "cautions": [
+      "Keep loads light and movements slow to avoid irritating forearm tendons."
+    ],
+    "active": true
+  }
+]

@@ -21,6 +21,7 @@ import (
 	"github.com/ambatumove/core/internal/saved"
 	"github.com/ambatumove/core/internal/storage"
 	"github.com/ambatumove/core/internal/tracking"
+	"github.com/ambatumove/core/internal/weeklyplans"
 	"github.com/ambatumove/core/migrations"
 )
 
@@ -49,6 +50,7 @@ func TestP2AuthenticatedRoutesEndToEndAndOwnerIsolation(t *testing.T) {
 	profileSvc := profiles.NewService(db)
 	savedSvc := saved.NewService(db)
 	trackingSvc := tracking.NewService(db)
+	weeklyPlanSvc := weeklyplans.NewService(db, planningSvc, savedSvc)
 	auth, err := identity.NewService(db, []byte("01234567890123456789012345678901"), "ambatumove", "ambatumove-mobile")
 	if err != nil {
 		t.Fatal(err)
@@ -69,7 +71,7 @@ func TestP2AuthenticatedRoutesEndToEndAndOwnerIsolation(t *testing.T) {
 		t.Fatal(err)
 	}
 	coachSvc := coach.NewService(db, routeCoachProvider{}, catalogSvc, profileSvc, savedSvc, coach.ServiceConfig{Enabled: true, Timeout: time.Second, MaxOutputTokens: 128, RateLimitRPM: 10, MaxConcurrent: 1})
-	handler := NewRouter(slog.New(slog.NewTextHandler(io.Discard, nil)), db, Dependencies{Catalog: catalogSvc, Planning: planningSvc, Gyms: gymSvc, Identity: auth, Profiles: profileSvc, Saved: savedSvc, Tracking: trackingSvc, Coach: coachSvc})
+	handler := NewRouter(slog.New(slog.NewTextHandler(io.Discard, nil)), db, Dependencies{Catalog: catalogSvc, Planning: planningSvc, Gyms: gymSvc, Identity: auth, Profiles: profileSvc, Saved: savedSvc, Tracking: trackingSvc, WeeklyPlans: weeklyPlanSvc, Coach: coachSvc})
 	call := func(method, path, body, token string) *httptest.ResponseRecorder {
 		req := httptest.NewRequest(method, path, strings.NewReader(body))
 		if token != "" {
@@ -183,5 +185,54 @@ func TestP2AuthenticatedRoutesEndToEndAndOwnerIsolation(t *testing.T) {
 	}
 	if got := call(http.MethodPost, "/api/v1/coach/chat", `{"message":"Why do I feel my back?","exercise_id":"ex_lat_pulldown","consent_external_processing":true}`, user.AccessToken); got.Code != 200 || !strings.Contains(got.Body.String(), `"provider":"mock"`) {
 		t.Fatalf("coach=%d %s", got.Code, got.Body.String())
+	}
+
+	// Manual workout creation, section customization, and in-place regeneration.
+	manualCreate := call(http.MethodPost, "/api/v1/workouts", `{"goal":"strength","workout_type":"strength","duration_minutes":20,"experience_level":"beginner","environment":"home","sections":[{"type":"main","items":[{"exercise_id":"ex_push_up","prescription":{"sets":3,"reps":10,"rest_seconds":60}}]}]}`, user.AccessToken)
+	if manualCreate.Code != 201 {
+		t.Fatalf("manual workout create=%d %s", manualCreate.Code, manualCreate.Body.String())
+	}
+	var manualCreated struct {
+		Data struct {
+			ID      string `json:"id"`
+			Version int    `json:"version"`
+		} `json:"data"`
+	}
+	if err = json.Unmarshal(manualCreate.Body.Bytes(), &manualCreated); err != nil || manualCreated.Data.ID == "" {
+		t.Fatalf("parse manual workout=%v %s", err, manualCreate.Body.String())
+	}
+	customized := call(http.MethodPatch, "/api/v1/workouts/"+manualCreated.Data.ID, `{"expected_version":1,"sections":[{"type":"main","items":[{"exercise_id":"ex_bodyweight_squat","prescription":{"sets":4,"reps":12,"rest_seconds":60}}]}]}`, user.AccessToken)
+	if customized.Code != 200 || !strings.Contains(customized.Body.String(), `"version":2`) || !strings.Contains(customized.Body.String(), `"ex_bodyweight_squat"`) {
+		t.Fatalf("customize workout=%d %s", customized.Code, customized.Body.String())
+	}
+	regen := call(http.MethodPost, "/api/v1/workouts/generate", `{"goal":"strength","workout_type":"strength","duration_minutes":25,"experience_level":"beginner","environment":"home","save":true,"replace_workout_id":"`+manualCreated.Data.ID+`","expected_version":2,"seed":42}`, user.AccessToken)
+	if regen.Code != 200 || !strings.Contains(regen.Body.String(), `"id":"`+manualCreated.Data.ID+`"`) || !strings.Contains(regen.Body.String(), `"version":3`) {
+		t.Fatalf("in-place regeneration=%d %s", regen.Code, regen.Body.String())
+	}
+
+	// Weekly plan lifecycle: create -> get -> generate day -> mark completed -> delete.
+	wpCreate := call(http.MethodPost, "/api/v1/weekly-plans", `{"name":"Weekday Split","goal":"strength","split":"upper_lower","training_days":["monday","thursday"],"session_duration_minutes":30,"experience_level":"beginner","environment":"home","timezone":"UTC"}`, user.AccessToken)
+	if wpCreate.Code != 201 {
+		t.Fatalf("weekly-plan create=%d %s", wpCreate.Code, wpCreate.Body.String())
+	}
+	var wpEnvelope struct {
+		Data struct {
+			ID string `json:"id"`
+		} `json:"data"`
+	}
+	if err = json.Unmarshal(wpCreate.Body.Bytes(), &wpEnvelope); err != nil || wpEnvelope.Data.ID == "" {
+		t.Fatalf("parse weekly-plan=%v %s", err, wpCreate.Body.String())
+	}
+	if got := call(http.MethodGet, "/api/v1/weekly-plans/"+wpEnvelope.Data.ID+"?week_start=2026-12-07", "", user.AccessToken); got.Code != 200 || !strings.Contains(got.Body.String(), `"planned_sessions":2`) {
+		t.Fatalf("weekly-plan get=%d %s", got.Code, got.Body.String())
+	}
+	if got := call(http.MethodPost, "/api/v1/weekly-plans/"+wpEnvelope.Data.ID+"/sessions/2026-12-07/generate", `{"seed":42}`, user.AccessToken); got.Code != 200 || !strings.Contains(got.Body.String(), `"status":"generated"`) {
+		t.Fatalf("weekly-plan generate day=%d %s", got.Code, got.Body.String())
+	}
+	if got := call(http.MethodPatch, "/api/v1/weekly-plans/"+wpEnvelope.Data.ID+"/sessions/2026-12-07", `{"status":"completed","workout_log_id":"`+manualEnvelope.Data.ID+`"}`, user.AccessToken); got.Code != 200 || !strings.Contains(got.Body.String(), `"status":"completed"`) {
+		t.Fatalf("weekly-plan complete day=%d %s", got.Code, got.Body.String())
+	}
+	if got := call(http.MethodDelete, "/api/v1/weekly-plans/"+wpEnvelope.Data.ID, "", user.AccessToken); got.Code != 204 {
+		t.Fatalf("weekly-plan delete=%d %s", got.Code, got.Body.String())
 	}
 }

@@ -421,3 +421,118 @@ func TestGenerateHonorsAlreadyCancelledContext(t *testing.T) {
 }
 
 func ptrSeed(seed int64) *int64 { return &seed }
+
+func TestGenerateAdaptsToGoalIntensityDurationAndAssumedGym(t *testing.T) {
+	service := newPlanner(t)
+	ctx := context.Background()
+	seed := int64(42)
+
+	// 1. Different goals/intensities produce distinct prescriptions.
+	strengthSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "strength", WorkoutType: "strength", DurationMinutes: 30,
+		ExperienceLevel: "intermediate", Environment: "home", Space: "medium",
+		AvailableEquipment: []string{"dumbbell"}, Intensity: "vigorous", Seed: &seed,
+	})
+	if err != nil {
+		t.Fatalf("strength Generate: %v", err)
+	}
+	enduranceSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "endurance", WorkoutType: "strength", DurationMinutes: 30,
+		ExperienceLevel: "intermediate", Environment: "home", Space: "medium",
+		AvailableEquipment: []string{"dumbbell"}, Intensity: "low", Seed: &seed,
+	})
+	if err != nil {
+		t.Fatalf("endurance Generate: %v", err)
+	}
+	if len(strengthSess.Sections) < 2 || len(enduranceSess.Sections) < 2 {
+		t.Fatalf("expected warmup and main sections")
+	}
+	sPresc := strengthSess.Sections[1].Items[0].Prescription
+	ePresc := enduranceSess.Sections[1].Items[0].Prescription
+	if sPresc["sets"] == ePresc["sets"] && sPresc["reps"] == ePresc["reps"] {
+		t.Fatalf("expected distinct prescriptions for strength+vigorous vs endurance+low, got %v vs %v", sPresc, ePresc)
+	}
+
+	// 2. Duration-based strength exercise receives duration_seconds instead of reps.
+	plankSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "fitness", WorkoutType: "strength", DurationMinutes: 15,
+		ExperienceLevel: "beginner", Environment: "home", Space: "small",
+		FocusMuscles: []string{"core"}, ExcludedExerciseIDs: []string{"ex_bird_dog", "ex_dead_bug"},
+		Seed: &seed,
+	})
+	if err != nil {
+		t.Fatalf("plank Generate: %v", err)
+	}
+	foundDurationItem := false
+	for _, sec := range plankSess.Sections {
+		if sec.Type != "main" {
+			continue
+		}
+		for _, it := range sec.Items {
+			if it.ExerciseID == "ex_plank" || it.ExerciseID == "ex_side_plank" || it.ExerciseID == "ex_mountain_climber" {
+				if it.Prescription["duration_seconds"] == nil || it.Prescription["reps"] != nil {
+					t.Fatalf("duration-based strength item %s has wrong prescription: %+v", it.ExerciseID, it.Prescription)
+				}
+				foundDurationItem = true
+			}
+		}
+	}
+	if !foundDurationItem {
+		t.Fatalf("expected at least one duration-based core exercise in %+v", plankSess.Sections)
+	}
+
+	// 3. Short duration (3 min) succeeds and fits within PlannedDurationSeconds.
+	shortSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "general_fitness", WorkoutType: "strength", DurationMinutes: 3,
+		ExperienceLevel: "beginner", Environment: "home", Space: "small", Seed: &seed,
+	})
+	if err != nil || shortSess.EstimatedDurationSeconds > shortSess.PlannedDurationSeconds {
+		t.Fatalf("short session failed: err=%v est=%d planned=%d", err, shortSess.EstimatedDurationSeconds, shortSess.PlannedDurationSeconds)
+	}
+
+	// 4. Long duration (60 min) scales beyond 4 exercises without duplicating exercise IDs.
+	longSess, _, err := service.Generate(ctx, GenerateRequest{
+		Goal: "hypertrophy", WorkoutType: "strength", DurationMinutes: 60,
+		ExperienceLevel: "intermediate", Environment: "gym", Space: "large",
+		EquipmentSource: "assumed_common_gym", Seed: &seed,
+	})
+	if err != nil {
+		t.Fatalf("long session failed: %v", err)
+	}
+	if !longSess.Constraints.EquipmentAssumed {
+		t.Fatalf("expected EquipmentAssumed=true for assumed_common_gym")
+	}
+	seen := map[string]bool{}
+	mainCount := 0
+	for _, sec := range longSess.Sections {
+		if sec.Type != "main" {
+			continue
+		}
+		mainCount = len(sec.Items)
+		for _, it := range sec.Items {
+			if seen[it.ExerciseID] {
+				t.Fatalf("duplicate exercise %s in main section", it.ExerciseID)
+			}
+			seen[it.ExerciseID] = true
+		}
+	}
+	if mainCount <= 4 {
+		t.Fatalf("expected >4 main exercises for 60m session, got %d", mainCount)
+	}
+
+	// 5. FindAlternatives returns name, measurement_type, and equipment_details.
+	alts, err := service.FindAlternatives(ctx, "ex_dumbbell_bench_press", AlternativeRequest{
+		AvailableEquipment: []string{"barbell", "flat_bench", "bodyweight"},
+		ExperienceLevel:    "intermediate",
+		Environment:        "gym",
+		Space:              "medium",
+		Goal:               "strength",
+		MaxResults:         5,
+	})
+	if err != nil || len(alts.Alternatives) == 0 {
+		t.Fatalf("FindAlternatives failed: err=%v alts=%+v", err, alts)
+	}
+	if alts.Alternatives[0].Name == "" || alts.Alternatives[0].MeasurementType == "" {
+		t.Fatalf("expected name and measurement_type on alternative: %+v", alts.Alternatives[0])
+	}
+}
