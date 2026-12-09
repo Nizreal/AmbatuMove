@@ -3,7 +3,12 @@ set -Eeuo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 install_root=${AMBATUMOVE_INSTALL_ROOT:-/mnt/storage/ambatumove-deployment}
+config_file=${AMBATUMOVE_CONFIG_FILE:-$install_root/config/ambatumove.env}
 state_root="$install_root/state"
+gateway_port=$(awk -F= '$1=="GATEWAY_PORT" {value=$2} END {print value}' "$config_file" 2>/dev/null || true)
+gateway_port=${gateway_port:-18081}
+data_dir=$(awk -F= '$1=="DATA_HOST_DIR" {value=$2} END {print value}' "$config_file" 2>/dev/null || true)
+data_dir=${data_dir:-/mnt/storage/ambatumove}
 core_container=${AMBATUMOVE_CORE_CONTAINER:-ambatumove-core-service-1}
 gateway_container=${AMBATUMOVE_GATEWAY_CONTAINER:-ambatumove-gateway-1}
 public_api=${AMBATUMOVE_PUBLIC_API:-https://nizdri.stei.fun}
@@ -25,6 +30,8 @@ Commands:
   deploy <version>            Pull latest git changes and deploy <version> (e.g. v0.1.15)
   rollback [version]          Roll back to previous (or specified) release version
   seed                        Dry-run and import exercises.json & gyms.json into production DB
+  seed-demo [flags]           Create a demo-ready account (workouts, logs, streak, plan, fav gyms)
+  wipe-users [--yes]          Delete all user accounts & activity data (keeps catalog, gyms, keys)
   backup                      Create and verify an online SQLite backup
   keys list                   List all partner API keys
   keys create <group> [scopes]
@@ -54,8 +61,8 @@ cmd_status() {
   docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}" "$core_container" "$gateway_container" 2>/dev/null || true
   echo ""
   echo "=== Local Health ==="
-  curl -fsS "http://127.0.0.1:18081/health" && echo "" || echo "local /health failed"
-  curl -fsS "http://127.0.0.1:18081/ready" && echo "" || echo "local /ready failed"
+  curl -fsS "http://127.0.0.1:$gateway_port/health" && echo "" || echo "local /health failed"
+  curl -fsS "http://127.0.0.1:$gateway_port/ready" && echo "" || echo "local /ready failed"
 }
 
 check_http() {
@@ -166,6 +173,49 @@ cmd_smoke() {
   python3 scripts/smoke-test.py --base "$public_api"
 }
 
+cmd_wipe_users() {
+  local force=${1:-}
+  local db="$data_dir/ambatumove.sqlite"
+  [[ -f $db ]] || { echo "Database not found: $db" >&2; exit 1; }
+  if [[ $force != "--yes" ]]; then
+    read -rp "Type WIPE to delete all user accounts & activity data (keeps exercises, gyms & partner API keys): " confirm
+    [[ $confirm == "WIPE" ]] || { echo "Aborted."; exit 1; }
+  fi
+  echo "Creating safety backup before wipe..."
+  cmd_backup
+  python3 - "$db" <<'PY'
+import sqlite3, sys
+db_path = sys.argv[1]
+tables = [
+    "weekly_plan_sessions", "weekly_plans",
+    "coach_rate_windows", "favorite_gyms",
+    "gym_review_moderation_audit", "gym_reviews",
+    "workout_revisions", "workout_log_corrections",
+    "user_equipment_preset_items", "user_equipment_presets",
+    "idempotency_records", "gym_submissions",
+    "workout_logs", "workout_programs", "workout_sessions",
+    "fitness_profiles", "auth_sessions", "users",
+]
+conn = sqlite3.connect(db_path, timeout=15)
+conn.execute("PRAGMA foreign_keys = OFF;")
+existing = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+deleted_users = 0
+with conn:
+    for t in tables:
+        if t in existing:
+            cur = conn.execute(f"DELETE FROM {t}")
+            if t == "users":
+                deleted_users = cur.rowcount
+conn.close()
+print(f"Wiped user data ({deleted_users} user accounts removed). Exercises, gyms, and partner API keys preserved.")
+PY
+}
+
+cmd_seed_demo() {
+  cd "$repo_root"
+  python3 scripts/seed-demo.py --base "http://127.0.0.1:$gateway_port" "$@"
+}
+
 interactive_menu() {
   while true; do
     echo ""
@@ -179,8 +229,10 @@ interactive_menu() {
     echo "7) List partner API keys"
     echo "8) Create partner API key"
     echo "9) View core-service logs"
+    echo "10) Seed demo-ready user account"
+    echo "11) Wipe all user accounts & activity data"
     echo "0) Exit"
-    read -rp "Choose [0-9]: " choice
+    read -rp "Choose [0-11]: " choice
     case "$choice" in
       1) cmd_status ;;
       2) cmd_demo ;;
@@ -191,6 +243,8 @@ interactive_menu() {
       7) cmd_keys list ;;
       8) read -rp "Partner group name: " g; cmd_keys create "$g" ;;
       9) cmd_logs core 60 ;;
+      10) cmd_seed_demo ;;
+      11) cmd_wipe_users ;;
       0) exit 0 ;;
       *) echo "Invalid option." ;;
     esac
@@ -206,6 +260,8 @@ case "$cmd" in
   deploy) shift; cmd_deploy "$@" ;;
   rollback) shift; cmd_rollback "$@" ;;
   seed) cmd_seed ;;
+  seed-demo) shift; cmd_seed_demo "$@" ;;
+  wipe-users) shift; cmd_wipe_users "$@" ;;
   backup) cmd_backup ;;
   keys) shift; cmd_keys "$@" ;;
   logs) shift; cmd_logs "$@" ;;
