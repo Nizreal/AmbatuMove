@@ -1,3 +1,4 @@
+import { validBarcode } from "../../services/nutrition";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -36,16 +37,17 @@ export default function ProteinBarcodeScanner() {
           keyboardType="number-pad"
           value={manualCode}
           onChangeText={setManualCode}
-          placeholder="Masukkan 8–14 angka"
+          placeholder="Masukkan 12 atau 13 angka"
           placeholderTextColor={colors.muted}
           style={styles.input}
         />
         <Button
           secondary
           title="Gunakan barcode"
+          disabled={!validBarcode(manualCode.replace(/\s/g, ""))}
           onPress={() => {
             const normalized = manualCode.replace(/\s/g, "");
-            if (/^[0-9]{8,14}$/.test(normalized))
+            if (validBarcode(normalized))
               router.dismissTo({
                 pathname: "/protein",
                 params: { barcode: normalized },
@@ -56,7 +58,7 @@ export default function ProteinBarcodeScanner() {
     );
   const applyCode = (value: string) => {
     const normalized = value.replace(/\s/g, "");
-    if (!/^[0-9]{8,14}$/.test(normalized)) return;
+    if (!validBarcode(normalized)) return;
     router.dismissTo({ pathname: "/protein", params: { barcode: normalized } });
   };
   return (
@@ -76,9 +78,11 @@ export default function ProteinBarcodeScanner() {
             style={{ flex: 1 }}
             facing="back"
             barcodeScannerSettings={{
-              barcodeTypes: ["ean13", "ean8", "upc_a", "upc_e"],
+              barcodeTypes: ["ean13", "upc_a"],
             }}
-            onBarcodeScanned={({ data }) => setScanned(data)}
+            onBarcodeScanned={({ data }) => {
+              if (validBarcode(data)) setScanned(data);
+            }}
           />
         </View>
       )}
@@ -105,7 +109,7 @@ export default function ProteinBarcodeScanner() {
               keyboardType="number-pad"
               value={manualCode}
               onChangeText={setManualCode}
-              placeholder="8–14 angka"
+              placeholder="12 atau 13 angka"
               placeholderTextColor={colors.muted}
               style={styles.input}
             />
@@ -113,6 +117,7 @@ export default function ProteinBarcodeScanner() {
           {scanned === "manual" && (
             <Button
               title="Gunakan barcode"
+              disabled={!validBarcode(manualCode.replace(/\s/g, ""))}
               onPress={() => applyCode(manualCode)}
             />
           )}

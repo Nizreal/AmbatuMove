@@ -1,18 +1,9 @@
 import { useEffect, useState } from "react";
 import { Platform, View } from "react-native";
 import { openApplication } from "expo-intent-launcher";
-import {
-  Button,
-  Chips,
-  Input,
-  Notice,
-  Screen,
-  Txt,
-  styles,
-} from "../components/ui";
+import { Button, Chips, Notice, Screen, Txt, styles } from "../components/ui";
 import {
   availableSlots,
-  fitLogin,
   listProfessionals,
   Professional,
 } from "../services/ambatufit";
@@ -47,58 +38,39 @@ function Booking() {
   );
 }
 function Schedule({ doctor }: { doctor: Professional }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [attempt, retry] = useState(0);
   const [error, setError] = useState("");
   const [slots, setSlots] = useState<Awaited<
     ReturnType<typeof availableSlots>
   > | null>(null);
-  async function load() {
-    if (busy) return;
-    setBusy(true);
-    setError("");
-    try {
-      const token = await fitLogin(email, password);
-      setPassword("");
-      setSlots(await availableSlots(doctor.id, token));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Jadwal belum dapat dimuat.");
-    } finally {
-      setBusy(false);
-    }
-  }
+  useEffect(() => {
+    const controller = new AbortController();
+    void availableSlots(doctor.id, controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted) setSlots(value);
+      })
+      .catch((e) => {
+        if (!controller.signal.aborted) setError(e.message);
+      });
+    return () => controller.abort();
+  }, [doctor.id, attempt]);
   return (
     <View style={styles.formSection}>
       <Txt variant="heading">{doctor.display_name}</Txt>
       <Txt variant="label">{names[doctor.specialty] ?? doctor.specialty}</Txt>
       <Txt>{doctor.description}</Txt>
       <Txt variant="heading">Jadwal konsultasi</Txt>
-      {slots === null ? (
-        <>
-          <Txt color={colors.muted}>
-            Masuk ke AmbatuFit untuk melihat jadwal dokter ini.
-          </Txt>
-          <Input
-            label="Email AmbatuFit"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
-          <Input
-            label="Kata sandi AmbatuFit"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-          />
-          <Button
-            title="Lihat jadwal"
-            busy={busy}
-            disabled={!email.trim() || !password}
-            onPress={() => void load()}
-          />
-        </>
+      {error ? (
+        <Button
+          secondary
+          title="Coba muat jadwal lagi"
+          onPress={() => {
+            setError("");
+            retry((n) => n + 1);
+          }}
+        />
+      ) : slots === null ? (
+        <Notice message="Memuat jadwal dari AmbatuFit…" />
       ) : slots.length ? (
         <>
           <Txt variant="small">Waktu lokal perangkat</Txt>
@@ -124,16 +96,16 @@ export default function Professionals() {
   const [filter, setFilter] = useState("doctor");
   const [selected, select] = useState<Professional | null>(null);
   useEffect(() => {
-    let current = true;
-    void listProfessionals()
+    const controller = new AbortController();
+    void listProfessionals(controller.signal)
       .then((list) => {
-        if (current) setItems(list);
+        if (!controller.signal.aborted) setItems(list);
       })
       .catch((e) => {
-        if (current) setError(e.message);
+        if (!controller.signal.aborted) setError(e.message);
       });
     return () => {
-      current = false;
+      controller.abort();
     };
   }, [attempt]);
   const visible = items?.filter((p) => p.specialty === filter);

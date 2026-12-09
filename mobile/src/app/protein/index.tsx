@@ -47,6 +47,7 @@ export default function ProteinTracker() {
   const [grams, setGrams] = useState("");
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
+  const [estimating, setEstimating] = useState(false);
   const [manualEntry, showManualEntry] = useState(false);
   const [adjustingGoal, setAdjustingGoal] = useState(false);
   const [goalInput, setGoalInput] = useState("100");
@@ -110,9 +111,15 @@ export default function ProteinTracker() {
     }
   };
   const addEntry = async () => {
-    const value = Number(grams);
-    if (!name.trim() || !Number.isFinite(value) || value <= 0 || value > 250) {
-      setError("Isi nama makanan dan protein per sajian antara 0,1–250 gram.");
+    const value = Number(grams.replace(",", "."));
+    if (
+      !name.trim() ||
+      !grams.trim() ||
+      !Number.isFinite(value) ||
+      value < 0 ||
+      value > 250
+    ) {
+      setError("Isi nama makanan dan protein per sajian antara 0–250 gram.");
       return;
     }
     const saved = await update({
@@ -138,6 +145,7 @@ export default function ProteinTracker() {
     setFeedback(
       editing ? "Catatan protein diperbarui." : "Asupan protein tersimpan.",
     );
+    setEstimating(false);
     setEditing(null);
     showManualEntry(false);
     setName("");
@@ -204,11 +212,21 @@ export default function ProteinTracker() {
           title="Pindai barcode produk"
           onPress={() => router.push("/protein/scan")}
         />
-        {capturedBarcode ? (
+        {!capturedBarcode && (
+          <Button
+            secondary
+            title={
+              estimating ? "Tutup pencarian" : "Cari makanan tanpa barcode"
+            }
+            onPress={() => setEstimating(!estimating)}
+          />
+        )}
+        {capturedBarcode || estimating ? (
           <ProductLookup
             key={capturedBarcode}
-            barcode={capturedBarcode}
+            barcode={capturedBarcode || undefined}
             onUse={(product, protein) => {
+              showManualEntry(true);
               setName(product);
               setGrams(String(protein));
             }}
@@ -223,7 +241,6 @@ export default function ProteinTracker() {
         )}
         {(manualEntry || !!capturedBarcode) && (
           <>
-            {" "}
             <Input
               label="Nama makanan"
               value={name}
@@ -239,7 +256,7 @@ export default function ProteinTracker() {
             />
             {capturedBarcode ? (
               <Notice
-                message={`Barcode ${capturedBarcode} dipindai. Masukkan jumlah protein dari label kemasan.`}
+                message={`Barcode ${capturedBarcode} dipindai. Periksa nama makanan dan jumlah protein sebelum mencatat.`}
               />
             ) : null}
             <Button

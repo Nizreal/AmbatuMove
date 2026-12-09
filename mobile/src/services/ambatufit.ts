@@ -1,9 +1,4 @@
-import { Platform } from "react-native";
-
-const base =
-  __DEV__ && Platform.OS === "web"
-    ? "/__dev_proxy/ambatufit"
-    : "https://ambatufit.stei.fun/api/v1";
+import { integration, record } from "./integration";
 export type Professional = {
   id: string;
   display_name: string;
@@ -18,34 +13,13 @@ type Slot = {
   is_available: boolean;
 };
 
-async function read(path: string, init?: RequestInit) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
-  try {
-    const response = await fetch(base + path, {
-      ...init,
-      signal: controller.signal,
-    });
-    if ([401, 403].includes(response.status))
-      throw new Error("Masuk dengan akun AmbatuFit Anda untuk melihat jadwal.");
-    if (!response.ok)
-      throw new Error(
-        "AmbatuFit belum dapat diakses (HTTP " + response.status + ").",
-      );
-    return await response.json();
-  } catch (error) {
-    if (error instanceof TypeError || controller.signal.aborted)
-      throw new Error("Koneksi ke AmbatuFit terputus. Silakan coba lagi.");
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-export async function listProfessionals(): Promise<Professional[]> {
-  const data = await read("/professionals");
+export async function listProfessionals(
+  signal?: AbortSignal,
+): Promise<Professional[]> {
+  const data = await integration("/professionals", undefined, signal);
   if (
-    !Array.isArray(data?.items) ||
+    !record(data) ||
+    !Array.isArray(data.items) ||
     !data.items.every(
       (p: Professional) =>
         p &&
@@ -59,28 +33,16 @@ export async function listProfessionals(): Promise<Professional[]> {
     throw new Error("Format direktori AmbatuFit tidak sesuai.");
   return data.items.filter((p: Professional) => p.is_active);
 }
-export async function fitLogin(
-  email: string,
-  password: string,
-): Promise<string> {
-  const data = await read("/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email.trim(), password }),
-  });
-  if (typeof data?.access_token !== "string" || !data.access_token)
-    throw new Error("Sesi AmbatuFit belum tersedia.");
-  return data.access_token;
-}
 export async function availableSlots(
   id: string,
-  token: string,
+  signal?: AbortSignal,
 ): Promise<Slot[]> {
-  const data = await read(
+  const data = await integration(
     "/professionals/" + encodeURIComponent(id) + "/slots",
-    { headers: { Authorization: "Bearer " + token } },
+    undefined,
+    signal,
   );
-  if (!Array.isArray(data?.items))
+  if (!record(data) || !Array.isArray(data.items))
     throw new Error("Format jadwal tidak sesuai.");
   return data.items
     .filter(

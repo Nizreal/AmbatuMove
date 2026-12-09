@@ -1,3 +1,4 @@
+import { HealthGuidance } from "../components/health-guidance";
 import { router } from "expo-router";
 import { View } from "react-native";
 import { Button, Screen, Txt } from "../components/ui";
@@ -29,6 +30,7 @@ export default function Medical() {
       <Txt color={colors.muted}>
         Untuk kondisi darurat, hubungi layanan darurat setempat.
       </Txt>
+      <HealthGuidance />
     </Screen>
   );
 }

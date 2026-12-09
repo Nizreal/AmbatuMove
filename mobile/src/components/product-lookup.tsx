@@ -1,136 +1,172 @@
-import { useState } from "react";
-import { Platform, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { View } from "react-native";
 import { Button, Input, Notice, Txt, styles } from "./ui";
+import { assessPortion, lookupFood } from "../services/nutrition";
+import { IntegrationError, errorMessage } from "../services/integration";
 
-const base =
-  __DEV__ && Platform.OS === "web"
-    ? "/__dev_proxy/ambatunourish"
-    : "https://stb.stei.fun/api/v1";
-async function request(path: string, init: RequestInit) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  try {
-    const response = await fetch(base + path, {
-      ...init,
-      signal: controller.signal,
-    });
-    if (!response.ok)
-      throw new Error(
-        response.status === 401
-          ? "Periksa akun AmbatuNourish Anda."
-          : response.status === 404
-            ? "Barcode belum ada di katalog."
-            : "AmbatuNourish belum tersedia.",
-      );
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
 export function ProductLookup({
   barcode,
   onUse,
 }: {
-  barcode: string;
+  barcode?: string;
   onUse: (name: string, grams: number) => void;
 }) {
-  const [email, setEmail] = useState(""),
-    [password, setPassword] = useState(""),
-    [quantity, setQuantity] = useState("100");
-  const [product, setProduct] = useState<{
-    name: string;
-    unit: string;
-    protein: number;
-  } | null>(null);
-  const [busy, setBusy] = useState(false),
-    [error, setError] = useState("");
-  async function lookup() {
-    if (busy) return;
-    setBusy(true);
+  const [query, setQuery] = useState("");
+  const [submitted, submitQuery] = useState("");
+  const [attempt, retry] = useState(0);
+  const [food, setFood] = useState<Awaited<
+    ReturnType<typeof lookupFood>
+  > | null>(null);
+  const [error, setError] = useState("");
+  const [quantity, setQuantity] = useState("");
+  const [assessment, setAssessment] = useState<number | null>(null);
+  const [assessing, setAssessing] = useState(false);
+  const pending = useRef<AbortController | null>(null);
+  const value = barcode ?? submitted;
+  useEffect(() => {
+    const ctrl = new AbortController();
+    if (value)
+      void lookupFood(value, !!barcode, ctrl.signal)
+        .then((result) => {
+          if (!ctrl.signal.aborted) {
+            setFood(result);
+            setQuantity(String(result.quantity));
+          }
+        })
+        .catch((e) => {
+          if (!ctrl.signal.aborted)
+            setError(
+              e instanceof IntegrationError && e.status === 404
+                ? "Makanan belum ditemukan. Anda dapat mencatat protein secara manual."
+                : errorMessage(e),
+            );
+        });
+    return () => {
+      ctrl.abort();
+      pending.current?.abort();
+    };
+  }, [value, barcode, attempt]);
+  function search() {
+    setFood(null);
     setError("");
-    try {
-      const session = await request("/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password }),
-      });
-      setPassword("");
-      if (typeof session.token !== "string")
-        throw new Error("Sesi AmbatuNourish tidak tersedia.");
-      const p = await request(
-        "/products/barcode/" + encodeURIComponent(barcode),
-        { headers: { Authorization: "Bearer " + session.token } },
-      );
-      if (
-        typeof p.name !== "string" ||
-        !["MASS", "VOLUME"].includes(p.basis) ||
-        p.basisKnown === false ||
-        typeof p.nutrientsPer100?.protein !== "number" ||
-        p.nutrientsPer100.protein < 0
-      )
-        throw new Error(
-          "Data protein atau satuan produk belum lengkap. Gunakan label kemasan.",
-        );
-      const unit = p.basis === "MASS" ? "g" : "ml";
-      setProduct({ name: p.name, unit, protein: p.nutrientsPer100.protein });
-      if (p.serving?.unit === unit && p.serving.quantity > 0)
-        setQuantity(String(p.serving.quantity));
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Produk belum dapat dimuat.");
-    } finally {
-      setBusy(false);
-    }
+    setAssessment(null);
+    submitQuery(query.trim());
+    retry((n) => n + 1);
   }
   const amount = Number(quantity.replace(",", "."));
-  const grams = product ? Math.round(product.protein * amount) / 100 : 0;
+  const valid = Number.isFinite(amount) && amount > 0;
+  const grams = barcode
+    ? assessment
+    : food && valid
+      ? Math.round(food.protein * amount) / 100
+      : null;
+  async function assess() {
+    if (!food || !barcode || !valid || pending.current) return;
+    const ctrl = new AbortController();
+    pending.current = ctrl;
+    setAssessing(true);
+    setError("");
+    try {
+      const result = await assessPortion(
+        barcode,
+        amount,
+        food.unit,
+        ctrl.signal,
+      );
+      if (!ctrl.signal.aborted) setAssessment(result);
+    } catch (e) {
+      if (!ctrl.signal.aborted) setError(errorMessage(e));
+    } finally {
+      pending.current = null;
+      if (!ctrl.signal.aborted) setAssessing(false);
+    }
+  }
   return (
     <View style={styles.formSection}>
-      <Txt variant="label">Barcode {barcode}</Txt>
-      {product ? (
-        <>
-          <Txt variant="heading">{product.name}</Txt>
-          <Txt>
-            {product.protein} g protein per 100 {product.unit}
-          </Txt>
-          <Input
-            label={"Jumlah dikonsumsi (" + product.unit + ")"}
-            value={quantity}
-            keyboardType="decimal-pad"
-            onChangeText={setQuantity}
-          />
-          <Button
-            secondary
-            title={
-              "Gunakan " + (Number.isFinite(grams) ? grams : 0) + " g protein"
-            }
-            disabled={!Number.isFinite(grams) || grams <= 0 || grams > 250}
-            onPress={() => onUse(product.name, grams)}
-          />
-        </>
+      {barcode ? (
+        <Txt variant="label">Barcode {barcode}</Txt>
       ) : (
         <>
           <Input
-            label="Email AmbatuNourish"
-            value={email}
-            autoCapitalize="none"
-            onChangeText={setEmail}
-          />
-          <Input
-            label="Kata sandi AmbatuNourish"
-            value={password}
-            secureTextEntry
-            onChangeText={setPassword}
+            label="Cari estimasi makanan"
+            placeholder="Contoh: mi kocok"
+            value={query}
+            onChangeText={(q) => {
+              setQuery(q);
+              submitQuery("");
+              setFood(null);
+              setAssessment(null);
+              setError("");
+            }}
           />
           <Button
             secondary
-            title="Cari produk di AmbatuNourish"
-            disabled={!email.trim() || !password}
-            busy={busy}
-            onPress={() => void lookup()}
+            title="Cari estimasi"
+            disabled={!query.trim() || (!!value && !food && !error)}
+            onPress={search}
           />
         </>
       )}
-      {error ? <Notice error message={error} /> : null}
+      {value && !food && !error ? (
+        <Notice message="Mencari makanan di AmbatuNourish…" />
+      ) : null}
+      {food ? (
+        <>
+          <Txt variant="heading">{food.name}</Txt>
+          {barcode ? null : (
+            <Txt variant="small">
+              Estimasi berdasarkan rata-rata kategori makanan.
+            </Txt>
+          )}
+          {food.stale ? (
+            <Txt variant="small">
+              Data produk tersimpan di sumber. Periksa label kemasan bila
+              berbeda.
+            </Txt>
+          ) : null}
+          <Txt>
+            {food.protein} g protein per 100 {food.unit}
+          </Txt>
+          <Input
+            label={"Jumlah dikonsumsi (" + food.unit + ")"}
+            keyboardType="decimal-pad"
+            value={quantity}
+            editable={!assessing}
+            onChangeText={(q) => {
+              setQuantity(q);
+              setAssessment(null);
+              setError("");
+            }}
+          />
+          {barcode && grams === null ? (
+            <Button
+              title="Hitung protein porsi"
+              busy={assessing}
+              disabled={!valid}
+              onPress={() => void assess()}
+            />
+          ) : null}
+          {grams !== null && valid ? (
+            <Button
+              secondary
+              title={"Gunakan " + grams + " g protein"}
+              disabled={grams > 250}
+              onPress={() => onUse(food.name, grams)}
+            />
+          ) : null}
+          {grams !== null && grams > 250 ? (
+            <Notice message="Porsi melebihi batas pencatatan 250 g protein." />
+          ) : null}
+        </>
+      ) : null}
+      {error ? (
+        <>
+          <Notice error message={error} />
+          {!food && barcode ? (
+            <Button secondary title="Coba lagi" onPress={search} />
+          ) : null}
+        </>
+      ) : null}
     </View>
   );
 }

@@ -96,16 +96,14 @@ test("development proxy forwards JSON workout preview requests without browser p
   });
 });
 
-test("development proxy maps the AmbatuFit directory to its own upstream", () => {
-  const { requestMock, res } = requestFor(
-    "/__dev_proxy/ambatufit/professionals",
-  );
-  expect(requestMock.mock.calls[0][0].origin).toBe(
-    "https://ambatufit.stei.fun",
-  );
-  expect(JSON.parse(res.end.mock.calls[0][0]).url).toBe(
-    "https://ambatufit.stei.fun/api/v1/professionals",
-  );
+test("partner requests no longer use the development proxy", () => {
+  const request = jest.fn();
+  const proxy = createDevApiProxy(request);
+  for (const service of ["ambatufit", "ambatunourish"])
+    expect(proxy({ url: "/__dev_proxy/" + service + "/products" }, {})).toBe(
+      false,
+    );
+  expect(request).not.toHaveBeenCalled();
 });
 
 test("development proxy preserves API authentication headers", () => {
