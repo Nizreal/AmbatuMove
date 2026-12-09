@@ -19,12 +19,25 @@ for tool in gh docker curl sha256sum tar flock awk seq mktemp chmod chown git fi
   command -v "$tool" >/dev/null || { echo "Required command not found: $tool" >&2; exit 1; }
 done
 docker compose version >/dev/null
+host_arch=$(uname -m)
+case "$host_arch" in
+  aarch64|arm64) target_arch=arm64 ;;
+  x86_64|amd64)  target_arch=amd64 ;;
+  *) echo "Unsupported host architecture: $host_arch" >&2; exit 1 ;;
+esac
+export AMBATUMOVE_PLATFORM="linux/$target_arch"
 [[ $install_root == /* && $config_file == /* ]] || { echo 'Installation and configuration paths must be absolute.' >&2; exit 1; }
-mount_target=$(findmnt -n -o TARGET -T /mnt/storage 2>/dev/null || true)
-[[ $mount_target == /mnt/storage && -d /mnt/storage && -w /mnt/storage ]] || {
-  echo "Persistent /mnt/storage mount is unavailable or not writable (found '${mount_target:-none}'); refusing deployment." >&2
-  exit 1
-}
+if [[ ${AMBATUMOVE_ALLOW_LOCAL_STORAGE:-0} == 1 ]]; then
+  [[ $install_root != *".."* && $config_file != *".."* ]] || { echo 'Installation and configuration paths must not contain ..' >&2; exit 1; }
+  mkdir -p "$install_root"
+  [[ -w "$install_root" ]] || { echo "Install root is not writable: $install_root" >&2; exit 1; }
+else
+  mount_target=$(findmnt -n -o TARGET -T /mnt/storage 2>/dev/null || true)
+  [[ $mount_target == /mnt/storage && -d /mnt/storage && -w /mnt/storage ]] || {
+    echo "Persistent /mnt/storage mount is unavailable or not writable (found '${mount_target:-none}'); refusing deployment." >&2
+    exit 1
+  }
+fi
 
 mkdir -p "$install_root/config" "$release_root" "$downloads_root" "$state_root"
 [[ -f "$config_file" && -s "$config_file" ]] || {
@@ -43,10 +56,13 @@ fi
 
 data_dir=$(awk -F= '$1=="DATA_HOST_DIR" {value=$2} END {print value}' "$config_file")
 data_dir=${data_dir:-/mnt/storage/ambatumove}
-[[ $data_dir == /mnt/storage/* && $data_dir != *".."* ]] || { echo 'DATA_HOST_DIR must be a directory beneath /mnt/storage.' >&2; exit 1; }
-data_parent=$(dirname "$data_dir")
-data_mount=$(findmnt -n -o TARGET -T "$data_parent" 2>/dev/null || true)
-[[ $data_mount == /mnt/storage && -w "$data_parent" ]] || { echo "DATA_HOST_DIR parent is not on the writable /mnt/storage mount: $data_parent" >&2; exit 1; }
+[[ $data_dir == /* && $data_dir != *".."* ]] || { echo 'DATA_HOST_DIR must be an absolute path without ..' >&2; exit 1; }
+if [[ ${AMBATUMOVE_ALLOW_LOCAL_STORAGE:-0} != 1 ]]; then
+  [[ $data_dir == /mnt/storage/* ]] || { echo 'DATA_HOST_DIR must be a directory beneath /mnt/storage.' >&2; exit 1; }
+  data_parent=$(dirname "$data_dir")
+  data_mount=$(findmnt -n -o TARGET -T "$data_parent" 2>/dev/null || true)
+  [[ $data_mount == /mnt/storage && -w "$data_parent" ]] || { echo "DATA_HOST_DIR parent is not on the writable /mnt/storage mount: $data_parent" >&2; exit 1; }
+fi
 mkdir -p "$data_dir"
 [[ -w "$data_dir" ]] || { echo "DATA_HOST_DIR is not writable: $data_dir" >&2; exit 1; }
 export AMBATUMOVE_CONFIG_FILE="$config_file"
@@ -58,7 +74,7 @@ if [[ -z $github_repo ]]; then
 fi
 [[ $github_repo =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo 'Set GH_REPOSITORY=OWNER/REPOSITORY (or configure a GitHub origin).' >&2; exit 1; }
 
-archive="ambatumove-core-$version-linux-arm64.tar.gz"
+archive="ambatumove-core-$version-linux-$target_arch.tar.gz"
 checksum="$archive.sha256"
 download_dir="$downloads_root/$version"
 release_dir="$release_root/$version"
@@ -104,7 +120,7 @@ else
 fi
 
 image="ambatumove-core:$version"
-docker build --platform linux/arm64 --file "$deploy_dir/Dockerfile.runtime" --tag "$image" "$release_dir"
+docker build --platform "$AMBATUMOVE_PLATFORM" --file "$deploy_dir/Dockerfile.runtime" --tag "$image" "$release_dir"
 current=$(cat "$state_root/current-version" 2>/dev/null || true)
 export AMBATUMOVE_IMAGE="$image"
 compose=(docker compose --project-name ambatumove --env-file "$config_file" --file "$deploy_dir/compose.yaml")

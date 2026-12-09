@@ -348,7 +348,12 @@ async function handleSafeWorkoutGuidance(
     return errorResponse(400, "VALIDATION_ERROR", "Invalid JSON body.", requestId);
   }
 
-  const symptom = typeof input.symptom === "string" ? input.symptom.trim() : "";
+  const symptom =
+    typeof input.complaint === "string"
+      ? input.complaint.trim()
+      : typeof input.symptom === "string"
+        ? input.symptom.trim()
+        : "";
   const workoutReq = {
     goal: typeof input.goal === "string" && input.goal ? input.goal : "strength",
     workout_type: typeof input.workout_type === "string" && input.workout_type ? input.workout_type : "strength",
@@ -366,7 +371,7 @@ async function handleSafeWorkoutGuidance(
     fetchJson(`${fitBase}/partner/professionals?specialty=doctor`, "GET", "ambatufit", requestId, env.AMBATUFIT_API_KEY),
     fetchJson(`${moveBase}/workouts/generate`, "POST", "ambatumove", requestId, undefined, workoutReq),
     symptom
-      ? fetchJson(`${fitBase}/partner/injury-check`, "POST", "ambatufit", requestId, env.AMBATUFIT_API_KEY, { symptom, message: symptom })
+      ? fetchJson(`${fitBase}/partner/injury-check`, "POST", "ambatufit", requestId, env.AMBATUFIT_API_KEY, { complaint: symptom })
       : Promise.resolve(null),
   ]);
 

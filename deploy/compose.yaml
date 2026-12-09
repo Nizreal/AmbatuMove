@@ -3,7 +3,7 @@ name: ambatumove
 services:
   core-service:
     image: ${AMBATUMOVE_IMAGE:?Set AMBATUMOVE_IMAGE}
-    platform: linux/arm64
+    platform: ${AMBATUMOVE_PLATFORM:-linux/arm64}
     restart: unless-stopped
     init: true
     env_file: ["${AMBATUMOVE_CONFIG_FILE:-.env}"]
@@ -47,7 +47,7 @@ services:
 
   gateway:
     image: nginx:1.28-alpine
-    platform: linux/arm64
+    platform: ${AMBATUMOVE_PLATFORM:-linux/arm64}
     user: "101:101"
     restart: unless-stopped
     depends_on:

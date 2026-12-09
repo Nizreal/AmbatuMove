@@ -32,29 +32,31 @@ jobs:
           go vet ./...
           go test ./...
 
-      - name: Build and package Linux ARM64 release
+      - name: Build and package Linux ARM64 & AMD64 releases
         working-directory: backend
         env:
           CGO_ENABLED: "0"
           GOOS: linux
-          GOARCH: arm64
         run: |
           VERSION="$GITHUB_REF_NAME"
-          ARCHIVE="ambatumove-core-$VERSION-linux-arm64.tar.gz"
-          mkdir -p ../dist/stage
-          go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o ../dist/stage/server ./cmd/server
-          tar -czf "../dist/$ARCHIVE" -C ../dist/stage server
-          test "$(tar -tzf "../dist/$ARCHIVE")" = "server"
-          (cd ../dist && sha256sum "$ARCHIVE" > "$ARCHIVE.sha256" && sha256sum --check "$ARCHIVE.sha256")
+          for ARCH in arm64 amd64; do
+            ARCHIVE="ambatumove-core-$VERSION-linux-$ARCH.tar.gz"
+            mkdir -p "../dist/stage-$ARCH"
+            GOARCH="$ARCH" go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o "../dist/stage-$ARCH/server" ./cmd/server
+            tar -czf "../dist/$ARCHIVE" -C "../dist/stage-$ARCH" server
+            test "$(tar -tzf "../dist/$ARCHIVE")" = "server"
+            (cd ../dist && sha256sum "$ARCHIVE" > "$ARCHIVE.sha256" && sha256sum --check "$ARCHIVE.sha256")
+          done
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION="$GITHUB_REF_NAME"
-          ARCHIVE="ambatumove-core-$VERSION-linux-arm64.tar.gz"
           gh release create "$VERSION" \
             --title "AmbatuMove $VERSION" \
             --generate-notes \
-            "dist/$ARCHIVE" \
-            "dist/$ARCHIVE.sha256"
+            "dist/ambatumove-core-$VERSION-linux-arm64.tar.gz" \
+            "dist/ambatumove-core-$VERSION-linux-arm64.tar.gz.sha256" \
+            "dist/ambatumove-core-$VERSION-linux-amd64.tar.gz" \
+            "dist/ambatumove-core-$VERSION-linux-amd64.tar.gz.sha256"
