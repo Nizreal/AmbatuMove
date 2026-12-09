@@ -42,7 +42,7 @@ export default function Presets() {
       <Txt variant="title">Preferensi tersimpan</Txt>
       <Txt color={colors.muted}>Simpan kombinasi latihan di perangkat ini. Data tidak dikirim ke AmbatuMove sampai Anda membuat rekomendasi.</Txt>
       <View style={styles.formSection}><Input label="Nama preferensi" value={name} onChangeText={setName} maxLength={60} placeholder="Contoh: latihan pagi di rumah" /><Button title="Simpan kondisi saat ini" onPress={() => void save()} disabled={!ready} /></View>
-      {error && <Notice error message={error} />}
+      {!!error && <Notice error message={error} />}
       {!ready && <Notice message="Memuat preferensi…" />}
       {ready && !items.length && <Notice message="Belum ada preferensi tersimpan. Atur kondisi pada formulir rekomendasi, lalu simpan di sini." />}
       {items.map((item) => <View key={item.id} style={styles.card}><Txt variant="heading">{item.name}</Txt><Txt variant="small" color={colors.muted}>{item.constraints.goal} · {item.constraints.durationMinutes} menit · {item.constraints.environment} · {item.constraints.experience}</Txt><Txt variant="small">Alat: {item.constraints.equipment.join(", ") || "belum dipilih"}</Txt><View style={styles.row}><Button title="Gunakan" onPress={() => { s.setConditions(item.constraints); router.push("/recommendation/form"); }} /><Button secondary title="Hapus" onPress={() => remove(item)} /></View></View>)}

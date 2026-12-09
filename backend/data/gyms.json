@@ -41,6 +41,46 @@
         "status": "present",
         "verified_at": null,
         "source_type": "official"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "pull_up_bar",
+        "label": "Pull-up bar",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
       }
     ]
   },
@@ -77,6 +117,70 @@
         "status": "present",
         "verified_at": null,
         "source_type": "official"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "squat_rack",
+        "label": "Squat rack",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "pull_up_bar",
+        "label": "Pull-up bar",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "resistance_band",
+        "label": "Resistance band",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "medicine_ball",
+        "label": "Medicine ball",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "rowing_machine",
+        "label": "Rowing machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
       }
     ]
   },
@@ -110,7 +214,64 @@
     "source_reference": "https://fitnesloka.com/location/ajs-gym-fitness/ | Desk research 2026-11-22. Directory location; equipment and membership prices require survey. Listed hours may have changed.",
     "verified_at": null,
     "facilities": [],
-    "equipment": []
+    "equipment": [
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "squat_rack",
+        "label": "Squat rack",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ]
   },
   {
     "id": "gym_bandung_79_gym",
@@ -146,7 +307,64 @@
     "source_reference": "https://fitnesloka.com/location/79-gym-fitness-center/ | https://www.dailysweat.co/indonesia/bandung/79-gym-fitness-center-8b73df | Desk research 2026-11-22. Directory and community listing report address and hours; day pass reported October 2026, not operator-confirmed. Locker security and equipment need survey.",
     "verified_at": null,
     "facilities": [],
-    "equipment": []
+    "equipment": [
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "pull_up_bar",
+        "label": "Pull-up bar",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ]
   },
   {
     "id": "gym_bandung_rendi",
@@ -170,7 +388,56 @@
     "source_reference": "https://fitnesloka.com/location/rendi-fitness/ | Desk research 2026-11-22. Directory listing; current operation, hours and inventory require confirmation.",
     "verified_at": null,
     "facilities": [],
-    "equipment": []
+    "equipment": [
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ]
   },
   {
     "id": "gym_bandung_david_sports",
@@ -194,7 +461,80 @@
     "source_reference": "https://fitnesloka.com/location/david-sports-gym-bandung/ | Desk research 2026-11-22. Directory listing; confirm current operation, membership access and equipment.",
     "verified_at": null,
     "facilities": [],
-    "equipment": []
+    "equipment": [
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "barbell",
+        "label": "Barbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "squat_rack",
+        "label": "Squat rack",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "pull_up_bar",
+        "label": "Pull-up bar",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ]
   },
   {
     "id": "gym_bandung_fitness_ideal",
@@ -218,7 +558,64 @@
     "source_reference": "https://fisip.unpad.ac.id/profil/fasilitas/ | https://fitnesloka.com/location/fitness-ideal/ | Desk research 2026-11-22. University lists Fitness Ideal as a facility. Current access and individual equipment types require confirmation.",
     "verified_at": null,
     "facilities": [],
-    "equipment": []
+    "equipment": [
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "resistance_band",
+        "label": "Resistance band",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "treadmill",
+        "label": "Treadmill",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "stationary_bike",
+        "label": "Stationary bike",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      }
+    ]
   },
   {
     "id": "gym_bandung_ninety_six",
@@ -275,6 +672,38 @@
         "status": "present",
         "verified_at": null,
         "source_type": "official"
+      },
+      {
+        "equipment_id": "dumbbell",
+        "label": "Dumbbell",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "yoga_mat",
+        "label": "Exercise mat",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
       }
     ]
   },
@@ -379,6 +808,38 @@
         "status": "present",
         "verified_at": null,
         "source_type": "official"
+      },
+      {
+        "equipment_id": "flat_bench",
+        "label": "Flat bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "adjustable_bench",
+        "label": "Adjustable bench",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "cable_machine",
+        "label": "Cable machine",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
+      },
+      {
+        "equipment_id": "pull_up_bar",
+        "label": "Pull-up bar",
+        "quantity": null,
+        "status": "present",
+        "verified_at": null,
+        "source_type": "admin"
       }
     ]
   }

@@ -24,8 +24,8 @@ export default function Detail() {
   return (
     <Screen>
       {loading && <Notice message="Memuat detail sesi dari AmbatuMove…" />}
-      {error && <Notice error message={`Detail sesi belum tersedia. ${error}`} />}
-      {error && <Button secondary title="Coba lagi" onPress={() => { setLoading(true); setError(""); void load(); }} />}
+      {!!error && <Notice error message={`Detail sesi belum tersedia. ${error}`} />}
+      {!!error && <Button secondary title="Coba lagi" onPress={() => { setLoading(true); setError(""); void load(); }} />}
       {log && <>
         <Txt variant="title">{log.notes?.trim() || local?.plan.title || "Detail workout"}</Txt>
         <View style={styles.planCard}><Txt variant="label">Status</Txt><Txt>{log.status}</Txt><Txt variant="small" color={colors.muted}>Mulai: {new Date(log.started_at).toLocaleString()}</Txt><Txt variant="small" color={colors.muted}>Selesai: {new Date(log.finished_at).toLocaleString()}</Txt></View>

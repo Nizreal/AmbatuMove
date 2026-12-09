@@ -30,8 +30,8 @@ export default function Favorites() {
     <Screen>
       <Txt variant="title">Gerakan favorit</Txt>
       <Txt color={colors.muted}>Disimpan di perangkat untuk akun ini. Informasi gerakan tetap berasal dari katalog AmbatuMove.</Txt>
-      {s.catalogError && <Notice error message={s.catalogError} />}
-      {error && <Notice error message={error} />}
+      {!!s.catalogError && <Notice error message={s.catalogError} />}
+      {!!error && <Notice error message={error} />}
       {s.catalogLoading && <Notice message="Memuat katalog AmbatuMove…" />}
       {!ready && <Notice message="Memuat pilihan favorit…" />}
       {ready && !items.length && !missing.length && <View style={styles.emptyState}><Txt variant="heading">Belum ada favorit</Txt><Txt color={colors.muted}>Simpan gerakan dari katalog agar mudah ditemukan lagi.</Txt><Button title="Buka katalog" onPress={() => router.push("/catalog")} /></View>}

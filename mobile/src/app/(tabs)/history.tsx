@@ -28,8 +28,8 @@ export default function History() {
       <Txt variant="title">Riwayat workout</Txt>
       <Txt color={colors.muted}>Sesi yang disimpan pada akun AmbatuMove.</Txt>
       {s.historyLoading && <Notice message="Memuat riwayat akun…" />}
-      {s.historyError && <Notice error message={`Riwayat belum dapat dimuat. ${s.historyError}`} />}
-      {s.historyError && <Button secondary title="Coba lagi" onPress={() => void s.refreshHistory()} />}
+      {!!s.historyError && <Notice error message={`Riwayat belum dapat dimuat. ${s.historyError}`} />}
+      {!!s.historyError && <Button secondary title="Coba lagi" onPress={() => void s.refreshHistory()} />}
       {s.remoteHistory.length > 0 && <Chips values={["all", "week", "month"] as const} selected={period} names={{ all: "Semua", week: "7 hari", month: "30 hari" }} onSelect={setPeriod} />}
       {!s.historyLoading && !s.historyError && s.remoteHistory.length === 0 && <View style={styles.emptyState}><MaterialCommunityIcons name="calendar-blank-outline" size={32} color={colors.primary} /><Txt variant="heading">Belum ada sesi tersimpan</Txt><Txt color={colors.muted}>Selesaikan workout dan simpan hasil untuk melihatnya di sini.</Txt><Button title="Rencanakan latihan" onPress={() => router.push("/recommendation/form")} /></View>}
       {!s.historyLoading && logs.length === 0 && s.remoteHistory.length > 0 && <Notice message="Tidak ada sesi pada periode ini. Pilih rentang waktu lain." />}

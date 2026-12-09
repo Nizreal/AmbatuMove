@@ -42,6 +42,7 @@ func TestP2AuthenticatedRoutesEndToEndAndOwnerIsolation(t *testing.T) {
 	}
 	catalogSvc := catalog.NewService(db)
 	gymSvc := gyms.NewService(db)
+	planningSvc := planning.NewService(catalogSvc, gymSvc)
 	if err = gymSvc.SeedSyntheticFixtures(ctx); err != nil {
 		t.Fatal(err)
 	}
@@ -68,7 +69,7 @@ func TestP2AuthenticatedRoutesEndToEndAndOwnerIsolation(t *testing.T) {
 		t.Fatal(err)
 	}
 	coachSvc := coach.NewService(db, routeCoachProvider{}, catalogSvc, profileSvc, savedSvc, coach.ServiceConfig{Enabled: true, Timeout: time.Second, MaxOutputTokens: 128, RateLimitRPM: 10, MaxConcurrent: 1})
-	handler := NewRouter(slog.New(slog.NewTextHandler(io.Discard, nil)), db, Dependencies{Catalog: catalogSvc, Gyms: gymSvc, Identity: auth, Profiles: profileSvc, Saved: savedSvc, Tracking: trackingSvc, Coach: coachSvc})
+	handler := NewRouter(slog.New(slog.NewTextHandler(io.Discard, nil)), db, Dependencies{Catalog: catalogSvc, Planning: planningSvc, Gyms: gymSvc, Identity: auth, Profiles: profileSvc, Saved: savedSvc, Tracking: trackingSvc, Coach: coachSvc})
 	call := func(method, path, body, token string) *httptest.ResponseRecorder {
 		req := httptest.NewRequest(method, path, strings.NewReader(body))
 		if token != "" {
@@ -81,6 +82,13 @@ func TestP2AuthenticatedRoutesEndToEndAndOwnerIsolation(t *testing.T) {
 	// Preset is independent of profile and stores an explicitly empty value.
 	if got := call(http.MethodPut, "/api/v1/me/equipment", `{"equipment":["dumbbell","bodyweight","dumbbell"]}`, user.AccessToken); got.Code != 200 || !strings.Contains(got.Body.String(), `"configured":true`) || !strings.Contains(got.Body.String(), `"equipment":["bodyweight","dumbbell"]`) {
 		t.Fatalf("equipment preset=%d %s", got.Code, got.Body.String())
+	}
+	if got := call(http.MethodPut, "/api/v1/me/equipment", `{"equipment":["kettlebell"]}`, user.AccessToken); got.Code != 200 {
+		t.Fatalf("kettlebell preset=%d %s", got.Code, got.Body.String())
+	}
+	gymPlan := call(http.MethodPost, "/api/v1/workouts/generate", `{"goal":"strength","workout_type":"strength","duration_minutes":30,"experience_level":"beginner","environment":"gym","space":"medium","gym_id":"gym_demo_jakarta_001","equipment_source":"gym_inventory","save":false,"seed":42}`, user.AccessToken)
+	if gymPlan.Code != 200 || !strings.Contains(gymPlan.Body.String(), `"cable_machine"`) || !strings.Contains(gymPlan.Body.String(), `"barbell"`) {
+		t.Fatalf("gym_inventory workout should use gym inventory over personal preset: %d %s", gymPlan.Code, gymPlan.Body.String())
 	}
 	if got := call(http.MethodPut, "/api/v1/me/equipment", `{"equipment":[]}`, user.AccessToken); got.Code != 200 || !strings.Contains(got.Body.String(), `"equipment":[]`) {
 		t.Fatalf("empty preset=%d %s", got.Code, got.Body.String())

@@ -60,7 +60,7 @@ export default function Progress() {
     <Screen>
       <View style={{ gap: 4 }}><Txt variant="title">Progres latihan</Txt><Txt color={colors.muted}>Ringkasan dari sesi yang tersimpan di akun Anda.</Txt></View>
       {historyLoading && <Notice message="Memuat aktivitas akun…" />}
-      {historyError && <Notice error message={`Progres belum tersedia. ${historyError}`} />}
+      {!!historyError && <Notice error message={`Progres belum tersedia. ${historyError}`} />}
       <View style={styles.planCard}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", gap: space.md }}>
           <View style={{ flex: 1, gap: 2 }}><Txt variant="small" color={colors.muted}>Sesi selesai · 7 hari</Txt><Txt variant="stat">{weekly}</Txt></View>
@@ -78,7 +78,7 @@ export default function Progress() {
       <View style={styles.formSection}>
         <Txt variant="heading">Saran progresi</Txt>
         {suggestionLoading && <Notice message="Memuat data progresi akun…" />}
-        {suggestionError && <Notice error message={`Saran belum dapat dimuat. ${suggestionError}`} />}
+        {!!suggestionError && <Notice error message={`Saran belum dapat dimuat. ${suggestionError}`} />}
         {!suggestionLoading && !suggestionError && suggestions.length === 0 && <Notice message="Saran progresi muncul setelah tersedia cukup riwayat pada akun Anda." />}
         {suggestions.map((item, index) => <View key={`${String(item.exercise_id)}-${index}`} style={styles.card}><Txt variant="label">{String(item.exercise_id ?? "Gerakan")}</Txt><Txt>{String(item.explanation ?? item.suggestion ?? "Saran tersedia berdasarkan aktivitas akun.")}</Txt></View>)}
       </View>

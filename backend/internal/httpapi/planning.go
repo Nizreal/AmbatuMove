@@ -32,7 +32,8 @@ func registerPlanningRoutes(mux *http.ServeMux, service *planning.Service, auth 
 				WriteError(w, r, 500, "INTERNAL_ERROR", "Fitness preferences could not be loaded.", nil)
 				return
 			}
-			if request.AvailableEquipment == nil {
+			useGymInventory := request.GymID != "" && request.EquipmentSource != "explicit"
+			if request.AvailableEquipment == nil && !useGymInventory {
 				preset, presetErr := profileService.GetEquipmentPreset(r.Context(), principal.UserID)
 				if presetErr != nil {
 					WriteError(w, r, 500, "INTERNAL_ERROR", "Equipment preferences could not be loaded.", nil)
@@ -252,7 +253,7 @@ func applyWorkoutDefaults(request *planning.GenerateRequest, p profiles.Profile)
 	if request.Space == "" {
 		request.Space = p.Space
 	}
-	if request.AvailableEquipment == nil {
+	if request.AvailableEquipment == nil && (request.GymID == "" || request.EquipmentSource == "explicit") {
 		request.AvailableEquipment = append([]string{}, p.Equipment...)
 	}
 	if request.PreferredActivityIDs == nil {

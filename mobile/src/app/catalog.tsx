@@ -188,9 +188,9 @@ export default function Catalog() {
               : "Pilihan dari katalog AmbatuMove dengan fokus dan alat yang sesuai."}
           </Txt>
           {s.catalogLoading && <Notice message="Memuat katalog resmi…" />}
-          {s.catalogError && <Notice error message={s.catalogError} />}
-          {s.catalogError && catalog.length > 0 && <Notice message="Data tersimpan dari sinkronisasi terakhir yang berhasil; daftar ini mungkin belum terbaru." />}
-          {s.catalogError && !s.catalogLoading && (
+          {!!s.catalogError && <Notice error message={s.catalogError} />}
+          {!!s.catalogError && catalog.length > 0 && <Notice message="Data tersimpan dari sinkronisasi terakhir yang berhasil; daftar ini mungkin belum terbaru." />}
+          {!!s.catalogError && !s.catalogLoading && (
             <Button
               secondary
               title="Coba hubungkan ulang"

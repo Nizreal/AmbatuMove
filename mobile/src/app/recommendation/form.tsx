@@ -158,7 +158,7 @@ export default function Form() {
       {s.catalogLoading && (
         <Notice message="Memuat katalog gerakan AmbatuMove…" />
       )}
-      {s.catalogError && <Notice error message={s.catalogError} />}
+      {!!s.catalogError && <Notice error message={s.catalogError} />}
       <View style={styles.formSection}>
         <SectionTitle>Tujuan latihan</SectionTitle>
         <Chips
@@ -222,7 +222,7 @@ export default function Form() {
         <View style={styles.formSection}>
           <SectionTitle>Pilih gym</SectionTitle>
           {s.gymsLoading && <Notice message="Memuat direktori gym…" />}
-          {s.gymsError && <Notice error message={s.gymsError} />}
+          {!!s.gymsError && <Notice error message={s.gymsError} />}
           {!s.gymsLoading && !s.gyms.length && (
             <Button
               secondary
@@ -252,7 +252,7 @@ export default function Form() {
           {!!c.gymId && (
             <>
               {inventoryLoading && <Notice message="Memuat inventaris gym…" />}
-              {inventoryError && (
+              {!!inventoryError && (
                 <Notice
                   error
                   message={`Inventaris gym belum bisa dimuat. ${inventoryError} Pilih alat secara manual.`}
