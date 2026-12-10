@@ -1,8 +1,24 @@
 # AmbatuMove
 
-## Aplikasi mobile
+AmbatuMove adalah platform Health & Wellbeing untuk tugas besar TST dan PWAM. Sistem ini terdiri dari:
+1. **Core Microservice (`backend/`)** — Go + SQLite di belakang Nginx pada STB ARM64 (dengan backup failover VM AMD64).
+2. **Integration Service (`integration/`)** — Cloudflare Worker di luar STB (`https://integration.nizreal.my.id`) untuk orkestrasi lintas kelompok dengan **AmbatuFit** dan **AmbatuNourish**.
+3. **Aplikasi Mobile (`mobile/`)** — Expo / React Native (Android & Web).
 
-Aplikasi Expo Android berada di `mobile/` dan menggunakan API AmbatuMove yang dideploy. Jalankan dari root:
+## Tautan Layanan & Dokumentasi
+
+- **Core API:** https://nizdri.stei.fun/api/v1
+- **Core Swagger UI:** https://nizdri.stei.fun/docs
+- **Core OpenAPI:** [JSON](docs/openapi.json) | [YAML](docs/openapi.yaml) | [Live](https://nizdri.stei.fun/openapi.json)
+- **Integration Service:** https://integration.nizreal.my.id
+- **Integration Swagger UI:** https://integration.nizreal.my.id/docs
+- **Integration Guide (Mobile):** [integration.md](integration.md)
+- **Operasional & Deployment Commands:** [commands.md](commands.md)
+- **Release:** [v0.1.17](https://github.com/Nizreal/AmbatuMove/releases/tag/v0.1.17)
+
+---
+
+## Aplikasi Mobile (`mobile/`)
 
 ```sh
 cd mobile
@@ -10,125 +26,76 @@ npm ci
 npm start
 ```
 
-Pindai QR dengan Expo Go yang mendukung SDK 58, atau jalankan `npm run android` setelah emulator Android aktif. Pada Windows PowerShell gunakan `npm.cmd` bila wrapper skrip diblokir. Untuk web, jalankan `npm run web` dari folder `mobile`; permintaan API development memakai proxy lokal Expo.
+- Pindai QR dengan Expo Go, jalankan `npm run android` untuk emulator Android, atau `npx expo start --web --port 18082` untuk preview web.
+- **Akun Demo:** Anda dapat mendaftar langsung di halaman login, atau memakai akun demo hasil `amctl seed-demo` (`demo@ambatumove.id` / `DemoPass123!`).
+- **Fitur Utama:**
+  - Workout generator & **Weekly Planner** (gym inventory / `assumed_common_gym`, home equipment preset, outdoor cardio).
+  - **83 latihan** berbahasa Indonesia lengkap dengan gambar lokal di `mobile/assets/exercises/` dan **13 gym di Bandung** dengan ulasan & favorit.
+  - Pencatatan latihan manual/otomatis, riwayat, tren mingguan, **workout streak**, dan saran progresi.
+  - **AI Exercise Coach** (`/api/v1/coach/chat`) dengan penyaringan keamanan Bahasa Indonesia & Inggris sebelum meneruskan ke Gemini (memerlukan persetujuan pemrosesan eksternal).
+  - Integrasi mitra melalui `https://integration.nizreal.my.id`: pencarian nutrisi/barcode (**AmbatuNourish**) dan direktori profesional + cek cedera (**AmbatuFit**).
+- Token sesi pada Android disimpan dengan `SecureStore`. Nilai kalori merupakan estimasi berbasis MET dan bukan pengukuran medis.
 
-Belum ada akun demo yang disediakan untuk aplikasi mobile. Pilih **Buat akun** pada halaman login untuk mendaftar ke API, atau masuk menggunakan akun AmbatuMove yang sudah terdaftar. Kata sandi minimal 12 karakter. Kredensial `demo@ambatumove.app` / `Move123!` yang pernah dicantumkan di dokumentasi ini berasal dari versi mock lama dan tidak berlaku untuk API saat ini.
+---
 
-Katalog gerakan, alat, dan gym dimuat dari API. Jumlahnya mengikuti data layanan dan dapat berubah; data katalog yang gagal dimuat tidak diganti dengan mock. Token sesi pada Android disimpan menggunakan SecureStore. Favorit, preset, dan target mingguan disimpan lokal per akun di perangkat.
-
-Kalori workout ditampilkan sebagai estimasi berbasis MET dengan bobot referensi 70 kg, bukan hasil pengukuran medis. Protein tracker saat ini menyimpan catatan lokal; pencarian nutrisi produk melalui barcode belum tersedia. Coach latihan menggunakan endpoint backend `/coach/chat` dan memerlukan login serta persetujuan pemrosesan eksternal untuk pertanyaan umum.
-
-[English](README.en.md) | [PDF](README.pdf) | [Referensi API (PDF)](docs/api-reference.pdf) | [HTML](docs/api-reference.html)
-
-- API: https://nizdri.stei.fun/api/v1
-- Swagger UI: https://nizdri.stei.fun/docs
-- OpenAPI: [YAML](docs/openapi.yaml) / [JSON](docs/openapi.json) / [live](https://nizdri.stei.fun/openapi.json)
-- Release: [v0.1.8](https://github.com/Nizreal/AmbatuMove/releases/tag/v0.1.8)
-
-AmbatuMove merupakan microservice untuk tugas besar TST dan PWAM bertema Health & Wellbeing. Layanan ini menyusun latihan berdasarkan durasi, tingkat pengalaman, peralatan, lokasi, dan target pengguna. Pengguna dapat menyimpan rencana latihan, mencatat aktivitas, serta melihat riwayat latihan. Kelompok lain dapat menggunakan katalog latihan, direktori gym, estimasi kalori, dan pratinjau rencana latihan melalui API.
-
-## Arsitektur dan deployment
+## Arsitektur & Deployment
 
 ```text
-Mobile app / partner service
-    | HTTPS
-Cloudflare Tunnel (host)
-    | localhost:18081
-Nginx gateway (8080)
-    | core-service:8080
-Go core -> SQLite (/data/ambatumove.sqlite)
+Mobile App / Partner Client
+   |---> Core API (HTTPS) ---------> Cloudflare Tunnel ---> Nginx (:18081 -> :8080) ---> Go Core ---> SQLite (/data/ambatumove.sqlite)
+   |                                 [Primary: STB ARM64 | Backup Failover: VM AMD64 via deploy/watchdog-failover.sh]
+   |
+   +---> Integration API (HTTPS) --> Cloudflare Worker (https://integration.nizreal.my.id, di luar STB)
+                                       |--> AmbatuMove Core (https://nizdri.stei.fun/api/v1)
+                                       |--> AmbatuFit (X-API-Key secret)
+                                       +--> AmbatuNourish (X-API-Key secret)
 ```
 
-Backend menggunakan Go dan SQLite. Nginx dan backend berjalan dalam dua container Docker pada STB ARM64. Cloudflare Tunnel berjalan pada host. Aplikasi mobile dan integrasi antarkelompok berjalan di luar STB.
+### Batas Resource Container (`deploy/compose.yaml`)
 
-| Container | Batas CPU | Batas RAM | RAM saat idle |
-|---|---:|---:|---:|
-| Backend | 0,50 | 256 MiB | 8,621 MiB |
-| Nginx | 0,25 | 64 MiB | 7,984 MiB |
+| Container | Batas CPU | Batas RAM | Catatan |
+|---|---:|---:|---|
+| `core-service` (Go + SQLite) | `0.75` | `384 MiB` | `GOMEMLIMIT=256MiB`, `GOMAXPROCS=1` |
+| `gateway` (Nginx Alpine) | `0.25` | `64 MiB` | Reverse proxy + rate limit global |
 
-Pengukuran 22 November 2026 dilakukan pada STB fisik setelah deployment. Port produksi adalah **18081**, mengikuti konfigurasi tunnel yang sudah ada. Data disimpan di `/mnt/storage/ambatumove`, sedangkan release dan konfigurasi deployment berada di `/mnt/storage/ambatumove-deployment`.
+- **Primary STB (ARM64):** Data di `/mnt/storage/ambatumove`, deployment & config di `/mnt/storage/ambatumove-deployment`.
+- **Backup VM (AMD64):** Didukung otomatis oleh `release.yml` (`linux-arm64` + `linux-amd64`), `AMBATUMOVE_ALLOW_LOCAL_STORAGE=1`, dan `deploy/watchdog-failover.sh` (~15–20 detik failover ke `cloudflared` VM saat STB tidak merespons).
 
-## Akses API
+---
 
-Endpoint publik dapat diakses tanpa akun. Kelompok mitra dapat meminta API key secara pribadi kepada tim AmbatuMove. Gunakan header `X-API-Key` untuk akses mitra. Registrasi dan login pengguna menggunakan email dan kata sandi; akses data pribadi menggunakan `Authorization: Bearer <token>`. JWT admin diperlukan untuk moderasi.
+## Fitur Backend & Akses API
 
-| Scope | API |
+### Core Microservice (`/api/v1`)
+- **Workout & Weekly Planner:** Urutan latihan berbasis prinsip NSCA (compound → unilateral → isolation/core), bias kualitas latihan S/A-tier, auto-infer `space` dari `environment`, `assumed_common_gym`, `replace_workout_id`, dan `/weekly-plans/*`.
+- **Tracking & Analytics:** Log manual idempoten (`POST /workout-logs/manual`), koreksi berversi (`PATCH /workout-logs/{log_id}`), tren mingguan + streak (`GET /stats/trends`), dan rekomendasi progresi (`GET /me/progression`).
+- **Autentikasi & Otorisasi:**
+  - **User JWT (`Authorization: Bearer <token>`):** Wajib untuk data privat (`/me`, `/workouts`, `/weekly-plans`, `/workout-logs`, `/coach/chat`).
+  - **Admin JWT (`role=admin`):** Moderasi pengajuan & ulasan gym (`/admin/*`).
+  - **Partner API Key (`X-API-Key`):** Khusus layanan mitra dengan pembatasan scope (`catalog:read`, `gyms:read`, `calories:estimate`, `planner:preview`), dapat dibuat, dirotasi, dan dicabut via `amctl keys`.
+
+| Scope | Endpoint yang Diizinkan |
 |---|---|
 | `catalog:read` | Latihan, peralatan, kelompok otot, kategori |
-| `gyms:read` | Gym, peralatan, fasilitas |
-| `calories:estimate` | Estimasi dan rekomendasi kalori |
-| `planner:preview` | Pratinjau latihan/program, alternatif |
+| `gyms:read` | Direktori gym, peralatan, fasilitas |
+| `calories:estimate` | Estimasi & rekomendasi kalori MET |
+| `planner:preview` | Pratinjau workout/program, alternatif latihan |
 
-Batas bawaan: 60 request/menit per klien atau pengguna per kelompok rute, 120 untuk API key mitra, dan 5 untuk rute autentikasi. Gunakan timeout, cache untuk data referensi, dan backoff saat menerima HTTP 429. Simpan API key di server mitra; hindari menyertakannya di APK atau repository publik. Gunakan data uji sintetis.
+### Integration Service (`https://integration.nizreal.my.id`)
+Berjalan di Cloudflare Workers (di luar STB) dengan encrypted Secrets untuk API key mitra, timeout 10 detik, edge cache 5 menit untuk katalog/barcode, dan fallback terstruktur saat mitra gangguan:
+- `GET /health`, `GET /docs`, `GET /openapi.json`
+- **AmbatuFit Proxy:** `/api/v1/professionals`, `/api/v1/professionals/:id/slots`, `/api/v1/health/recommendations/physical-activity`, `/api/v1/health/injury-check`
+- **AmbatuNourish Proxy:** `/api/v1/nutrition/products/barcode/:barcode`, `/api/v1/nutrition/products/generic-estimate`, `/api/v1/nutrition/assessment/product`
+- **Combined Orchestration:**
+  - `POST /api/v1/combined/post-workout-nutrition` (AmbatuMove MET calories + AmbatuNourish nutrition estimate)
+  - `POST /api/v1/combined/safe-workout-guidance` (AmbatuFit injury triage + doctor referral + AmbatuMove workout preview)
 
-## Contoh penggunaan
+---
 
-```bash
-BASE=https://nizdri.stei.fun
-curl -fsS "$BASE/health"
-curl -fsS "$BASE/api/v1/gyms"
-curl -fsS "$BASE/api/v1/calories/estimate?activity=walking&intensity=moderate&duration_minutes=15&weight_kg=70"
-curl -fsS "$BASE/api/v1/calories/recommendations?target_kcal=200&weight_kg=70&max_duration_minutes=45"
-```
+## Data Referensi & Operasional
 
-```bash
-curl -fsS -X POST "$BASE/api/v1/workouts/generate" \
-  -H 'Content-Type: application/json' \
-  -d '{"goal":"endurance","workout_type":"cardio",
-       "duration_minutes":30,"experience_level":"beginner",
-       "environment":"outdoor","space":"unrestricted",
-       "available_equipment":["bodyweight"],
-       "preferred_activity_ids":["act_walk_outdoor"],"save":false,"seed":42}'
-```
-
-
-Contoh akses mitra:
-
-```bash
-curl -fsS "$BASE/api/v1/gyms" -H "X-API-Key: $PARTNER_KEY"
-```
-
-Pratinjau latihan tidak disimpan. Untuk menyimpan rencana, gunakan JWT dan `save: true`. Respons bisnis umumnya memiliki `data` dan `meta.request_id`; respons daftar dapat menyertakan `meta.pagination`. Gunakan kontrak OpenAPI untuk parameter dan skema lengkap.
-
-## Data awal dan hasil pengujian
-
-Sebanyak 53 latihan, 16 jenis peralatan, 12 kelompok otot, dan 9 gym di Bandung tersedia pada saat pengujian. Data gym berasal dari sumber yang dicatat dan masih berstatus `unverified`. Inventaris yang belum diketahui dibiarkan kosong. Estimasi kalori menggunakan MET dan dapat berbeda dari pengeluaran energi aktual.
-
-Health, readiness, katalog, direktori gym, estimasi kalori, rekomendasi kalori, dan pratinjau latihan telah diuji melalui domain publik. Pengujian sesi pengguna, izin API key, latihan tersimpan, program, pencatatan aktivitas, beban, dan persistensi setelah restart masih perlu dilakukan. Lihat [hasil pengujian](docs/production-verification.md) dan [PDF](docs/production-verification.pdf).
-
-## Pengembangan dan pemeliharaan
-
-- [Panduan backend](backend/README.md) ([English](backend/README.en.md)) untuk konfigurasi lokal dan administrasi.
-- [Runbook STB](docs/performance/AmbatuMove_STB_Deployment_and_Operations_Runbook_v1.1.md) untuk deployment dan pemulihan. Gunakan port produksi 18081 jika contoh dalam runbook memakai 18080.
-- `scripts/release.ps1` atau `scripts/release.sh` membangun binary ARM64 di laptop. Publikasikan tag dan release baru untuk perubahan kode, lalu jalankan `bash deploy/deploy-release.sh deploy VERSION` pada checkout yang sesuai di STB.
-- Data gym, latihan, peralatan, fasilitas, dan MET dapat diekspor atau diimpor melalui CLI. Buat backup terverifikasi dan jalankan dry-run sebelum impor. Cache diperbarui melalui revisi di SQLite.
-
-## Uji API
-
-### Fitur P2 backend yang tersedia di source
-
-Setelah rilis backend yang menyertakan migrasi 0005, API juga menyediakan preset peralatan, pencatatan manual, koreksi log dengan audit/version, riwayat revisi latihan, ulasan gym yang dimoderasi, favorit gym, dan analitik progres mingguan. Fitur privat memerlukan JWT pengguna; API key mitra tidak dapat membaca data pengguna. Ulasan publik hanya menampilkan ulasan yang disetujui. Lihat OpenAPI untuk kontrak. Fitur coach Gemini bersifat opsional dan nonaktif secara default; lihat [panduan operasional coach](docs/ai-coach-operations.md). Jangan menganggap rute P2 sudah ada di layanan produksi sampai versi release baru diterapkan secara manual.
-
-Contoh permintaan privat (ganti token dengan JWT pengguna):
-
-```bash
-curl -fsS -X PUT "$BASE/api/v1/me/equipment" \
-  -H "Authorization: Bearer $ACCESS_TOKEN" -H 'Content-Type: application/json' \
-  -d '{"equipment":["dumbbell","bodyweight"]}'
-curl -fsS -X POST "$BASE/api/v1/workout-logs/manual" \
-  -H "Authorization: Bearer $ACCESS_TOKEN" -H 'Idempotency-Key: manual-demo-001' \
-  -H 'Content-Type: application/json' \
-  -d '{"status":"completed","started_at":"2026-11-21T10:00:00Z","finished_at":"2026-11-21T10:30:00Z","items":[{"exercise_id":"act_walk_outdoor","actual_duration_seconds":1800,"actual_distance_km":2.2}]}'
-```
-
-```bash
-python scripts/smoke-test.py --base https://nizdri.stei.fun
-```
-
-Jalankan pengukuran lokal di STB:
-
-```bash
-python scripts/smoke-test.py --base http://127.0.0.1:18081 --benchmark
-```
-
-Script ini belum dijalankan pada deployment produksi. Opsi `--partner` menguji key dengan seluruh scope; `--demo-email` digunakan untuk akun sintetis. Opsi `--register-demo` dan `--write-demo-workout` membuat data uji. Detail penggunaan tersedia melalui `--help`.
+- **Data Referensi:** **83 latihan** (berbahasa Indonesia), **13 gym di Bandung**, peralatan, fasilitas, kelompok otot, dan profil MET (`backend/data/`).
+- **CI/CD:** `.github/workflows/ci.yml` (test otomatis Go, Mobile, Worker) dan `.github/workflows/release.yml` (rilis binary `linux-arm64` dan `linux-amd64` saat push tag `v*.*.*`).
+- **Helper CLI:**
+  - Windows: `scripts/am.ps1` (`demo`, `test`, `web`, `backend`, `release`, `worker-deploy`, `smoke`)
+  - STB / VM: `scripts/am.sh` / `amctl` (`status`, `demo`, `deploy`, `rollback`, `seed`, `seed-demo`, `wipe-users`, `backup`, `keys`, `logs`)
+- Lihat [commands.md](commands.md) untuk daftar lengkap perintah operasional.

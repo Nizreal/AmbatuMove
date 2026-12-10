@@ -65,7 +65,8 @@ export function openApiSpec(origin: string) {
                 schema: {
                   type: "object",
                   properties: {
-                    symptom: { type: "string", example: "nyeri lutut ringan saat squat" },
+                    complaint: { type: "string", example: "nyeri lutut ringan saat squat" },
+                    symptom: { type: "string", description: "Alias for complaint" },
                     goal: { type: "string", example: "strength" },
                     workout_type: { type: "string", example: "strength" },
                     duration_minutes: { type: "integer", example: 30 },
@@ -168,7 +169,17 @@ export function openApiSpec(origin: string) {
           summary: "Create a consultation booking",
           requestBody: {
             required: true,
-            content: { "application/json": { schema: { type: "object" } } },
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["complaint"],
+                  properties: {
+                    complaint: { type: "string", example: "nyeri lutut ringan setelah lari" },
+                  },
+                },
+              },
+            },
           },
           responses: { "200": { description: "Booking created" } },
         },
@@ -186,7 +197,17 @@ export function openApiSpec(origin: string) {
           summary: "Initial sports injury symptom triage",
           requestBody: {
             required: true,
-            content: { "application/json": { schema: { type: "object" } } },
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["complaint"],
+                  properties: {
+                    complaint: { type: "string", example: "nyeri lutut ringan setelah lari" },
+                  },
+                },
+              },
+            },
           },
           responses: { "200": { description: "Triage result" } },
         },

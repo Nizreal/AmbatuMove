@@ -11,6 +11,44 @@
       "description": "Business API"
     }
   ],
+  "tags": [
+    {
+      "name": "Health & Docs",
+      "description": "Service liveness, readiness, and OpenAPI documentation"
+    },
+    {
+      "name": "Auth & Profile",
+      "description": "Registration, JWT login/refresh/logout, profile, equipment presets, and favorite gyms"
+    },
+    {
+      "name": "Workouts & Weekly Plans",
+      "description": "Workout generation, adaptation, saved sessions, multi-week programs, and weekly plans"
+    },
+    {
+      "name": "Catalog",
+      "description": "Exercises, alternatives, equipment, muscle groups, and categories"
+    },
+    {
+      "name": "Gyms & Reviews",
+      "description": "Bandung gym directory, equipment/facilities, submissions, and public reviews"
+    },
+    {
+      "name": "Calories",
+      "description": "MET activity profiles, calorie estimates, and calorie-target recommendations"
+    },
+    {
+      "name": "Activity & Analytics",
+      "description": "Workout logs, corrections, weekly trends, streaks, and progression suggestions"
+    },
+    {
+      "name": "AI Coach",
+      "description": "Exercise coach chat with safety screening"
+    },
+    {
+      "name": "Admin",
+      "description": "Admin moderation for gym submissions, gym curation, and reviews"
+    }
+  ],
   "components": {
     "securitySchemes": {
       "bearerAuth": {
@@ -2915,7 +2953,7 @@
         "summary": "Get equipment preset",
         "description": "JWT private data. configured=false means missing; configured=true with [] is explicitly empty.",
         "tags": [
-          "P2"
+          "Auth & Profile"
         ],
         "responses": {
           "200": {
@@ -3067,7 +3105,7 @@
         "summary": "Replace equipment preset",
         "description": "JWT private data. Atomic replacement, maximum 32 active equipment IDs; [] clears explicitly.",
         "tags": [
-          "P2"
+          "Auth & Profile"
         ],
         "responses": {
           "200": {
@@ -3229,9 +3267,9 @@
       "post": {
         "operationId": "createManualWorkoutLog",
         "summary": "Create manual activity log",
-        "description": "JWT only. Active canonical exercises and measurement-specific values are validated. Requires idempotency key length 8\u2013128; same replay returns the log and changed replay conflicts. session_id is null.",
+        "description": "JWT only. Active canonical exercises and measurement-specific values are validated. Requires idempotency key length 8–128; same replay returns the log and changed replay conflicts. session_id is null.",
         "tags": [
-          "P2"
+          "Activity & Analytics"
         ],
         "responses": {
           "201": {
@@ -3407,7 +3445,7 @@
         "summary": "Correct workout log",
         "description": "JWT owner only. expected_version is optimistic concurrency; correction plus immutable before/after audit are atomic. Explicit null is rejected.",
         "tags": [
-          "P2"
+          "Activity & Analytics"
         ],
         "responses": {
           "200": {
@@ -3702,6 +3740,9 @@
               "type": "string"
             }
           }
+        ],
+        "tags": [
+          "Activity & Analytics"
         ]
       }
     },
@@ -3709,9 +3750,9 @@
       "get": {
         "operationId": "listLogCorrections",
         "summary": "List log corrections",
-        "description": "JWT owner only. Newest version first; limit 1\u2013100 (default 20), offset 0\u20131,000,000.",
+        "description": "JWT owner only. Newest version first; limit 1–100 (default 20), offset 0–1,000,000.",
         "tags": [
-          "P2"
+          "Activity & Analytics"
         ],
         "responses": {
           "200": {
@@ -3895,9 +3936,9 @@
       "get": {
         "operationId": "listWorkoutRevisions",
         "summary": "List workout revisions",
-        "description": "JWT owner only. Ordered version history; limit 1\u2013100 (default 20), offset 0\u20131,000,000.",
+        "description": "JWT owner only. Ordered version history; limit 1–100 (default 20), offset 0–1,000,000.",
         "tags": [
-          "P2"
+          "Workouts & Weekly Plans"
         ],
         "responses": {
           "200": {
@@ -4081,9 +4122,9 @@
       "get": {
         "operationId": "listApprovedGymReviews",
         "summary": "List approved gym reviews",
-        "description": "Public approved reviews only; limit 1\u2013100, offset 0\u20131,000,000.",
+        "description": "Public approved reviews only; limit 1–100, offset 0–1,000,000.",
         "tags": [
-          "P2"
+          "Gyms & Reviews"
         ],
         "responses": {
           "200": {
@@ -4262,7 +4303,7 @@
         "summary": "Submit gym review",
         "description": "JWT only. One per user/gym; pending reviews do not appear publicly or affect aggregates until approved.",
         "tags": [
-          "P2"
+          "Gyms & Reviews"
         ],
         "responses": {
           "201": {
@@ -4434,9 +4475,9 @@
       "get": {
         "operationId": "listFavoriteGyms",
         "summary": "List favorite gyms",
-        "description": "JWT private data; active gyms only. limit 1\u2013100, offset 0\u20131,000,000.",
+        "description": "JWT private data; active gyms only. limit 1–100, offset 0–1,000,000.",
         "tags": [
-          "P2"
+          "Auth & Profile"
         ],
         "responses": {
           "200": {
@@ -4612,7 +4653,7 @@
         "summary": "Add favorite gym",
         "description": "JWT only; idempotent add, returns 204.",
         "tags": [
-          "P2"
+          "Auth & Profile"
         ],
         "responses": {
           "204": {
@@ -4752,7 +4793,7 @@
         "summary": "Remove favorite gym",
         "description": "JWT only; idempotent remove, returns 204.",
         "tags": [
-          "P2"
+          "Auth & Profile"
         ],
         "responses": {
           "204": {
@@ -4890,9 +4931,9 @@
       "get": {
         "operationId": "listGymReviewQueue",
         "summary": "List gym review queue",
-        "description": "Administrator JWT. status defaults pending (pending/approved/rejected/hidden); limit 1\u2013100, offset 0\u20131,000,000.",
+        "description": "Administrator JWT. status defaults pending (pending/approved/rejected/hidden); limit 1–100, offset 0–1,000,000.",
         "tags": [
-          "P2"
+          "Admin"
         ],
         "responses": {
           "200": {
@@ -5085,7 +5126,7 @@
         "summary": "Moderate gym review",
         "description": "Administrator JWT; approve, reject, or hide with audit reason.",
         "tags": [
-          "P2"
+          "Admin"
         ],
         "responses": {
           "200": {
@@ -5257,9 +5298,9 @@
       "get": {
         "operationId": "getProgression",
         "summary": "Get progression suggestions",
-        "description": "JWT private history. Deterministic suggestions; days 28\u2013365 (default 90), limit 1\u201350 (default 20), at least six observations per exercise.",
+        "description": "JWT private history. Deterministic suggestions; days 28–365 (default 90), limit 1–50 (default 20), at least six observations per exercise.",
         "tags": [
-          "P2"
+          "Activity & Analytics"
         ],
         "responses": {
           "200": {
@@ -5456,7 +5497,7 @@
         "summary": "Get activity trends",
         "description": "Weekly activity totals and workout streak stats (current_streak_days, longest_streak_days) grouped in the requested IANA timezone; days 7-365 (default 90).",
         "tags": [
-          "P2"
+          "Activity & Analytics"
         ],
         "responses": {
           "200": {
@@ -5633,7 +5674,7 @@
         "summary": "Chat with exercise coach",
         "description": "JWT only (partner API keys not accepted). Set consent_external_processing=true to allow Gemini responses; urgent red-flag symptoms (EN/ID) are always handled locally without calling Gemini. Transcripts are not stored. General fitness information, not medical advice.",
         "tags": [
-          "P2"
+          "AI Coach"
         ],
         "responses": {
           "200": {
@@ -5911,6 +5952,9 @@
             "url": "/",
             "description": "Operational endpoints"
           }
+        ],
+        "tags": [
+          "Health & Docs"
         ]
       }
     },
@@ -6044,6 +6088,9 @@
             "url": "/",
             "description": "Operational endpoints"
           }
+        ],
+        "tags": [
+          "Health & Docs"
         ]
       }
     },
@@ -6275,6 +6322,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -6408,6 +6458,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -6586,6 +6639,9 @@
               "type": "string"
             }
           }
+        ],
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -6709,6 +6765,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -6832,6 +6891,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -6955,6 +7017,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Catalog"
         ]
       }
     },
@@ -7132,7 +7197,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/workouts/adapt-preview": {
@@ -7285,7 +7353,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/programs/generate": {
@@ -7464,7 +7535,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/gyms": {
@@ -7688,6 +7762,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Gyms & Reviews"
         ]
       }
     },
@@ -7821,6 +7898,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Gyms & Reviews"
         ]
       }
     },
@@ -7954,6 +8034,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Gyms & Reviews"
         ]
       }
     },
@@ -8087,6 +8170,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Gyms & Reviews"
         ]
       }
     },
@@ -8238,7 +8324,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Gyms & Reviews"
+        ]
       }
     },
     "/gyms/submissions/{submission_id}": {
@@ -8370,6 +8459,9 @@
               "type": "string"
             }
           }
+        ],
+        "tags": [
+          "Gyms & Reviews"
         ]
       }
     },
@@ -8492,7 +8584,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ]
       }
     },
     "/admin/gym-submissions/{submission_id}/review": {
@@ -8634,7 +8729,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ]
       }
     },
     "/admin/gyms/{gym_id}": {
@@ -8776,7 +8874,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Admin"
+        ]
       }
     },
     "/facilities": {
@@ -8899,6 +9000,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Gyms & Reviews"
         ]
       }
     },
@@ -9034,6 +9138,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Calories"
         ]
       }
     },
@@ -9245,6 +9352,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Calories"
         ]
       }
     },
@@ -9380,7 +9490,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Calories"
+        ]
       }
     },
     "/auth/register": {
@@ -9516,7 +9629,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Auth & Profile"
+        ]
       }
     },
     "/auth/login": {
@@ -9652,7 +9768,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Auth & Profile"
+        ]
       }
     },
     "/auth/refresh": {
@@ -9787,7 +9906,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Auth & Profile"
+        ]
       }
     },
     "/auth/logout": {
@@ -9902,7 +10024,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Auth & Profile"
+        ]
       }
     },
     "/me": {
@@ -10024,7 +10149,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Auth & Profile"
+        ]
       }
     },
     "/me/fitness-profile": {
@@ -10146,7 +10274,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Auth & Profile"
+        ]
       },
       "put": {
         "security": [
@@ -10276,7 +10407,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Auth & Profile"
+        ]
       }
     },
     "/workouts": {
@@ -10398,7 +10532,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       },
       "post": {
         "summary": "Save a manually created workout plan",
@@ -10438,7 +10575,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/workouts/{workout_id}": {
@@ -10570,6 +10710,9 @@
               "type": "string"
             }
           }
+        ],
+        "tags": [
+          "Workouts & Weekly Plans"
         ]
       },
       "patch": {
@@ -10710,7 +10853,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       },
       "delete": {
         "security": [
@@ -10833,6 +10979,9 @@
               "type": "string"
             }
           }
+        ],
+        "tags": [
+          "Workouts & Weekly Plans"
         ]
       }
     },
@@ -10995,7 +11144,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/workouts/{workout_id}/items/{item_id}/replace": {
@@ -11165,7 +11317,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/workouts/{workout_id}/complete": {
@@ -11307,7 +11462,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/workout-logs": {
@@ -11429,7 +11587,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Activity & Analytics"
+        ]
       }
     },
     "/stats/summary": {
@@ -11551,7 +11712,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Activity & Analytics"
+        ]
       }
     },
     "/programs": {
@@ -11673,7 +11837,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/programs/{program_id}": {
@@ -11805,6 +11972,9 @@
               "type": "string"
             }
           }
+        ],
+        "tags": [
+          "Workouts & Weekly Plans"
         ]
       },
       "delete": {
@@ -11928,6 +12098,9 @@
               "type": "string"
             }
           }
+        ],
+        "tags": [
+          "Workouts & Weekly Plans"
         ]
       }
     },
@@ -12090,7 +12263,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/programs/{program_id}/schedule": {
@@ -12232,7 +12408,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/openapi.json": {
@@ -12255,7 +12434,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Health & Docs"
+        ]
       }
     },
     "/docs": {
@@ -12277,7 +12459,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Health & Docs"
+        ]
       }
     },
     "/calories/recommendations": {
@@ -12562,6 +12747,9 @@
           {
             "partnerKey": []
           }
+        ],
+        "tags": [
+          "Calories"
         ]
       }
     },
@@ -12604,7 +12792,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       },
       "get": {
         "summary": "List weekly workout plans",
@@ -12645,7 +12836,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/weekly-plans/{plan_id}": {
@@ -12695,7 +12889,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       },
       "patch": {
         "summary": "Update a weekly workout plan",
@@ -12755,7 +12952,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       },
       "delete": {
         "summary": "Delete a weekly workout plan",
@@ -12788,7 +12988,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/weekly-plans/{plan_id}/sessions/{date}/generate": {
@@ -12849,7 +13052,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     },
     "/weekly-plans/{plan_id}/sessions/{date}": {
@@ -12920,7 +13126,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Workouts & Weekly Plans"
+        ]
       }
     }
   }

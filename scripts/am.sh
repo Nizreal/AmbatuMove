@@ -35,7 +35,8 @@ Commands:
   backup                      Create and verify an online SQLite backup
   keys list                   List all partner API keys
   keys create <group> [scopes]
-                              Create a partner API key (default: all 4 partner scopes)
+                              Create a partner API key (default: all 4 scopes)
+                              Valid scopes: catalog:read,gyms:read,calories:estimate,planner:preview
   keys rotate <id>            Rotate an existing partner API key
   keys revoke <id>            Revoke an existing partner API key
   logs [core|gateway] [lines] Show recent container logs (default: core, 60 lines)
@@ -44,8 +45,9 @@ Commands:
 Examples:
   bash scripts/am.sh status
   bash scripts/am.sh demo
-  bash scripts/am.sh deploy v0.1.15
+  bash scripts/am.sh deploy v0.1.17
   bash scripts/am.sh keys create AmbatuFit
+  bash scripts/am.sh keys create AmbatuFit catalog:read,gyms:read
 EOF
 }
 
@@ -139,7 +141,11 @@ cmd_keys() {
       ;;
     create)
       local group=${2:-} scopes=${3:-$default_scopes}
-      [[ -n $group ]] || { echo "Usage: $0 keys create <group> [scopes]" >&2; exit 2; }
+      [[ -n $group ]] || {
+        echo "Usage: $0 keys create <group> [scopes]" >&2
+        echo "Valid scopes: $default_scopes" >&2
+        exit 2
+      }
       docker exec "$core_container" /app/server admin partner-key create --group "$group" --scopes "$scopes"
       ;;
     rotate)
@@ -154,6 +160,7 @@ cmd_keys() {
       ;;
     *)
       echo "Usage: $0 keys {list|create <group> [scopes]|rotate <id>|revoke <id>}" >&2
+      echo "Valid scopes: $default_scopes" >&2
       exit 2
       ;;
   esac
@@ -241,7 +248,12 @@ interactive_menu() {
       5) cmd_seed ;;
       6) cmd_backup ;;
       7) cmd_keys list ;;
-      8) read -rp "Partner group name: " g; cmd_keys create "$g" ;;
+      8)
+        read -rp "Partner group name: " g
+        echo "Available scopes: $default_scopes"
+        read -rp "Scopes (Enter for all 4): " sc
+        cmd_keys create "$g" "${sc:-$default_scopes}"
+        ;;
       9) cmd_logs core 60 ;;
       10) cmd_seed_demo ;;
       11) cmd_wipe_users ;;
