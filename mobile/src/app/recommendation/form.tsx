@@ -254,7 +254,7 @@ export default function Form() {
         />
         <Button
           secondary
-          title="Coach AI"
+          icon="chat-outline" title="Coach AI"
           onPress={() => router.push("/coach")}
         />
       </Screen>
@@ -706,9 +706,6 @@ export default function Form() {
             </View>
           </>
         ) : null}
-        {c.environment === "gym" && !!c.gymId && (
-          <Notice message="Direktori gym berisi data fasilitas yang bisa belum terverifikasi. Periksa alat di lokasi sebelum latihan." />
-        )}
         {current === "Tinjau" ? (
           <View style={styles.formSection}>
             <Txt variant="title">Siap buat rencana?</Txt>
@@ -775,7 +772,7 @@ export default function Form() {
             />
             <Button
               secondary
-              title="Tanya Coach AI"
+              icon="chat-outline" title="Tanya Coach AI"
               onPress={() => router.push("/coach")}
             />
           </View>

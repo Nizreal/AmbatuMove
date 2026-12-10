@@ -91,7 +91,7 @@ export default function Detail() {
         <Notice message={`Perhatian: ${exercise.cautions.join(" · ")}`} />
       )}
       <Txt variant="small">
-        {exercise.measurement === "duration"
+        {exercise.timed
           ? "Target berbasis durasi"
           : "Target berbasis repetisi"}{" "}
         ·{" "}

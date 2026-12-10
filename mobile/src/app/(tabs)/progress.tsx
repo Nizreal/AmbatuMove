@@ -3,64 +3,31 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import {
   Button,
-  Notice,
   Progress as ProgressBar,
   Screen,
   Txt,
   styles,
 } from "../../components/ui";
 import { useStore } from "../../hooks/store";
-import {
-  WorkoutLogRecord,
-  describeApiError,
-  getProgression,
-} from "../../services/ambatumove";
+import { WorkoutHistory } from "../../components/workout-history";
 import { featureStorage } from "../../services/user-features";
 import { colors, space } from "../../theme";
 
-const dayKey = (value: string) => {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-};
-const completed = (log: WorkoutLogRecord) =>
-  log.status.toLowerCase() === "completed";
-const localKey = (date: Date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-function streak(logs: WorkoutLogRecord[], now: number | null) {
-  if (now === null) return 0;
-  const days = new Set(
-    logs
-      .filter(completed)
-      .map((log) => dayKey(log.finished_at || log.started_at))
-      .filter(Boolean),
-  );
-  const cursor = new Date(now);
-  if (!days.has(localKey(cursor))) cursor.setDate(cursor.getDate() - 1);
-  let count = 0;
-  while (days.has(localKey(cursor))) {
-    count += 1;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-  return count;
+function dayKey(date: Date) {
+  return date.toDateString();
 }
 
 export default function Progress() {
-  const { user, remoteHistory, historyLoading, historyError, withAuth } =
-    useStore();
+  const { user, remoteHistory, history, historyLoading, historyError, refreshHistory } = useStore();
   const [weeklyGoal, setWeeklyGoal] = useState(3);
-  const [suggestions, setSuggestions] = useState<Record<string, unknown>[]>([]);
-  const [suggestionError, setSuggestionError] = useState("");
-  const [loadedForUser, setLoadedForUser] = useState<string | null>(null);
-  const suggestionLoading = !!user && loadedForUser !== user;
-  const [now, setNow] = useState<number | null>(null);
-  const withAuthRef = useRef(withAuth);
-  useEffect(() => {
-    withAuthRef.current = withAuth;
-  }, [withAuth]);
+  const [now, setNow] = useState(() => new Date());
+  const refresh = useRef(refreshHistory);
+  useEffect(() => { refresh.current = refreshHistory; }, [refreshHistory]);
   useFocusEffect(
     useCallback(() => {
       let live = true;
+      setNow(new Date());
+      if (user) void refresh.current();
       if (user)
         void featureStorage
           .weeklyGoal(user)
@@ -73,75 +40,49 @@ export default function Progress() {
       };
     }, [user]),
   );
-  useEffect(() => {
-    const id = setTimeout(() => setNow(Date.now()), 0);
-    return () => clearTimeout(id);
-  }, []);
-  useEffect(() => {
-    if (!user) return;
-    let alive = true;
-    void withAuthRef
-      .current((token) =>
-        getProgression(
-          token,
-          Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
-        ),
-      )
-      .then((data) => {
-        if (alive) {
-          setSuggestions(Array.isArray(data.items) ? data.items : []);
-          setSuggestionError("");
-        }
-      })
-      .catch((error) => {
-        if (alive) setSuggestionError(describeApiError(error));
-      })
-      .finally(() => {
-        if (alive) setLoadedForUser(user);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [user]);
-  const weekly =
-    now === null
-      ? 0
-      : remoteHistory.filter(
-          (log) =>
-            completed(log) &&
-            now - Date.parse(log.finished_at || log.started_at) <=
-              7 * 24 * 60 * 60 * 1000 &&
-            now >= Date.parse(log.finished_at || log.started_at),
-        ).length;
-  const runStreak = streak(remoteHistory, now);
-
+  const syncedStarts = new Set(remoteHistory.map(log => Date.parse(log.started_at)));
+  const activity = [
+    ...remoteHistory.filter(log => ["completed", "partial"].includes(log.status)).map(log => log.finished_at || log.started_at),
+    ...history.filter(session => session.savedAt && !syncedStarts.has(Date.parse(session.startedAt)) &&
+      session.actual.some(row => row.includes("completed"))).map(session => session.finishedAt || session.startedAt),
+  ].map(value => new Date(value)).filter(date => Number.isFinite(date.getTime()));
+  const trained = new Set(activity.map(dayKey));
+  const monday = new Date(now);
+  monday.setHours(0, 0, 0, 0);
+  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(monday);
+    date.setDate(date.getDate() + i);
+    return date;
+  });
+  const weekKeys = new Set(days.map(dayKey));
+  const weekly = activity.filter(date => weekKeys.has(dayKey(date))).length;
+  const cursor = new Date(now);
+  if (!trained.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  let runStreak = 0;
+  while (trained.has(dayKey(cursor))) {
+    runStreak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  const available = activity.length > 0 || (!historyError && !historyLoading);
   return (
     <Screen>
-      <View style={{ gap: 4 }}>
-        <Txt variant="title">Setiap sesi berarti.</Txt>
-        <Txt color={colors.muted}>
-          Ringkasan dari sesi yang tersimpan di akun Anda.
-        </Txt>
-      </View>
-      {historyLoading && <Notice message="Memuat aktivitas akun…" />}
-      {!!historyError && (
-        <Notice error message={`Progres belum tersedia. ${historyError}`} />
-      )}
+      <Txt variant="title">Progres latihan</Txt>
       <View style={styles.planCard}>
         <View style={{ gap: 4 }}>
           <View style={{ flex: 1, gap: 2 }}>
             <Txt variant="small" color={colors.muted}>
-              Sesi selesai · 7 hari
+              Sesi latihan minggu ini
             </Txt>
             <Txt variant="stat">
-              {weekly} / {weeklyGoal} sesi
+              {available ? weekly : "—"} / {weeklyGoal} sesi
             </Txt>
           </View>
         </View>
-        <ProgressBar
+        {available && <ProgressBar
           value={weekly / weeklyGoal}
-          label={`Target mingguan · ${weekly}/${weeklyGoal} sesi`}
-        />
+          label="Target mingguan"
+        />}
         <Button
           secondary
           title="Atur target mingguan"
@@ -159,50 +100,26 @@ export default function Progress() {
         >
           <Txt variant="heading">Streak latihan</Txt>
           <Txt variant="heading" color={colors.primary}>
-            {runStreak} hari
+            {available ? runStreak : "—"} hari
           </Txt>
         </View>
-        {!remoteHistory.length && !historyLoading && !historyError ? (
-          <Notice message="Belum ada sesi workout yang selesai tersimpan di akun Anda." />
-        ) : null}
-        <Button
-          secondary
-          title="Buka riwayat workout"
-          onPress={() => router.navigate("/history")}
-        />
-        <Txt variant="small" color={colors.muted}>
-          Hari beruntun dihitung dari hari kalender dengan sesi berstatus
-          selesai, berdasarkan data akun.
-        </Txt>
+        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          {days.map((day, index) => {
+            const active = trained.has(dayKey(day));
+            return (
+              <View key={index} accessible accessibilityLabel={`${day.toLocaleDateString("id-ID", { weekday: "long" })}, ${active ? "latihan" : "belum tercatat"}`}
+                style={{ flex: 1, alignItems: "center", gap: space.xs }}>
+                <Txt variant="caption">{["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"][index]}</Txt>
+                <View style={{ width: 30, height: 30, borderRadius: 15, justifyContent: "center", alignItems: "center",
+                  backgroundColor: active ? colors.success : colors.surface, borderWidth: 1, borderColor: active ? colors.success : colors.border }}>
+                  <Txt variant="small" color={active ? colors.surface : colors.text}>{day.getDate()}</Txt>
+                </View>
+              </View>
+            );
+          })}
+        </View>
       </View>
-      <View style={styles.formSection}>
-        <Txt variant="heading">Saran progresi</Txt>
-        {suggestionLoading && <Notice message="Memuat data progresi akun…" />}
-        {!!suggestionError && (
-          <Notice
-            error
-            message={`Saran belum dapat dimuat. ${suggestionError}`}
-          />
-        )}
-        {!suggestionLoading && !suggestionError && suggestions.length === 0 && (
-          <Notice message="Saran progresi muncul setelah tersedia cukup riwayat pada akun Anda." />
-        )}
-        {suggestions.map((item, index) => (
-          <View
-            key={`${String(item.exercise_id)}-${index}`}
-            style={styles.card}
-          >
-            <Txt variant="label">{String(item.exercise_id ?? "Gerakan")}</Txt>
-            <Txt>
-              {String(
-                item.explanation ??
-                  item.suggestion ??
-                  "Saran tersedia berdasarkan aktivitas akun.",
-              )}
-            </Txt>
-          </View>
-        ))}
-      </View>
+      <WorkoutHistory />
     </Screen>
   );
 }

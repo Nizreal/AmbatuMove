@@ -41,13 +41,15 @@ function CoachMessage({ content }: { content: string }) {
             .replace(/^\s*[-*]\s+/, "• ");
           return (
             <Txt key={index} variant={heading ? "label" : "body"}>
-              {body.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+              {body.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g).map((part, i) =>
                 part.startsWith("**") && part.endsWith("**") ? (
                   <Text key={i} style={{ fontFamily: type.label.fontFamily }}>
                     {part.slice(2, -2)}
                   </Text>
                 ) : (
-                  part
+                  part.startsWith("*") && part.endsWith("*") && part.length > 2 ? (
+                    <Text key={i} style={{ fontStyle: "italic" }}>{part.slice(1, -1)}</Text>
+                  ) : part
                 ),
               )}
             </Txt>
@@ -145,31 +147,7 @@ export default function Coach() {
           ? scrollRef.current?.scrollToEnd({ animated: !reduced })
           : undefined
       }
-      footer={
-        <View style={{ gap: space.sm }}>
-          <TextInput
-            accessibilityLabel="Pertanyaan tentang latihan"
-            value={message}
-            onChangeText={setMessage}
-            placeholder="Tulis pertanyaan latihan…"
-            placeholderTextColor={colors.muted}
-            multiline
-            maxLength={2000}
-            editable={!busy}
-            returnKeyType="default"
-            style={[
-              styles.input,
-              { minHeight: 56, maxHeight: 128, textAlignVertical: "top" },
-            ]}
-          />
-          <Button
-            title="Kirim pertanyaan"
-            busy={busy}
-            disabled={!message.trim() || busy}
-            onPress={() => void send()}
-          />
-        </View>
-      }
+      avoidAndroidKeyboard
     >
       <Txt variant="title">
         {turns.length ? "Percakapan latihan" : "Ada yang ingin kamu tanyakan?"}
@@ -193,23 +171,6 @@ export default function Coach() {
           Pelajari teknik gerakan, penggunaan alat, dan latihan dengan bantuan
           AI.
         </Txt>
-      )}
-      {turns.length === 0 && (
-        <View style={{ gap: space.xs }}>
-          <Txt variant="label">Mulai dengan pertanyaan</Txt>
-          {suggestions.map((question) => (
-            <Button
-              key={question}
-              secondary
-              title={question}
-              disabled={busy}
-              onPress={() => {
-                setMessage(question);
-                void send(question);
-              }}
-            />
-          ))}
-        </View>
       )}
       <Txt variant="label">Persetujuan pemrosesan AI</Txt>
       <Pressable
@@ -314,6 +275,46 @@ export default function Coach() {
               <Txt color={colors.muted}>Coach sedang menyiapkan jawaban…</Txt>
             </View>
           )}
+        </View>
+      )}
+      <View style={{ gap: space.sm }}>
+          <TextInput
+            accessibilityLabel="Pertanyaan tentang latihan"
+            value={message}
+            onChangeText={setMessage}
+            placeholder="Tulis pertanyaan latihan…"
+            placeholderTextColor={colors.muted}
+            multiline
+            maxLength={2000}
+            editable={!busy}
+            returnKeyType="default"
+            style={[
+              styles.input,
+              { minHeight: 56, maxHeight: 128, textAlignVertical: "top" },
+            ]}
+          />
+          <Button
+            title="Kirim pertanyaan"
+            busy={busy}
+            disabled={!message.trim() || busy}
+            onPress={() => void send()}
+          />
+        </View>
+      {turns.length === 0 && (
+        <View style={{ gap: space.xs }}>
+          <Txt variant="label">Mulai dengan pertanyaan</Txt>
+          {suggestions.map((question) => (
+            <Button
+              key={question}
+              secondary
+              title={question}
+              disabled={busy}
+              onPress={() => {
+                setMessage(question);
+                void send(question);
+              }}
+            />
+          ))}
         </View>
       )}
     </Screen>

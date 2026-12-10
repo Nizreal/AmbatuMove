@@ -1,7 +1,7 @@
 import {duration} from "../../domain/duration";
 import { Reveal, Fill } from "../../components/motion";
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { Alert } from "../../components/confirm";
 import { Redirect, router, usePreventRemove } from "expo-router";
 import { Button, Notice, Screen, Txt, styles } from "../../components/ui";
@@ -90,7 +90,12 @@ export default function Active() {
   function finishSession() {
     Alert.alert(
       "Akhiri sesi latihan?",
-      `${stat.completed} dari ${stat.total} set selesai. Set lainnya tetap tercatat sebagai dilewati atau belum selesai.`,
+      stat.completed === stat.total
+        ? `Semua ${stat.total} set selesai.`
+        : session!.actual.flatMap((row, i) => {
+            const remaining = row.flatMap((value, j) => value === "completed" ? [] : [j + 1]);
+            return remaining.length ? [`${i + 1}. ${session!.plan.items[i].exercise.name} — set ${remaining.join(", ")} belum dilakukan`] : [];
+          }).join("\n"),
       [
         { text: "Lanjut latihan", style: "cancel" },
         {
@@ -113,9 +118,7 @@ export default function Active() {
             restRemaining > 0
               ? "Istirahat sebentar"
               : next < 0
-                ? current < session.plan.items.length - 1
-                  ? "Gerakan berikutnya"
-                  : "Selesaikan latihan"
+                ? "Akhiri sesi"
                 : `Selesaikan set ${next + 1}`
           }
           disabled={restRemaining > 0}
@@ -132,9 +135,7 @@ export default function Active() {
                     ? Date.now() + item.rest * 1000
                     : undefined,
               });
-            } else if (current < session.plan.items.length - 1)
-              setIndex(current + 1);
-            else finishSession();
+            } else finishSession();
           }}
         />
       }
@@ -159,8 +160,23 @@ export default function Active() {
           <Fill value={stat.completed / stat.total} color={colors.accent} />
         </View>
         <Txt variant="small" color={colors.surface}>
-          {stat.completed} dari {stat.total} set selesai
+          {session.actual.filter((row) => row.every((status) => status === "completed")).length} dari {session.plan.items.length} gerakan selesai · {stat.completed}/{stat.total} set
         </Txt>
+      </View>
+      <View style={styles.row}>
+        {session.actual.map((row, i) => {
+          const complete = row.every((value) => value === "completed");
+          return (
+            <Pressable key={i} accessibilityRole="button" accessibilityState={{ selected: i === current }}
+              accessibilityLabel={`Gerakan ${i + 1}, ${session.plan.items[i].exercise.name}, ${complete ? "selesai" : "belum selesai"}`}
+              onPress={() => setIndex(i)}
+              style={{ minWidth: 48, minHeight: 48, padding: 6, alignItems: "center", justifyContent: "center",
+                backgroundColor: complete ? colors.success : colors.surface, borderRadius: 10,
+                borderColor: i === current ? colors.text : colors.border, borderWidth: i === current ? 2 : 1 }}>
+              <Txt variant="label" color={complete ? colors.surface : colors.text}>{i + 1}</Txt>
+            </Pressable>
+          );
+        })}
       </View>
       <Reveal key={current}>
         <Txt variant="title">{item.exercise.name}</Txt>
@@ -274,25 +290,11 @@ export default function Active() {
           if (current < session.plan.items.length - 1) setIndex(current + 1);
         }}
       />
-      <View style={styles.row}>
-        <Button
-          secondary
-          title="Sebelumnya"
-          disabled={current === 0}
-          onPress={() => setIndex(current - 1)}
-        />
-        <Button
-          secondary
-          title="Berikutnya"
-          disabled={current === session.plan.items.length - 1}
-          onPress={() => setIndex(current + 1)}
-        />
-      </View>
-      <Button title="Akhiri sesi" onPress={finishSession} />
+      {next >= 0 && <Button title="Akhiri sesi" onPress={finishSession} />}
       {!!s.error && <Notice error message={s.error} />}
       <Button
         secondary
-        title="Tanya Coach AI"
+        icon="chat-outline" title="Tanya Coach AI"
         onPress={() => router.push("/coach")}
       />
     </Screen>
