@@ -1,4 +1,5 @@
 import { MotionPress, Fill, Reveal } from "./motion";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import React, { PropsWithChildren, useState } from "react";
 import {
   ActivityIndicator,
@@ -31,11 +32,13 @@ export function Screen({
   children,
   footer,
   standalone = false,
+  avoidAndroidKeyboard = false,
   scrollViewRef,
   onContentSizeChange,
 }: PropsWithChildren<{
   footer?: React.ReactNode;
   standalone?: boolean;
+  avoidAndroidKeyboard?: boolean;
   scrollViewRef?: React.Ref<React.ComponentRef<typeof ScrollView>>;
   onContentSizeChange?: (width: number, height: number) => void;
 }>) {
@@ -43,7 +46,7 @@ export function Screen({
   return (
     <KeyboardAvoidingView
       style={styles.fill}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={Platform.OS === "ios" ? "padding" : Platform.OS === "android" && avoidAndroidKeyboard ? "height" : undefined}
     >
       <ScrollView
         ref={scrollViewRef}
@@ -87,6 +90,7 @@ export function Button({
   disabled = false,
   busy = false,
   testID,
+  icon,
 }: {
   title: string;
   onPress: () => void;
@@ -94,6 +98,7 @@ export function Button({
   disabled?: boolean;
   busy?: boolean;
   testID?: string;
+  icon?: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 }) {
   return (
     <MotionPress
@@ -104,6 +109,7 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
+        icon && { flexDirection: "row", gap: space.sm },
         {
           backgroundColor: secondary
             ? colors.surface
@@ -115,6 +121,7 @@ export function Button({
         },
       ]}
     >
+      {icon && !busy && <MaterialCommunityIcons name={icon} size={21} color={secondary ? colors.primary : colors.surface} />}
       {busy ? (
         <ActivityIndicator
           color={secondary ? colors.primary : colors.surface}

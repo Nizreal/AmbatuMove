@@ -1,11 +1,13 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Constraints } from "../domain/workout";
 
+import type { WeeklyProgram } from "./ambatumove";
+
 export type WorkoutPreset = {
   id: string;
   name: string;
   constraints: Constraints;
-  weekly?: { days: string[]; split: string };
+  weekly?: { days: string[]; split: string; program?: WeeklyProgram };
   createdAt: string;
 };
 

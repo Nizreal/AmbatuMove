@@ -69,7 +69,7 @@ export default function Result() {
             : "Rencana tersimpan sebagai draf pada perangkat. Sesi akan masuk ke riwayat akun setelah selesai disimpan."
         }
       />
-      {p.warnings?.map((warning, index) => (
+      {p.warnings?.filter((warning) => !warning.startsWith("Gym inventory is not currently verified")).map((warning, index) => (
         <Notice key={index} message={warning} />
       ))}
       {updated && <Notice message="Rekomendasi diperbarui." />}
@@ -120,7 +120,7 @@ export default function Result() {
       />
       <Button
         secondary
-        title="Tanya Coach AI"
+        icon="chat-outline" title="Tanya Coach AI"
         onPress={() => router.push("/coach")}
       />
     </Screen>

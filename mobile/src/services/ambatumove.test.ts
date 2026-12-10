@@ -1,4 +1,4 @@
-import { defaults, Exercise } from "../domain/workout";
+import { begin, defaults, Exercise } from "../domain/workout";
 import {
   API_CLIENT_BASES,
   ApiError,
@@ -13,6 +13,7 @@ import {
   loginApi,
   mapExercise,
   resolveApiBase,
+  saveCompletedSession,
 } from "./ambatumove";
 
 const response = (payload: unknown, status = 200) =>
@@ -427,4 +428,27 @@ test("HTTP and missing catalog responses are classified without mock fallback", 
 
   fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
   await expect(getGyms()).rejects.toMatchObject({ kind: "network" });
+});
+
+test("manual distance activities log completed seconds and recover older rep-based drafts", async () => {
+  const exercise = mapExercise({ id: "act_walk_outdoor", name: "Jalan", measurement_type: "duration_distance" });
+  expect(exercise.timed).toBe(true);
+  const session = begin({
+    id: "draft", title: "Jalan", source: "manual", createdAt: new Date().toISOString(),
+    items: [{ exercise, sets: 3, target: 30, rest: 0 }],
+  });
+  session.actual = [["completed", "skipped", "completed"]];
+  session.finishedAt = new Date().toISOString();
+  const fetchMock = jest.spyOn(globalThis, "fetch").mockResolvedValue(response({ data: { id: "log" } }, 201));
+  await saveCompletedSession("token", session);
+  expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toMatchObject({
+    status: "partial", items: [{ exercise_id: exercise.id, actual_duration_seconds: 60 }],
+  });
+  session.plan.items[0].exercise.timed = false;
+  await expect(saveCompletedSession("token", session)).rejects.toThrow("Lengkapi hasil");
+  session.measuredTargets = { 0: 45 };
+  await saveCompletedSession("token", session);
+  expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body)).items).toEqual([
+    { exercise_id: exercise.id, actual_duration_seconds: 90 },
+  ]);
 });

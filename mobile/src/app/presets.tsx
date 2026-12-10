@@ -10,11 +10,10 @@ import { colors } from "../theme";
 
 export default function Presets() {
   const s = useStore();
-  const { weekly, create } = useLocalSearchParams<{
-    weekly?: string;
+  const { create } = useLocalSearchParams<{
     create?: string;
   }>();
-  const [formOpen, showForm] = useState(!!weekly || create === "1");
+  const [formOpen, showForm] = useState(create === "1");
   const [editing, edit] = useState<WorkoutPreset | null>(null);
   const [name, setName] = useState("");
   const [items, setItems] = useState<WorkoutPreset[]>([]);
@@ -50,7 +49,7 @@ export default function Presets() {
         `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       name: name.trim().slice(0, 60),
       constraints: editing?.constraints ?? s.conditions,
-      weekly: editing?.weekly ?? (weekly ? JSON.parse(weekly) : undefined),
+      weekly: editing?.weekly,
       createdAt: new Date().toISOString(),
     };
     const next = [value, ...items.filter((i) => i.id !== value.id)];
@@ -91,17 +90,6 @@ export default function Presets() {
             : "Simpan preset"
           : "Preset tersimpan"}
       </Txt>
-      {!formOpen && <Txt color={colors.muted}>
-        Simpan kombinasi latihan di perangkat ini. Data tidak dikirim ke
-        AmbatuMove sampai Anda membuat rekomendasi.
-      </Txt>}
-      {!formOpen && (
-        <Button
-          secondary
-          title="Buat preset baru"
-          onPress={() => router.push("/recommendation/form")}
-        />
-      )}
       {formOpen && (
         <View style={styles.formSection}>
           <Input
@@ -115,9 +103,7 @@ export default function Presets() {
             title={
               editing
                 ? "Simpan perubahan"
-                : weekly
-                  ? "Simpan preset mingguan"
-                  : "Simpan"
+                : "Simpan"
             }
             onPress={() => void save()}
             disabled={!ready || !name.trim()}
@@ -136,10 +122,14 @@ export default function Presets() {
       )}
       {!!error && <Notice error message={error} />}
       {!ready && <Notice message="Memuat preferensi…" />}
-      {!formOpen && ready && !items.length && (
-        <Notice message="Belum ada preferensi tersimpan. Atur kondisi pada formulir rekomendasi, lalu simpan di sini." />
-      )}
-      {!formOpen && items.map((item) => (
+      {!formOpen && [true, false].map(isWeekly => {
+        const group = items.filter(item => !!item.weekly === isWeekly);
+        return <View key={String(isWeekly)} style={styles.formSection}>
+          <Txt variant="heading">{isWeekly ? "Preset mingguan" : "Preset rekomendasi"}</Txt>
+          <Button secondary title={isWeekly ? "Buat preset mingguan" : "Buat preset rekomendasi"}
+            onPress={() => isWeekly ? router.push({ pathname: "/weekly", params: { create: "1" } }) : router.push("/recommendation/form")} />
+          {ready && !group.length && <Txt color={colors.muted}>Belum ada preset tersimpan.</Txt>}
+          {group.map(item => (
         <View key={item.id} style={styles.card}>
           <Txt variant="heading">{item.name}</Txt>
           <Txt variant="small" color={colors.muted}>
@@ -157,7 +147,7 @@ export default function Presets() {
                 if (item.weekly)
                   router.push({
                     pathname: "/weekly",
-                    params: { preset: JSON.stringify(item.weekly) },
+                    params: { presetId: item.id },
                   });
                 else router.push({
                   pathname: "/recommendation/form",
@@ -177,7 +167,9 @@ export default function Presets() {
             <Button secondary title="Hapus" onPress={() => remove(item)} />
           </View>
         </View>
-      ))}
+          ))}
+        </View>;
+      })}
     </Screen>
   );
 }

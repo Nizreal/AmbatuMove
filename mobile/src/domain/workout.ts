@@ -65,6 +65,7 @@ export type Session = {
   outcome?: "completed" | "partial";
   savedAt?: string;
   restUntil?: number;
+  measuredTargets?: Record<number, number>;
 };
 export const CALORIE_REFERENCE_WEIGHT_KG = 70;
 const muscleMet: Record<Muscle, number> = {
@@ -189,6 +190,23 @@ export const alternatives = (catalog: Exercise[], plan: Plan, index: number) =>
       !plan.items.some((p) => p.exercise.id === e.id) &&
       (!plan.constraints || compatible(e, plan.constraints)),
   );
+/** Independent logs must use the catalog unit, even for a timed warm-up in a draft plan. */
+export function manualMeasurement(item: PlanItem) {
+  switch (item.exercise.measurement) {
+    case "duration":
+    case "duration_distance":
+      return "seconds";
+    case "repetitions":
+      return "reps";
+    default:
+      return item.exercise.timed ? "seconds" : "reps";
+  }
+}
+
+export function hasSavedWorkout(plan: Plan) {
+  return !!plan.backendWorkoutId && plan.items.every((item) => !!item.backendItemId);
+}
+
 export function begin(plan: Plan): Session {
   return {
     id: uid(),

@@ -4,6 +4,8 @@ import {
   Plan,
   PlanItem,
   Session,
+  hasSavedWorkout,
+  manualMeasurement,
   labels,
   uid,
 } from "../domain/workout";
@@ -364,7 +366,7 @@ export function mapExercise(raw: Record<string, any>): Exercise {
     level: ["beginner", "intermediate", "advanced"].includes(raw.difficulty)
       ? raw.difficulty
       : "beginner",
-    timed: raw.measurement_type === "duration",
+    timed: raw.measurement_type === "duration" || raw.measurement_type === "duration_distance",
     instructions: Array.isArray(raw.instructions)
       ? raw.instructions.filter((line: unknown) => typeof line === "string")
       : [],
@@ -692,7 +694,7 @@ export async function mapGeneratedPlan(raw: Record<string, any>, catalog: Exerci
     const isTimed = typeof item.prescription.duration_seconds === "number";
     return {
       exercise: { ...exercise, timed: isTimed },
-      sets: isTimed ? 1 : Math.max(1, item.prescription.sets ?? 1),
+      sets: Math.max(1, item.prescription.sets ?? 1),
       target: isTimed
         ? item.prescription.duration_seconds!
         : Math.max(1, item.prescription.reps ?? 1),
@@ -758,6 +760,12 @@ export async function getExerciseAlternatives(
   return data.alternatives.map((item) => String(item.exercise_id));
 }
 
+function logExerciseId(item: unknown): string {
+  if (typeof item === "string") return item;
+  if (item && typeof item === "object" && "exercise_id" in item && typeof item.exercise_id === "string") return item.exercise_id;
+  return "Gerakan";
+}
+
 export async function getWorkoutLogs(accessToken: string): Promise<WorkoutLogRecord[]> {
   const all: WorkoutLogRecord[] = [];
   let offset = 0;
@@ -775,7 +783,7 @@ export async function getWorkoutLogs(accessToken: string): Promise<WorkoutLogRec
       started_at: String(raw.started_at ?? ""),
       finished_at: String(raw.finished_at ?? ""),
       notes: typeof raw.notes === "string" ? raw.notes : undefined,
-      items: Array.isArray(raw.items) ? raw.items.map(String) : [],
+      items: Array.isArray(raw.items) ? raw.items.map(logExerciseId) : [],
       created_at: typeof raw.created_at === "string" ? raw.created_at : undefined,
     })));
     const pagination = payload.meta?.pagination as { has_more?: boolean; limit?: number } | undefined;
@@ -790,17 +798,23 @@ export async function getWorkoutLogs(accessToken: string): Promise<WorkoutLogRec
 export async function getWorkoutLog(accessToken: string, logId: string) {
   const path = `/workout-logs/${encodeURIComponent(logId)}`;
   const payload = await request<Envelope<WorkoutLogRecord>>(path, undefined, AMBATUMOVE_API, accessToken);
-  return requireEnvelopeData<WorkoutLogRecord>(payload, `${AMBATUMOVE_API}${path}`);
+  const log = requireEnvelopeData<WorkoutLogRecord>(payload, `${AMBATUMOVE_API}${path}`);
+  return { ...log, items: Array.isArray(log.items) ? log.items.map(logExerciseId) : [] };
 }
 
 function sessionLogItems(session: Session) {
   return session.plan.items.flatMap((item, index) => {
     const completedSets = session.actual[index].filter((status) => status === "completed").length;
     if (completedSets === 0) return [];
+    const timed = manualMeasurement(item) === "seconds";
+    const target = timed === item.exercise.timed ? item.target : session.measuredTargets?.[index];
+    if (!target || !Number.isInteger(target) || target < 1) {
+      throw new ApiError("missing-data", `Lengkapi hasil untuk ${item.exercise.name}.`);
+    }
     return [{
       exercise_id: item.exercise.id,
-      ...(!item.exercise.timed ? { performed_sets: Array.from({ length: completedSets }, () => ({ reps: item.target })) } : {}),
-      ...(item.exercise.timed ? { actual_duration_seconds: completedSets * item.target } : {}),
+      ...(timed ? { actual_duration_seconds: completedSets * target }
+        : { performed_sets: Array.from({ length: completedSets }, () => ({ reps: target })) }),
     }];
   });
 }
@@ -812,7 +826,7 @@ export async function saveCompletedSession(accessToken: string, session: Session
   const startedAt = session.startedAt;
   const finishedAt = session.finishedAt ?? new Date().toISOString();
   const idempotencyKey = `ambatumove-${session.id}`;
-  if (status !== "skipped" && session.plan.backendWorkoutId && session.plan.items.every((item) => item.backendItemId)) {
+  if (session.plan.backendWorkoutId && hasSavedWorkout(session.plan)) {
     const path = `/workouts/${encodeURIComponent(session.plan.backendWorkoutId)}/complete`;
     const payload = await request<Envelope<WorkoutLogRecord>>(path, {
       method: "POST",
@@ -843,7 +857,7 @@ export async function saveCompletedSession(accessToken: string, session: Session
       status,
       started_at: startedAt,
       finished_at: finishedAt,
-      notes: session.plan.title.slice(0, 2000),
+      notes: session.plan.title.trim().slice(0, 2000).trimEnd(),
       items: sessionLogItems(session),
     }),
   }, AMBATUMOVE_API, accessToken);

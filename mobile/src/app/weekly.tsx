@@ -1,13 +1,14 @@
 import {duration} from "../domain/duration";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { colors } from "../theme";
 import { MotionPress, Reveal } from "../components/motion";
-import { Button, Chips, Notice, Screen, Txt } from "../components/ui";
+import { Button, Chips, Input, Notice, Screen, Txt } from "../components/ui";
 import { useStore } from "../hooks/store";
-import { Constraints, labels } from "../domain/workout";
+import { featureStorage } from "../services/user-features";
+import { Constraints, labels, uid } from "../domain/workout";
 import {
   describeApiError,
   generateWeek,
@@ -30,64 +31,18 @@ type Saved = {
   conditions: Constraints;
   split?: string;
   program: WeeklyProgram;
+  fromPreset?: boolean;
 };
-export default function Weekly() {
-  const s = useStore();
-  const params = useLocalSearchParams<{ preset?: string }>();
-  const [split, setSplit] = useState("auto");
-  const splits: Record<string, string> = {
+const splits: Record<string, string> = {
     auto: "Otomatis",
     full: "Full body",
     upperLower: "Upper / Lower",
     ppl: "Push / Pull / Legs",
     cardio: "Kardio",
   };
-  const key = "@ambatumove/weekly/" + encodeURIComponent(s.user ?? "");
-  const [days, pick] = useState(["monday", "wednesday", "friday"]);
-  const [schedule, show] = useState<Saved | null>(null);
-  const [busy, wait] = useState(false);
-  const [ready, loaded] = useState(false);
-  const [error, fail] = useState("");
-  useEffect(() => {
-    let live = true;
-    void AsyncStorage.getItem(key)
-      .then((raw) => {
-        if (live && params.preset) {
-          const pref = JSON.parse(params.preset);
-          if (
-            Array.isArray(pref.days) &&
-            pref.days.every((d: string) => d in names)
-          ) {
-            pick(pref.days);
-            setSplit(pref.split);
-            show(null);
-            return;
-          }
-        }
-        if (live && raw) {
-          const value: Saved = JSON.parse(raw);
-          show(value);
-          pick(value.days);
-          setSplit(value.split ?? "auto");
-        }
-      })
-      .catch(() => {
-        if (live) fail("Jadwal tersimpan belum dapat dibaca.");
-      })
-      .finally(() => {
-        if (live) loaded(true);
-      });
-    return () => {
-      live = false;
-    };
-  }, [key, params.preset]);
-  async function generate(save: boolean) {
-    if (!days.length || busy) return;
-    wait(true);
-    fail("");
-    try {
-      const conditions = save && schedule ? schedule.conditions : s.conditions;
-      const selectedSplit = conditions.goal === "cardio" ? "cardio" : split;
+
+async function buildProgram(conditions: Constraints, days: string[], selectedSplit: string,
+  withAuth: ReturnType<typeof useStore>["withAuth"], save: boolean, seed?: number): Promise<WeeklyProgram> {
       if (
         (selectedSplit === "ppl" && days.length < 3) ||
         (selectedSplit === "upperLower" && days.length < 2)
@@ -119,34 +74,89 @@ export default function Weekly() {
           date.setDate(date.getDate() + 1);
           return row;
         });
-        const next = {
-          conditions,
-          days,
-          split: selectedSplit,
-          program: {
-            id: null,
-            saved: save,
-            schedule: save && schedule ? schedule.program.schedule : rows,
-          },
-        };
-        if (save) await AsyncStorage.setItem(key, JSON.stringify(next));
-        show(next);
-        return;
+        return { id: null, saved: save, schedule: rows };
       }
-      const program = await s.withAuth((t) =>
-        generateWeek(
-          conditions,
-          days,
-          t,
-          save,
-          save ? schedule?.program.generation?.seed : undefined,
-        ),
-      );
-      const next = { days, conditions, program };
-      show(next);
+      return withAuth((t) => generateWeek(conditions, days, t, save, seed));
+}
+
+export default function Weekly() {
+  const s = useStore();
+  const params = useLocalSearchParams<{ presetId?: string; create?: string }>();
+  const [split, setSplit] = useState("auto");
+  const key = "@ambatumove/weekly/" + encodeURIComponent(s.user ?? "");
+  const [days, pick] = useState(["monday", "wednesday", "friday"]);
+  const [schedule, show] = useState<Saved | null>(null);
+  const [busy, wait] = useState(false);
+  const [ready, loaded] = useState(false);
+  const [error, fail] = useState("");
+  const { user, withAuth } = s;
+  const auth = useRef(withAuth);
+  useEffect(() => { auth.current = withAuth; }, [withAuth]);
+  useEffect(() => {
+    let live = true;
+    async function load() {
+      if (params.create === "1") return;
+      let value: Saved;
+      if (params.presetId && user) {
+        const items = await featureStorage.presets(user);
+        const item = items.find(p => p.id === params.presetId);
+        if (!item?.weekly) throw new Error("Preset mingguan tidak ditemukan.");
+        const { days, split, program } = item.weekly;
+        const preview = program ?? await buildProgram(item.constraints, days, split, auth.current, false);
+        value = { days, split, fromPreset: !!program, conditions: item.constraints, program: { ...preview, saved: false } };
+      } else {
+        const raw = await AsyncStorage.getItem(key);
+        if (!raw) return;
+        value = JSON.parse(raw);
+      }
+      if (live) {
+        show(value);
+        pick(value.days);
+        setSplit(value.split ?? "auto");
+      }
+    }
+    void load().catch(e => { if (live) fail(describeApiError(e)); })
+      .finally(() => { if (live) loaded(true); });
+    return () => { live = false; };
+  }, [key, params.create, params.presetId, user]);
+  async function generate(save: boolean) {
+    if (!days.length || busy) return;
+    wait(true);
+    fail("");
+    try {
+      const conditions = save && schedule ? schedule.conditions : s.conditions;
+      const selectedSplit = conditions.goal === "cardio" ? "cardio" : split;
+      const program = save && schedule && (schedule.fromPreset || selectedSplit !== "auto")
+        ? { ...schedule.program, saved: true }
+        : await buildProgram(conditions, days, selectedSplit, s.withAuth, save, save ? schedule?.program.generation?.seed : undefined);
+      const next = { days, conditions, split: selectedSplit, program, fromPreset: schedule?.fromPreset };
       if (save) await AsyncStorage.setItem(key, JSON.stringify(next));
+      show(next);
     } catch (e) {
       fail(describeApiError(e));
+    } finally {
+      wait(false);
+    }
+  }
+  const [presetName, setPresetName] = useState("");
+  const [namingPreset, setNamingPreset] = useState(false);
+  const [savedPreset, setSavedPreset] = useState(false);
+  async function savePreset() {
+    if (!user || !schedule || !presetName.trim() || busy) return;
+    wait(true);
+    fail("");
+    try {
+      const items = await featureStorage.presets(user);
+      await featureStorage.setPresets(user, [{
+        id: uid(), name: presetName.trim(), createdAt: new Date().toISOString(),
+        constraints: schedule.conditions,
+        weekly: { days: schedule.days, split: schedule.split ?? "auto", program: schedule.program },
+      }, ...items]);
+      setNamingPreset(false);
+      setPresetName("");
+      setSavedPreset(true);
+    } catch {
+      fail("Preset mingguan belum tersimpan. Coba lagi.");
     } finally {
       wait(false);
     }
@@ -185,6 +195,7 @@ export default function Weekly() {
       wait(false);
     }
   }
+  if (!ready) return <Screen><Notice message="Memuat jadwal…" /></Screen>;
   return (
     <Screen
       footer={
@@ -227,7 +238,7 @@ export default function Weekly() {
           <Txt color={colors.muted}>
             {days.length} hari latihan · {duration(60*schedule.conditions.durationMinutes)} per sesi
             {schedule.program.saved
-              ? schedule.split
+              ? schedule.fromPreset || (schedule.split && schedule.split !== "auto")
                 ? " · Tersimpan di perangkat"
                 : " · Tersimpan di akun"
               : ""}
@@ -281,28 +292,24 @@ export default function Weekly() {
               </View>
             );
           })}
-          <Button
-            secondary
-            title="Simpan preset mingguan"
-            onPress={() => {
-              s.setConditions(schedule.conditions);
-              router.push({
-                pathname: "/presets",
-                params: {
-                  weekly: JSON.stringify({
-                    days,
-                    split: schedule.split ?? "auto",
-                  }),
-                },
-              });
-            }}
-          />
+          {namingPreset ? (
+            <View style={{ gap: 8 }}>
+              <Input label="Nama preset mingguan" value={presetName} onChangeText={setPresetName} maxLength={60} />
+              <Button title="Simpan preset" busy={busy} disabled={!presetName.trim()} onPress={() => void savePreset()} />
+              <Button secondary title="Batal" disabled={busy} onPress={() => setNamingPreset(false)} />
+            </View>
+          ) : (
+            <Button secondary title={savedPreset ? "Preset mingguan tersimpan" : "Simpan preset mingguan"}
+              disabled={savedPreset || busy} onPress={() => setNamingPreset(true)} />
+          )}
           <Button
             secondary
             disabled={busy}
             title="Ubah jadwal"
             onPress={() => {
               s.setConditions(schedule.conditions);
+              setNamingPreset(false);
+              setSavedPreset(false);
               show(null);
             }}
           />

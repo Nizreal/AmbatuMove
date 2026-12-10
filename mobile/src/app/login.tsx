@@ -32,13 +32,13 @@ export default function Login() {
     }
   }
   return (
-    <Screen standalone>
+    <Screen standalone avoidAndroidKeyboard>
       {!createAccount && (
         <View
           style={{
             gap: 12,
             alignItems: "flex-start",
-            marginTop: 84,
+            marginTop: space.md,
           }}
         >
           <Image
@@ -62,7 +62,7 @@ export default function Login() {
           Latihan yang menyesuaikan waktu, alat, dan tujuanmu.
         </Txt>
       </View>
-      <View style={[styles.group, { marginTop: createAccount ? 8 : 48 }]}>
+      <View style={[styles.group, { marginTop: space.sm }]}>
         <Input
           label="Email"
           testID="email"
